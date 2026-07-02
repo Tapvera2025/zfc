@@ -10,20 +10,29 @@ interface ServicesSectionProps {
 }
 
 const DEFAULT_CARDS: ServiceCard[] = [
-  { title: "Refused Applications",         description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/refused-applications",        image: "/assets/svc-refused-applications.svg" },
-  { title: "Humanitarian & Compassionate",  description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/humanitarian-compassionate", image: "/assets/svc-humanitarian-compassionate.svg" },
-  { title: "Inadmissibility",               description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/inadmissibility",             image: "/assets/svc-inadmissibility.svg" },
-  { title: "Misrepresentation",             description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/misrepresentation",           image: "/assets/svc-misrepresentation.svg" },
-  { title: "Sponsorship",                   description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/sponsorship",                 image: "/assets/svc-sponsorship.svg" },
-  { title: "Refugee Claim Application",     description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/refugee-claim",               image: "/assets/svc-6.png" },
+  { title: "Refused Applications",         description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/refused-applications",        image: "/assets/svc-refused-applications-home.png" },
+  { title: "Humanitarian & Compassionate",  description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/humanitarian-compassionate", image: "/assets/svc-humanitarian-compassionate.png" },
+  { title: "Inadmissibility",               description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/inadmissibility",             image: "/assets/svc-inadmissibility-home.png" },
+  { title: "Misrepresentation",             description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/misrepresentation",           image: "/assets/svc-misrepresentation-home.png" },
+  { title: "Sponsorship",                   description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/sponsorship",                 image: "/assets/svc-sponsorship-documents-home.png" },
+  { title: "Refugee Claim Application",     description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/refugee-claim",               image: "/assets/svc-refugee-claim-home.png" },
   { title: "IRB – Hearing & Appeals",       description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/irb-hearings",               image: "/assets/svc-irb-hearings.svg" },
-  { title: "Temporary Residence",           description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/temporary-residence",         image: "/assets/svc-temporary-residence.svg" },
+  { title: "Temporary Residence",           description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/temporary-residence",         image: "/assets/svc-temporary-residence-home.png" },
   { title: "PR Card / Citizenship",         description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/pr-card-citizenship",         image: "/assets/svc-pr-card-citizenship.svg" },
-  { title: "Permanent Residency",           description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/permanent-residency",         image: "/assets/svc-permanent-residency.webp" },
+  { title: "Permanent Residency",           description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/permanent-residency",         image: "/assets/svc-permanent-residency-home.png" },
 ];
 
 const LEGACY_IMAGE_MAP: Record<string, string> = {
-  "/assets/svc-permanent-residency.svg": "/assets/svc-permanent-residency.webp",
+  "/assets/svc-refused-applications.svg": "/assets/svc-refused-applications-home.png",
+  "/assets/svc-humanitarian-compassionate.svg": "/assets/svc-humanitarian-compassionate.png",
+  "/assets/svc-inadmissibility.svg": "/assets/svc-inadmissibility-home.png",
+  "/assets/svc-misrepresentation.svg": "/assets/svc-misrepresentation-home.png",
+  "/assets/svc-sponsorship.svg": "/assets/svc-sponsorship-documents-home.png",
+  "/assets/svc-sponsorship-home.png": "/assets/svc-sponsorship-documents-home.png",
+  "/assets/svc-6.png": "/assets/svc-refugee-claim-home.png",
+  "/assets/svc-temporary-residence.svg": "/assets/svc-temporary-residence-home.png",
+  "/assets/svc-permanent-residency.svg": "/assets/svc-permanent-residency-home.png",
+  "/assets/svc-permanent-residency.webp": "/assets/svc-permanent-residency-home.png",
 };
 
 function resolveServiceImage(image?: string) {
@@ -32,7 +41,7 @@ function resolveServiceImage(image?: string) {
 }
 
 export default function ServicesSection({
-  heading = "ZF Immigration Solutions & Immigration Consultants offer services tailored to your needs",
+  heading = "ZF Canada Immigration Solutions & Immigration Consultants Offer Services Tailored to Your Needs",
   intro,
   cards,
 }: ServicesSectionProps) {

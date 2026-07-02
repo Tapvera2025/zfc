@@ -60,6 +60,30 @@ const STALE_HOME_ABOUT_BODY_MARKERS = [
   "Established in 1992",
 ];
 
+const REQUESTED_HOME_SERVICES_HEADING =
+  "ZF Canada Immigration Solutions & Immigration Consultants Offer Services Tailored to Your Needs";
+
+const STALE_HOME_SERVICES_HEADINGS = new Set([
+  "ZF Immigration Solutions & Immigration Consultants offer services tailored to your needs",
+]);
+
+const REQUESTED_HOME_WHY_CHOOSE_HEADING =
+  "Why Choose ZF Canada for All Immigration Services?";
+
+const STALE_HOME_WHY_CHOOSE_HEADINGS = new Set([
+  "Why choose ZF Canada Immigration for a Visa Application",
+  "Why Choose ZF Canada for All Immigration Services",
+]);
+
+const REQUESTED_HOME_COUNTRIES_HEADING =
+  "Licensed Canada Immigration Consultant Serving Applicants From All Over the World";
+
+const STALE_HOME_COUNTRIES_HEADINGS = new Set([
+  "Licensed Canada Immigration Consultant serving Applicants From Anywhere",
+  "Licensed Canada Immigration\nConsultant serving Applicants\nFrom Anywhere",
+  "Licensed Canada Immigration\\nConsultant serving Applicants\\nFrom Anywhere",
+]);
+
 function resolveHomeHero(hero: HomeContent["hero"]) {
   return {
     title: hero?.title && hero.title !== STALE_HOME_HERO.title ? hero.title : REQUESTED_HOME_HERO.title,
@@ -85,10 +109,31 @@ function resolveHomeAbout(about: HomeContent["about"]) {
   };
 }
 
+function resolveHomeServicesHeading(heading: string | undefined) {
+  return heading && !STALE_HOME_SERVICES_HEADINGS.has(heading)
+    ? heading
+    : REQUESTED_HOME_SERVICES_HEADING;
+}
+
+function resolveHomeWhyChooseHeading(heading: string | undefined) {
+  return heading && !STALE_HOME_WHY_CHOOSE_HEADINGS.has(heading)
+    ? heading
+    : REQUESTED_HOME_WHY_CHOOSE_HEADING;
+}
+
+function resolveHomeCountriesHeading(heading: string | undefined) {
+  return heading && !STALE_HOME_COUNTRIES_HEADINGS.has(heading)
+    ? heading
+    : REQUESTED_HOME_COUNTRIES_HEADING;
+}
+
 export default async function HomePage() {
   const cms = await getPageContent("home") as HomeContent;
   const hero = resolveHomeHero(cms?.hero);
   const about = resolveHomeAbout(cms?.about);
+  const servicesHeading = resolveHomeServicesHeading(cms?.servicesSection?.heading);
+  const whyChooseHeading = resolveHomeWhyChooseHeading(cms?.whyChooseSection?.heading);
+  const countriesHeading = resolveHomeCountriesHeading(cms?.countries?.heading);
 
   return (
     <main className="zfc-home-page bg-white min-h-screen overflow-x-hidden">
@@ -119,17 +164,17 @@ export default async function HomePage() {
       />
       <HomeWhoWeAreSection />
       <ServicesSection
-        heading={cms?.servicesSection?.heading}
+        heading={servicesHeading}
         intro={cms?.servicesSection?.intro}
         cards={cms?.servicesSection?.cards}
       />
       <AssessmentBannerSection
-        heading={cms?.whyChooseSection?.heading}
+        heading={whyChooseHeading}
         cards={cms?.whyChooseSection?.cards}
       />
       <StatsSection stats={cms?.stats} />
       <CountriesSection
-        heading={cms?.countries?.heading}
+        heading={countriesHeading}
         body={cms?.countries?.body}
         otherCount={cms?.countries?.otherCount}
       />
@@ -142,7 +187,13 @@ export default async function HomePage() {
       <MapSection />
       <VideoTestimonialsSection />
       <BlogsSection />
-      <ContactSection />
+      <ContactSection
+        visual={{
+          type: "image",
+          src: "/assets/home-contact-form-laptop.png",
+          alt: "Client completing the ZF Canada contact form on a laptop",
+        }}
+      />
       <FAQSection />
       <Footer />
     </main>

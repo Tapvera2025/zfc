@@ -185,7 +185,7 @@ function StatsEditor({
           />
           <input
             className="w-28 rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-100"
-            placeholder="Value (e.g. 15+)"
+            placeholder="Value (e.g. 25+)"
             value={row.value}
             onChange={(e) => update(i, "value", e.target.value)}
           />

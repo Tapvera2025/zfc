@@ -20,11 +20,23 @@ interface CountriesSectionProps {
   otherCount?: string;
 }
 
+const DEFAULT_HEADING = "Licensed Canada Immigration Consultant Serving Applicants From All Over the World";
+const LEGACY_HEADINGS = new Set([
+  "Licensed Canada Immigration\nConsultant serving Applicants\nFrom Anywhere",
+  "Licensed Canada Immigration\\nConsultant serving Applicants\\nFrom Anywhere",
+]);
+
+function resolveHeading(heading: string | undefined) {
+  return heading && !LEGACY_HEADINGS.has(heading) ? heading : DEFAULT_HEADING;
+}
+
 export default function CountriesSection({
-  heading = "Licensed Canada Immigration\nConsultant serving Applicants\nFrom Anywhere",
+  heading,
   body = "We help you migrate smoothly with expert guidance and tailored solutions for your needs.",
   otherCount = "50+",
 }: CountriesSectionProps) {
+  const resolvedHeading = resolveHeading(heading);
+
   return (
     <section className="zfc-countries" aria-label="Countries we offer immigration services">
       <div className="zfc-countries__inner">
@@ -46,7 +58,7 @@ export default function CountriesSection({
           </div>
 
           <h2 className="zfc-countries__heading">
-            {heading.split("\\n").map((line, i, arr) => (
+            {resolvedHeading.split(/\n|\\n/).map((line, i, arr) => (
               <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
             ))}
           </h2>

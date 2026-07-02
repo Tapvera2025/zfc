@@ -6,6 +6,24 @@ type WhyCard = {
   body: string;
 };
 
+const ADVICE_BODY =
+  "Experienced and knowledgeable Immigration Consultant in Canada with more than a decade of professional expertise.";
+
+const LEGACY_ADVICE_BODY =
+  "Experienced and knowledgeable Immigration Consultant in Canada with more than a decade of combined expertise.";
+
+const PROVEN_SUCCESS_BODY =
+  "We’ve helped 18k+ clients from 50+ countries with our trusted Canada Visa Consultant services.";
+
+const LEGACY_PROVEN_SUCCESS_BODY =
+  "We've helped hundreds of clients from 35+ countries with our trusted Canada Visa Consultant Canada services.";
+
+const NO_HASSLE_BODY =
+  "We leverage technology for a simple and hassle-free experience for our clients.\nWe Speak for You.\nWe Make the Law Work for You";
+
+const LEGACY_NO_HASSLE_BODY =
+  "We leverage technology for a simple and hassle-free experience.";
+
 const WHY_CARDS: WhyCard[] = [
   {
     title: "CICC Licensed",
@@ -13,15 +31,15 @@ const WHY_CARDS: WhyCard[] = [
   },
   {
     title: "Advice You Can Trust",
-    body: "Experienced and knowledgeable Immigration Consultant in Canada with more than a decade of combined expertise.",
+    body: ADVICE_BODY,
   },
   {
     title: "Proven Success",
-    body: "We've helped hundreds of clients from 35+ countries with our trusted Canada Visa Consultant Canada services.",
+    body: PROVEN_SUCCESS_BODY,
   },
   {
     title: "No Hassle Service",
-    body: "We leverage technology for a simple and hassle-free experience.",
+    body: NO_HASSLE_BODY,
   },
   {
     title: "Speak Different Languages",
@@ -34,6 +52,12 @@ interface AssessmentBannerProps {
   cards?: WhyCard[];
 }
 
+const DEFAULT_HEADING = "Why Choose ZF Canada for All Immigration Services?";
+const LEGACY_HEADINGS = new Set([
+  "Why choose ZF Canada Immigration for a Visa Application",
+  "Why Choose ZF Canada for All Immigration Services",
+]);
+
 function PaperPlaneIcon({ className }: { className?: string }) {
   return (
     <svg className={className} width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -43,21 +67,36 @@ function PaperPlaneIcon({ className }: { className?: string }) {
 }
 
 function HeadingLines({ heading }: { heading: string }) {
-  if (heading === "Why choose ZF Canada Immigration for a Visa Application") {
-    return (
-      <>
-        <span>Why choose ZF Canada</span>
-        <span>Immigration for a Visa Application</span>
-      </>
-    );
-  }
-
   return <span>{heading}</span>;
 }
 
+function resolveHeading(heading: string | undefined) {
+  return heading && !LEGACY_HEADINGS.has(heading) ? heading : DEFAULT_HEADING;
+}
+
+function resolveCards(cards: WhyCard[] | undefined) {
+  const source = cards?.length ? cards.slice(0, 5) : WHY_CARDS;
+
+  return source.map((card) => {
+    if (card.body === LEGACY_ADVICE_BODY) {
+      return { ...card, body: ADVICE_BODY };
+    }
+
+    if (card.body === LEGACY_PROVEN_SUCCESS_BODY) {
+      return { ...card, body: PROVEN_SUCCESS_BODY };
+    }
+
+    if (card.body === LEGACY_NO_HASSLE_BODY) {
+      return { ...card, body: NO_HASSLE_BODY };
+    }
+
+    return card;
+  });
+}
+
 export default function AssessmentBannerSection({ heading, cards }: AssessmentBannerProps) {
-  const resolvedHeading = heading ?? "Why choose ZF Canada Immigration for a Visa Application";
-  const resolvedCards = cards?.length ? cards.slice(0, 5) : WHY_CARDS;
+  const resolvedHeading = resolveHeading(heading);
+  const resolvedCards = resolveCards(cards);
 
   return (
     <section id="why-choose-zf" className="zfc-assess" aria-label="Why choose ZF Canada Immigration">

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 interface HeroSectionProps {
@@ -22,17 +21,19 @@ export default function HeroSection({
       className="zfc-hero"
       aria-label="Hero section – Welcome to ZF Canada"
     >
-      {/* Background image */}
+      {/* Background video */}
       <div className="zfc-hero__bg">
-        <Image
-          src="/assets/Rectangle_1.png"
-          alt="Happy couple in Canada's wilderness – ZF Canada immigration consultants"
-          fill
-          priority
-          quality={90}
-          sizes="100vw"
-          style={{ objectFit: "cover", objectPosition: "center right" }}
-        />
+        <video
+          className="zfc-hero__video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src="/assets/home-hero-banner-video.webm" type="video/webm" />
+        </video>
         {/* Gradient overlay – dark on left, clear on right */}
         <div className="zfc-hero__overlay" aria-hidden="true" />
       </div>

@@ -7,11 +7,16 @@ const STAT_ICONS = [
   "/assets/stat-icon-2.svg",
 ];
 
+const REQUESTED_STAT_VALUES: Record<string, string> = {
+  "Years of Experience": "25+",
+  "Successful Cases": "18K+",
+  "Countries Served": "50+",
+};
+
 const DEFAULT_STATS = [
-  { value: "567+", label: "Country Operation" },
-  { value: "16+",  label: "Visa Completion" },
-  { value: "26",   label: "Immigration Experts" },
-  { value: "759+", label: "Client Satisfaction" },
+  { value: "25+", label: "Years of Experience" },
+  { value: "18K+", label: "Successful Cases" },
+  { value: "50+", label: "Countries Served" },
 ];
 
 interface StatsSectionProps {
@@ -19,7 +24,12 @@ interface StatsSectionProps {
 }
 
 export default function StatsSection({ stats }: StatsSectionProps) {
-  const items = (stats && stats.length > 0) ? stats : DEFAULT_STATS;
+  const source = (stats && stats.length > 0) ? stats : DEFAULT_STATS;
+  const items = source.map((stat) => ({
+    ...stat,
+    value: REQUESTED_STAT_VALUES[stat.label] ?? stat.value,
+  }));
+
   return (
     <section className="zfc-stats" aria-label="Our achievements">
       {/* Background image */}

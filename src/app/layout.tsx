@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Advent_Pro, Itim } from "next/font/google";
+import { Advent_Pro, EB_Garamond, Itim } from "next/font/google";
 
 import { siteConfig } from "@/config/site";
 
@@ -16,6 +16,13 @@ const itim = Itim({
   subsets: ["latin"],
   weight: ["400"],
   variable: "--font-itim",
+  display: "swap",
+});
+
+const ebGaramond = EB_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-eb-garamond",
   display: "swap",
 });
 
@@ -38,7 +45,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${adventPro.variable} ${itim.variable}`}>
+    <html
+      lang="en"
+      className={`${adventPro.variable} ${itim.variable} ${ebGaramond.variable}`}
+    >
       <body suppressHydrationWarning>
         {children}
       </body>

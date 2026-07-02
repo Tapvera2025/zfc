@@ -17,7 +17,7 @@
     },
     {
       "label": "Successful Cases",
-      "value": "18,000+"
+      "value": "18K+"
     },
     {
       "label": "Countries Served",
@@ -38,7 +38,7 @@
     ]
   },
   "countries": {
-    "heading": "Licensed Canada Immigration\nConsultant serving Applicants\nFrom Anywhere",
+    "heading": "Licensed Canada Immigration Consultant Serving Applicants From All Over the World",
     "body": "We help you migrate smoothly with expert guidance and tailored solutions for your needs.",
     "otherCount": "50+"
   },
@@ -50,37 +50,37 @@
         "title": "Refused Applications",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/refused-applications",
-        "image": "/assets/svc-refused-applications.svg"
+        "image": "/assets/svc-refused-applications-home.png"
       },
       {
         "title": "Humanitarian & Compassionate",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/humanitarian-compassionate",
-        "image": "/assets/svc-humanitarian-compassionate.svg"
+        "image": "/assets/svc-humanitarian-compassionate.png"
       },
       {
         "title": "Inadmissibility",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/inadmissibility",
-        "image": "/assets/svc-inadmissibility.svg"
+        "image": "/assets/svc-inadmissibility-home.png"
       },
       {
         "title": "Misrepresentation",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/misrepresentation",
-        "image": "/assets/svc-misrepresentation.svg"
+        "image": "/assets/svc-misrepresentation-home.png"
       },
       {
         "title": "Sponsorship",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/sponsorship",
-        "image": "/assets/svc-sponsorship.svg"
+        "image": "/assets/svc-sponsorship-documents-home.png"
       },
       {
         "title": "Refugee Claim Application",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/refugee-claim",
-        "image": "/assets/svc-6.png"
+        "image": "/assets/svc-refugee-claim-home.png"
       },
       {
         "title": "IRB – Hearing & Appeals",
@@ -92,7 +92,7 @@
         "title": "Temporary Residence",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/temporary-residence",
-        "image": "/assets/svc-temporary-residence.svg"
+        "image": "/assets/svc-temporary-residence-home.png"
       },
       {
         "title": "PR Card / Citizenship",
@@ -104,7 +104,7 @@
         "title": "Permanent Residency",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/permanent-residency",
-        "image": "/assets/svc-permanent-residency.svg"
+        "image": "/assets/svc-permanent-residency-home.png"
       }
     ]
   },
