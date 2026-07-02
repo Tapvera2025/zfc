@@ -6,8 +6,8 @@
   --zfc-red:        #cc1f1f;
   --zfc-red-dark:   #a81515;
   --zfc-navy:       #0b1535;
-  --zfc-font-heading: var(--font-advent-pro), system-ui, sans-serif;
-  --zfc-font-body: var(--font-itim), system-ui, sans-serif;
+  --zfc-font-heading: var(--font-itim), system-ui, sans-serif;
+  --zfc-font-body: var(--font-eb-garamond), "EB Garamond", serif;
   --zfc-transition:   220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 

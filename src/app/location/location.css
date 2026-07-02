@@ -4,8 +4,8 @@
   --tor-red: #cc1f1f;
   --tor-navy: #0b1535;
   --tor-muted: #7a7a7a;
-  --tor-font-h: var(--font-advent-pro), system-ui, sans-serif;
-  --tor-font-b: var(--font-itim), system-ui, sans-serif;
+  --tor-font-h: var(--font-itim), system-ui, sans-serif;
+  --tor-font-b: var(--font-eb-garamond), "EB Garamond", serif;
 }
 
 .zfc-location-page {

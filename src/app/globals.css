@@ -17,7 +17,7 @@ body {
   --font-system-mono: "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-itim, var(--font-system-sans));
+  font-family: var(--font-eb-garamond, var(--font-system-sans));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
