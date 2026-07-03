@@ -1,14 +1,13 @@
 import Image from "next/image";
 
 const commitmentParagraphs = [
-  "We're a trusted Immigration Consulting Firm that gets amazing results with a solid, detail-focused method. We carefully look at each application considering current visa office needs, our clients' situations, and recent Canadian laws.",
-  "Our team keeps up with policy updates and process changes for accurate and timely advice. Also, we stay in touch with overseas embassies and immigration authorities to get the latest info. This lets us offer efficient, reliable, and personalized solutions, giving our clients their best shot at success.",
+  "ZF Canada combines careful case preparation with practical immigration guidance. We review each application against current visa office expectations, client circumstances, and the latest Canadian immigration requirements.",
+  "Our team monitors policy updates, process changes, and visa office trends so clients receive accurate, timely, and personalized advice. The goal is to prepare every file with clarity, consistency, and the strongest possible strategy.",
 ];
 
 const careParagraphs = [
-  "Picking the right immigration rep is super crucial on your trip to Canada. At ZF Canada, we think every client should get personal attention, honest advice, and total confidentiality during the process.",
-  "We take time to understand your unique goals, situation, and obstacles, to give you customized solutions. Our team stays close with each client for clear communication and focused support from start to finish.",
-  "When we take on a case, we go in with confidence, commitment, and a true desire to see our clients succeed. Whether your application is simple or complex, our personal approach helps us manage it effectively, giving you top-notch service and the best results. Your success matters to us, and we're proud to help you reach your immigration goals in Canada.",
+  "Choosing the right immigration representative is an important step in your Canada journey. At ZF Canada, every client receives personal attention, honest advice, and confidential support throughout the process.",
+  "We take time to understand your goals, background, and challenges before recommending a path forward. Whether the application is straightforward or complex, our team stays focused on clear communication and dependable service from start to finish.",
 ];
 
 export default function AboutCommitmentSection() {

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="zfc-services-page">
+    <div className="zfc-services-page zfc-services-index-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
         <ServicesHero title="Our Services" />

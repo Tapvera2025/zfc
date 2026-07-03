@@ -46,7 +46,7 @@ interface TestimonialsSectionProps {
 
 export default function TestimonialsSection({
   heading = "WHAT OUR CLIENTS SAY",
-  subheading = "Community development is often linked with community work or community planning, and may involve stakeholders, foundations,",
+  subheading = "Read what clients say about working with ZF Canada for visa, PR, study permit, work permit, and refusal matters.",
   testimonials,
 }: TestimonialsSectionProps) {
   const raw = testimonials !== undefined ? testimonials : DEFAULT_TESTIMONIALS;

@@ -134,7 +134,8 @@ export default function RefusedApplicationsPage() {
             <ul className="zfc-refused-reasons__list">
               {refusalReasons.map((reason) => (
                 <li key={reason.title} className="zfc-refused-reasons__item">
-                  <strong>{reason.title}</strong> – {reason.text}
+                  <strong>{reason.title}</strong>
+                  <span>{reason.text}</span>
                 </li>
               ))}
             </ul>

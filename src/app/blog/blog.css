@@ -24,6 +24,38 @@ a    { text-decoration: none; color: inherit; }
 button { background: none; border: none; cursor: pointer; font: inherit; }
 ul   { list-style: none; }
 
+/* Match the Blog page banner to the taller Our Client inner-page hero. */
+@media (min-width: 901px) {
+  .zfc-services-page .zfc-about-hero-wrap.zfc-blog-hero-wrap {
+    padding: 0 clamp(24px, 2.3vw, 44px);
+  }
+
+  .zfc-services-page .zfc-about-hero.zfc-blog-hero {
+    min-height: clamp(360px, 32vw, 560px);
+    border-radius: 0 0 48px 48px;
+  }
+
+  .zfc-services-page .zfc-blog-hero .zfc-about-hero__content {
+    padding: clamp(56px, 5vw, 96px) clamp(54px, 5vw, 110px);
+    gap: 18px;
+  }
+
+  .zfc-services-page .zfc-blog-hero .zfc-about-hero__title {
+    font-size: clamp(4.2rem, 6.4vw, 7.2rem);
+  }
+
+  .zfc-services-page .zfc-blog-hero .zfc-about-hero__breadcrumb-link,
+  .zfc-services-page .zfc-blog-hero .zfc-about-hero__breadcrumb-current {
+    font-size: clamp(1.25rem, 1.15vw, 1.55rem);
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1360px) {
+  .zfc-services-page .zfc-about-hero-wrap.zfc-blog-hero-wrap {
+    padding: 0 12px;
+  }
+}
+
 /* ════════════════════════════════════════════════════════════
    PAGE WRAPPER
    ════════════════════════════════════════════════════════════ */

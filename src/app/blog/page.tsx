@@ -170,8 +170,8 @@ export default function BlogPage() {
       <ServicesPageHeader activePage="Blog" />
 
       {/* Hero banner */}
-      <div className="zfc-about-hero-wrap">
-        <section className="zfc-about-hero" aria-label="Blog hero">
+      <div className="zfc-about-hero-wrap zfc-blog-hero-wrap">
+        <section className="zfc-about-hero zfc-blog-hero" aria-label="Blog hero">
           <div className="zfc-about-hero__bg" aria-hidden="true">
             <Image
               src="/assets/services-hero-bg.png"
