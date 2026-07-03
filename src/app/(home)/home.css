@@ -652,12 +652,13 @@ button {
 }
 
 .zfc-hero__body {
-  font-size: clamp(0.95rem, 1.1vw, 1.25rem);
-  font-weight: 400;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.96);
   margin-bottom: 1.75rem;
   max-width: 480px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.32);
   animation: zfc-fade-up 0.7s 0.38s both ease-out;
 }
 
@@ -674,8 +675,49 @@ button {
 }
 
 .zfc-hero__cta-group .zfc-btn {
-  font-size: 1.35rem;
-  padding: 13px 46px;
+  font-size: 1.08rem;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 10px 8px 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: 0 8px 22px rgba(204, 31, 31, 0.34);
+}
+
+.zfc-hero__cta-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--zfc-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  transition: transform var(--zfc-transition), color var(--zfc-transition),
+    box-shadow var(--zfc-transition);
+}
+
+.zfc-hero__cta-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: none;
+}
+
+.zfc-hero__cta-group .zfc-btn:hover .zfc-hero__cta-icon {
+  color: var(--zfc-red-dark);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transform: translate(2px, -2px);
+}
+
+.zfc-hero__cta-group .zfc-btn:hover .zfc-hero__cta-icon svg {
+  transform: none;
 }
 
 /* ── Animations ──────────────────────────────────────────────── */
@@ -723,7 +765,7 @@ button {
   }
 
   .zfc-hero__body {
-    font-size: 0.9rem;
+    font-size: 1rem;
     max-width: 100%;
   }
 
@@ -756,7 +798,19 @@ button {
 
   .zfc-hero__cta-group .zfc-btn {
     font-size: 0.82rem;
-    padding: 11px 18px;
+    min-height: 40px;
+    padding: 6px 8px 6px 14px;
+  }
+
+  .zfc-hero__cta-icon {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+
+  .zfc-hero__cta-icon svg {
+    width: 12px;
+    height: 12px;
   }
 }
 
@@ -792,7 +846,12 @@ button {
   font-family: var(--zfc-font-heading);
   font-size: clamp(24px, 3vw, 44px);
   line-height: 1.15;
-  max-width: 860px;
+  max-width: 1180px;
+  text-wrap: balance;
+}
+
+.zfc-home-page .zfc-svc-list__heading span {
+  display: block;
 }
 
 /* Tighter grid with smaller gap */
@@ -817,15 +876,17 @@ button {
   gap: 7px;
 }
 
-/* Smaller title */
 .zfc-home-page .zfc-svc-card__title {
-  font-size: clamp(13px, 1vw, 16px);
+  font-size: clamp(17px, 1.25vw, 21px);
+  line-height: 1.2;
 }
 
-/* Smaller description */
 .zfc-home-page .zfc-svc-card__desc {
-  font-size: clamp(11px, 0.8vw, 13px);
-  line-height: 1.55;
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.5;
+  color: #2f2f2f;
+  font-weight: 500;
+  text-align: left;
 }
 
 /* Smaller CTA button */
@@ -940,7 +1001,7 @@ button {
 .zfc-assess__item {
   position: absolute;
   z-index: 2;
-  width: min(19vw, 250px);
+  width: min(20.5vw, 285px);
   text-align: center;
   color: #111111;
 }
@@ -956,18 +1017,18 @@ button {
 
 .zfc-assess__item-body {
   margin: 0 auto;
-  max-width: 235px;
-  font-size: clamp(11px, 0.78vw, 15px);
+  max-width: 275px;
+  font-size: clamp(14px, 0.95vw, 18px);
   font-weight: 500;
-  line-height: 1.5;
-  color: #343434;
+  line-height: 1.46;
+  color: #4a4a4a;
   white-space: pre-line;
 }
 
 .zfc-assess__item--1 {
   top: 0;
-  left: 9.8%;
-  transform: translateX(-50%);
+  left: clamp(24px, 4vw, 86px);
+  transform: none;
   text-align: left;
 }
 
@@ -995,8 +1056,9 @@ button {
 
 .zfc-assess__item--5 {
   top: 0;
-  left: 90.05%;
-  transform: translateX(-50%);
+  right: clamp(24px, 4vw, 86px);
+  left: auto;
+  transform: none;
   text-align: right;
 }
 
@@ -1048,12 +1110,13 @@ button {
   }
 
   .zfc-assess__item {
-    width: min(32vw, 260px);
+    width: min(34vw, 290px);
   }
 
   .zfc-assess__item--1 {
     top: 2%;
-    left: 10%;
+    left: clamp(18px, 4vw, 48px);
+    transform: none;
   }
 
   .zfc-assess__item--2 {
@@ -1073,7 +1136,9 @@ button {
 
   .zfc-assess__item--5 {
     top: 2%;
-    left: 90%;
+    right: clamp(18px, 4vw, 48px);
+    left: auto;
+    transform: none;
   }
 }
 
@@ -1343,13 +1408,13 @@ button {
    ════════════════════════════════════════════════════════════════ */
 .zfc-about {
   background: #ffffff;
-  padding: clamp(3.5rem, 5vw, 6.25rem) clamp(1.25rem, 8vw, 10.25rem);
+  padding: clamp(3.5rem, 5vw, 6.25rem) clamp(1.25rem, 6vw, 8rem);
 }
 
 .zfc-about__inner {
   display: flex;
   align-items: center;
-  gap: clamp(2.5rem, 4.2vw, 5.25rem);
+  gap: clamp(2rem, 3vw, 4rem);
   max-width: 1710px;
   margin: 0 auto;
 }
@@ -1357,11 +1422,12 @@ button {
 /* ── Photo ── */
 .zfc-about__photo-wrap {
   position: relative;
-  flex: 0 0 clamp(360px, 42.5%, 730px);
+  flex: 0 0 clamp(320px, 30%, 500px);
+  aspect-ratio: 478 / 850;
   border-radius: 48px;
   overflow: hidden;
-  min-height: clamp(560px, 51vw, 990px);
-  align-self: stretch;
+  min-height: 0;
+  align-self: flex-start;
 }
 
 .zfc-about__video {
@@ -1379,7 +1445,8 @@ button {
   flex: 1 1 0%;
   display: flex;
   flex-direction: column;
-  gap: clamp(1.25rem, 1.7vw, 2rem);
+  gap: clamp(1.05rem, 1.35vw, 1.6rem);
+  min-width: 0;
 }
 
 /* Badge */
@@ -1410,11 +1477,13 @@ button {
 /* Heading */
 .zfc-about__heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(2.5rem, 3.9vw, 4.75rem);
+  font-size: clamp(2.25rem, 2.9vw, 3.65rem);
   font-weight: 700;
   color: var(--zfc-text-dark);
   line-height: 1.08;
   margin: 0;
+  max-width: none;
+  text-wrap: balance;
 }
 
 /* Body text */
@@ -1427,9 +1496,9 @@ button {
   font-size: clamp(1.05rem, 1.22vw, 1.5rem);
   font-weight: 400;
   color: #111111;
-  line-height: 1.22;
+  line-height: 1.26;
   text-align: justify;
-  margin: 0 0 0.35em;
+  margin: 0 0 0.4em;
 }
 
 .zfc-about__body ul {
@@ -1446,7 +1515,7 @@ button {
   font-size: clamp(1.05rem, 1.22vw, 1.5rem);
   font-weight: 400;
   color: #111111;
-  line-height: 1.25;
+  line-height: 1.28;
   padding-left: 1.4em;
   position: relative;
 }
@@ -1562,20 +1631,24 @@ button {
 }
 
 .zfc-home-who__heading {
-  max-width: 600px;
+  max-width: 720px;
   margin: 0 0 clamp(20px, 2.2vw, 30px);
   color: #050505;
   font-family: var(--zfc-font-heading);
-  font-size: clamp(38px, 4.1vw, 58px);
+  font-size: clamp(2.25rem, 2.9vw, 3.65rem);
   font-weight: 700;
-  line-height: 1.14;
+  line-height: 1.08;
+}
+
+.zfc-home-who__heading span {
+  display: block;
 }
 
 .zfc-home-who__copy {
   color: #050505;
-  font-size: clamp(16px, 1.08vw, 19px);
+  font-size: clamp(1.05rem, 1.22vw, 1.5rem);
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.26;
 }
 
 .zfc-home-who__copy p {
@@ -1649,8 +1722,7 @@ button {
   }
 
   .zfc-home-who__copy {
-    font-size: 16px;
-    line-height: 1.42;
+    line-height: 1.32;
   }
 
   .zfc-home-who__copy p {
@@ -1664,12 +1736,11 @@ button {
   }
 
   .zfc-home-who__heading {
-    font-size: clamp(34px, 10vw, 44px);
+    font-size: clamp(2.1rem, 9.2vw, 3rem);
   }
 
   .zfc-home-who__copy {
-    font-size: 15px;
-    line-height: 1.42;
+    line-height: 1.34;
   }
 
   .zfc-home-who__group-img {
@@ -2112,10 +2183,11 @@ button {
 }
 
 .zfc-visa-steps__body {
-  max-width: 270px;
-  font-size: clamp(15px, 1.03vw, 20px);
-  line-height: 1.45;
-  color: #8a8a8a;
+  max-width: 330px;
+  font-size: clamp(16px, 1.08vw, 20px);
+  font-weight: 500;
+  line-height: 1.44;
+  color: #4a4a4a;
   margin: 0;
 }
 
@@ -3990,8 +4062,9 @@ button {
   .zfc-hero__cta-group .zfc-btn {
     width: 100%;
     justify-content: center;
-    padding: 12px 14px;
-    font-size: clamp(0.9rem, 4.5vw, 1.05rem);
+    min-height: 40px;
+    padding: 6px 8px 6px 14px;
+    font-size: 0.92rem;
     text-align: center;
     white-space: normal;
   }

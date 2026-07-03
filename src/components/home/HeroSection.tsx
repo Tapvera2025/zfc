@@ -1,5 +1,16 @@
 import Link from "next/link";
 
+function HeroCtaArrow() {
+  return (
+    <span className="zfc-hero__cta-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path d="M7 17 17 7" />
+        <path d="M10 7h7v7" />
+      </svg>
+    </span>
+  );
+}
+
 interface HeroSectionProps {
   title?: string;
   subtitle?: string;
@@ -52,10 +63,12 @@ export default function HeroSection({
           )}
           <div className="zfc-hero__cta-group">
             <Link href={ctaHref} className="zfc-btn zfc-btn--red" id="hero-explore-btn">
-              {ctaText} <span aria-hidden="true">↗</span>
+              <span>{ctaText}</span>
+              <HeroCtaArrow />
             </Link>
             <Link href="/book-consultation" className="zfc-btn zfc-btn--red" id="hero-consultation-btn">
-              Book a Consultation <span aria-hidden="true">↗</span>
+              <span>Book a Consultation</span>
+              <HeroCtaArrow />
             </Link>
           </div>
         </div>

@@ -3,6 +3,9 @@ import Link from "next/link";
 
 type ServiceCard = { title: string; description: string; href: string; image?: string };
 
+const SERVICES_HEADING =
+  "ZF Canada Immigration Solutions & Immigration Consultants Offer Services Tailored to Your Needs";
+
 interface ServicesSectionProps {
   heading?: string;
   intro?: string;
@@ -40,8 +43,19 @@ function resolveServiceImage(image?: string) {
   return LEGACY_IMAGE_MAP[image] ?? image;
 }
 
+function renderServicesHeading(heading: string) {
+  if (heading !== SERVICES_HEADING) return heading;
+
+  return (
+    <>
+      <span>ZF Canada Immigration Solutions &amp; Immigration Consultants</span>
+      <span>Offer Services Tailored to Your Needs</span>
+    </>
+  );
+}
+
 export default function ServicesSection({
-  heading = "ZF Canada Immigration Solutions & Immigration Consultants Offer Services Tailored to Your Needs",
+  heading = SERVICES_HEADING,
   intro,
   cards,
 }: ServicesSectionProps) {
@@ -62,7 +76,7 @@ export default function ServicesSection({
           </svg>
           OUR SERVICES
         </div>
-        <h2 className="zfc-svc-list__heading">{heading}</h2>
+        <h2 className="zfc-svc-list__heading">{renderServicesHeading(heading)}</h2>
         {intro && <p className="zfc-svc-list__intro">{intro}</p>}
       </div>
 

@@ -43,7 +43,8 @@ export default function HomeWhoWeAreSection() {
           </div>
 
           <h2 className="zfc-home-who__heading" id="home-who-heading">
-            Leading Immigration Consulting Firm Canada
+            <span>Leading Immigration</span>
+            <span>Consulting Firm Canada</span>
           </h2>
 
           <div className="zfc-home-who__copy">
