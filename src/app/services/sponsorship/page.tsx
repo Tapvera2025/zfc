@@ -16,10 +16,22 @@ export const metadata: Metadata = {
 };
 
 
-const sponsorshipIntroParagraphs = [
-  "The Canadian sponsorship program is aimed at helping families reunite and allowing the citizens and permanent residents of Canada to sponsor certain family members to become permanent residents of Canada through family sponsorship. As such, you can use your family sponsorship privileges to invite your spouse or common-law partner, your children, and even your parents and grandparents to join you in Canada.",
-  "In the case of sponsorship of a family member, one is required to financially guarantee the sponsored person for a period and assure the relevant authorities that they will not require social assistance in Canada. There are certain conditions to qualify as an eligible sponsor and the relevant family documentation must be provided.",
-  "The family sponsorship program is created to bring together loved ones and grant the latter the chance to live permanently in Canada. Immigrating to Canada may be difficult but with proper preparations and correct documentation it becomes easy.",
+const sponsorshipIntroSummary =
+  "The Canadian sponsorship program helps families reunite by allowing Canadian citizens and permanent residents to sponsor eligible family members for permanent residence.";
+
+const sponsorshipIntroPoints = [
+  {
+    lead: "Eligible family members",
+    text: "may include a spouse, common-law partner, children, parents, and grandparents.",
+  },
+  {
+    lead: "Sponsor responsibility",
+    text: "includes financially supporting the sponsored person and confirming they will not need social assistance in Canada.",
+  },
+  {
+    lead: "Complete documentation",
+    text: "is important because family sponsorship depends on eligibility, relationship proof, and the right supporting evidence.",
+  },
 ];
 
 const sponsorshipQualifiesBullets = [
@@ -41,11 +53,34 @@ const sponsorshipQualifiesBullets = [
   },
   {
     lead: "Parents and grandparents",
-    text: "through the Parents amd Grandparents Sponsorship Program",
+    text: "through the Parents and Grandparents Sponsorship Program",
   },
   {
     lead: "Certain other relatives",
     text: "in limited situations where no closer family members are available for sponsorship",
+  },
+];
+
+const sponsorshipEligibilityCriteria = [
+  "The sponsor should be a Canadian citizen or permanent resident.",
+  "The sponsor must be 18 years or older.",
+  "The sponsor needs to meet all obligations related to sponsorship.",
+  "The sponsor must financially support the sponsored relative during the required time frame.",
+  "Additional requirements may depend on the program type, relationship, and applicant's immigration history.",
+];
+
+const sponsorshipProgramItems = [
+  {
+    title: "Spousal Sponsorship",
+    text: "Canadian citizens and permanent residents may apply for their spouses or partners to receive permanent residency status. Proof of an authentic relationship and complete IRCC documentation are essential.",
+  },
+  {
+    title: "Parents and Grandparents Sponsorship",
+    text: "Canadian citizens and permanent residents may sponsor parents or grandparents for immigration to Canada when they meet IRCC eligibility requirements.",
+  },
+  {
+    title: "Dependent Child Sponsorship",
+    text: "Eligible Canadian citizens and permanent residents can sponsor dependent children so families can remain united in Canada.",
   },
 ];
 
@@ -94,11 +129,17 @@ export default function SponsorshipPage() {
               </h3>
 
               <div className="zfc-sponsorship-intro__copy">
-                {sponsorshipIntroParagraphs.map((paragraph) => (
-                  <p key={paragraph} className="zfc-sponsorship-intro__text">
-                    {paragraph}
-                  </p>
-                ))}
+                <p className="zfc-sponsorship-intro__text">
+                  {sponsorshipIntroSummary}
+                </p>
+
+                <ul className="zfc-sponsorship-intro__list">
+                  {sponsorshipIntroPoints.map((item) => (
+                    <li key={item.lead}>
+                      <strong>{item.lead}</strong> - {item.text}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <Link href="/book-consultation" className="zfc-sponsorship-intro__cta">
@@ -161,9 +202,11 @@ export default function SponsorshipPage() {
                 ))}
               </ul>
 
-              <p className="zfc-sponsorship-qualifies__text">
-                The sponsor is supposed to pay certain funds to help the sponsored relative during the specified time frame and ensure that they are not dependent on social services. There could be additional criteria based on the type of sponsorship program, nature of the relationship, and immigration background of the applicant.
-              </p>
+              <ul className="zfc-sponsorship-qualifies__criteria-list">
+                {sponsorshipEligibilityCriteria.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
 
               <p className="zfc-sponsorship-qualifies__text">
                 Due to the diversity of criteria used, one may benefit from receiving expert advice prior to applying for sponsorship in order to comply with all relevant eligibility criteria.
@@ -183,32 +226,21 @@ export default function SponsorshipPage() {
 
       <section className="zfc-sponsorship-programs" aria-labelledby="sponsorship-programs-heading">
         <div className="zfc-sponsorship-programs__inner">
-          <div className="zfc-sponsorship-programs__block">
-            <h2 id="sponsorship-programs-heading" className="zfc-sponsorship-programs__heading">
-              Understanding Spousal Sponsorship in Canada
-            </h2>
-            <p className="zfc-sponsorship-programs__text">
-              In Spousal Sponsorship in Canada, Canadian citizens and permanent residents may apply for their spouses or partners to receive permanent residency status. Proof of an authentic relationship is needed from the applicant, who must submit documentation to IRCC. An adequately completed application will aid in obtaining a successful sponsorship for family reunion in Canada.
-            </p>
-          </div>
-
-          <div className="zfc-sponsorship-programs__block">
-            <h2 className="zfc-sponsorship-programs__heading">
-              Parents and Grandparents Sponsorship
-            </h2>
-            <p className="zfc-sponsorship-programs__text">
-              Parents and Grandparents Sponsorship Program Canadian citizens and permanent residents are permitted to sponsor their parents or grandparents for immigration into Canada under certain conditions. They have to be eligible according to the criteria established by the IRCC. This sponsorship is important as it brings families together, providing family members an opportunity to reside with their loved ones in Canada.
-            </p>
-          </div>
-
-          <div className="zfc-sponsorship-programs__block">
-            <h2 className="zfc-sponsorship-programs__heading">
-              Dependent Child Sponsorship
-            </h2>
-            <p className="zfc-sponsorship-programs__text">
-              Through Dependent Child Sponsorship, eligible Canadian citizens and permanent residents have the opportunity to sponsor their children and bring them into Canada as permanent residents. By facilitating the process of sponsorship, the program aims at keeping families united through letting children have a chance to live and develop their career in Canada.
-            </p>
-          </div>
+          <ul className="zfc-sponsorship-programs__list">
+            {sponsorshipProgramItems.map((program, index) => (
+              <li key={program.title} className="zfc-sponsorship-programs__item">
+                <h2
+                  id={index === 0 ? "sponsorship-programs-heading" : undefined}
+                  className="zfc-sponsorship-programs__heading"
+                >
+                  {program.title}
+                </h2>
+                <p className="zfc-sponsorship-programs__text">
+                  {program.text}
+                </p>
+              </li>
+            ))}
+          </ul>
 
           <div className="zfc-sponsorship-programs__media">
             <Image

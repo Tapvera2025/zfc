@@ -134,7 +134,8 @@ export default function PrCardCitizenshipPage() {
           <ul className="zfc-pr-card-benefits__list">
             {permanentResidentBenefits.map((benefit) => (
               <li key={benefit.label}>
-                <strong>{benefit.label}</strong> – {benefit.text}
+                <span className="zfc-pr-card-benefits__benefit-title">{benefit.label}</span>
+                <span className="zfc-pr-card-benefits__benefit-text">{benefit.text}</span>
               </li>
             ))}
           </ul>

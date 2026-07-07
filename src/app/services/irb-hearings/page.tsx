@@ -46,6 +46,14 @@ const irbDivisions = [
   },
 ];
 
+const irbHearingPoints = [
+  "The board member reviews your application, documents, and supporting evidence.",
+  "You may be asked questions about your case and the information you submitted.",
+  "Witnesses or interpreters may be included when the case requires them.",
+  "Hearings may take place in person, by videoconference, or by telephone.",
+  "After reviewing the information, the board member issues a decision.",
+];
+
 const irbFaqQuestions = [
   "How Do I Start My Canada Immigration Process?",
   "Benefits of Choosing ZF Canada?",
@@ -188,9 +196,17 @@ export default function IrbHearingsPage() {
           </h2>
 
           <div className="zfc-irb-hearing__layout">
-            <p className="zfc-irb-hearing__body">
-              An IRB hearing is a process during which a board member considers your case along with the information you have submitted. During the process, you may be questioned regarding your application, documents, and other related aspects. Witnesses or interpreters might be included in the hearing as well, depending on the case requirements. A hearing takes place either face-to-face, through videoconference or telephone calls. In the end, after all the information has been considered, the board member gives their verdict on your case or at some other time.
-            </p>
+            <div className="zfc-irb-hearing__copy">
+              <p className="zfc-irb-hearing__body">
+                An IRB hearing is a formal process where a board member reviews your case and the information you have submitted.
+              </p>
+
+              <ul className="zfc-irb-hearing__points">
+                {irbHearingPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
 
             <div className="zfc-irb-hearing__image-wrap">
               <Image

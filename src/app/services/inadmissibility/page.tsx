@@ -148,6 +148,18 @@ export default function InadmissibilityPage() {
                   </li>
                 ))}
               </ul>
+
+              <p className="zfc-inadmissibility-admissibility__closing">
+                Our experienced team will thoroughly review your case and create a strategy specifically designed to help you achieve your immigration goals with confidence.
+              </p>
+
+              <Link href="/free-assessment" className="zfc-inadmissibility-admissibility__cta">
+                <span>Get Expert Immigration Advice</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </Link>
             </div>
 
             <div className="zfc-inadmissibility-admissibility__media">
@@ -161,18 +173,6 @@ export default function InadmissibilityPage() {
               />
             </div>
           </div>
-
-          <p className="zfc-inadmissibility-admissibility__closing">
-            Our experienced team will thoroughly review your case and create a strategy specifically designed to help you achieve your immigration goals with confidence.
-          </p>
-
-          <Link href="/free-assessment" className="zfc-inadmissibility-admissibility__cta">
-            <span>Get Expert Immigration Advice</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M8 7h9v9" />
-            </svg>
-          </Link>
         </div>
       </section>
 

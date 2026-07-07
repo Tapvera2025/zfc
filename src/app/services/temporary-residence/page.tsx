@@ -180,20 +180,19 @@ export default function TemporaryResidencePage() {
               Getting Temporary Residence in Canada might turn out to be a difficult endeavor, especially when there are problems with meeting the conditions set by immigration officers. Even small errors or lack of details may lead to the refusal of one&apos;s application.
             </p>
 
+            <p className="zfc-temporary-refusals__lead">
+              Common reasons for refusal include:
+            </p>
+
             <ul className="zfc-temporary-refusals__list">
-              <li>
-                Common reasons for refusal include:
-                <ul>
-                  <li>Insufficient financial evidence to support your stay in Canada.</li>
-                  <li>An unclear purpose for travel, study, work, or family visits.</li>
-                  <li>Lack of strong ties to your home country, such as employment, family, or property ownership.</li>
-                  <li>Missing, incomplete, or inconsistent supporting documents.</li>
-                  <li>Concerns that the applicant may not leave Canada at the end of their authorized stay.</li>
-                  <li>Previous immigration violations or negative travel history.</li>
-                  <li>Medical, criminal, or security-related inadmissibility issues.</li>
-                  <li>Misrepresentation or inaccurate information provided during the application process.</li>
-                </ul>
-              </li>
+              <li>Insufficient financial evidence to support your stay in Canada.</li>
+              <li>An unclear purpose for travel, study, work, or family visits.</li>
+              <li>Lack of strong ties to your home country, such as employment, family, or property ownership.</li>
+              <li>Missing, incomplete, or inconsistent supporting documents.</li>
+              <li>Concerns that the applicant may not leave Canada at the end of their authorized stay.</li>
+              <li>Previous immigration violations or negative travel history.</li>
+              <li>Medical, criminal, or security-related inadmissibility issues.</li>
+              <li>Misrepresentation or inaccurate information provided during the application process.</li>
             </ul>
 
             <p>
