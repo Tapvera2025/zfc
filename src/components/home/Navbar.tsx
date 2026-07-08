@@ -101,7 +101,7 @@ export default function Navbar() {
                     onMouseEnter={() => setServicesOpen(true)}
                     onMouseLeave={() => setServicesOpen(false)}
                   >
-                    <div className="flex items-center gap-1 font-medium text-[#111] hover:text-[#d71920] transition-colors py-2 whitespace-nowrap"
+                    <div className="flex items-center gap-1 font-semibold text-[#111] hover:text-[#d71920] transition-colors py-2 whitespace-nowrap"
                          style={{ fontSize: 'clamp(17px, 1.18vw, 23px)' }}>
                       <Link href={link.href}>{link.label}</Link>
                       <svg xmlns="http://www.w3.org/2000/svg" className={`w-4 h-4 transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -119,7 +119,7 @@ export default function Navbar() {
                             <Link
                               key={item.label}
                               href={item.href}
-                              className="group flex min-w-0 items-center justify-between rounded-lg py-2 pl-4 pr-2.5 text-[13px] font-medium text-[#222] transition-colors hover:bg-[#cc1f1f]/[0.07] hover:text-[#cc1f1f]"
+                              className="group flex min-w-0 items-center justify-between rounded-lg py-2 pl-4 pr-2.5 text-[13px] font-semibold text-[#222] transition-colors hover:bg-[#cc1f1f]/[0.07] hover:text-[#cc1f1f]"
                             >
                               <span className="min-w-0 flex-1 truncate">{item.label}</span>
                               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="ml-1 shrink-0 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">
@@ -129,7 +129,7 @@ export default function Navbar() {
                           ))}
                         </div>
                         <div className="border-t border-black/[0.06] px-4 pb-2.5 pt-2">
-                          <Link href={link.href} className="inline-flex w-fit items-center gap-1 text-[12px] font-medium text-[#cc1f1f] transition-all hover:gap-2">
+                          <Link href={link.href} className="inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-[#cc1f1f] transition-all hover:gap-2">
                             View All Services <span>→</span>
                           </Link>
                         </div>
@@ -140,7 +140,7 @@ export default function Navbar() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    className="font-medium text-[#111] hover:text-[#d71920] transition-colors py-2 whitespace-nowrap"
+                    className="font-semibold text-[#111] hover:text-[#d71920] transition-colors py-2 whitespace-nowrap"
                     style={{ fontSize: 'clamp(17px, 1.18vw, 23px)' }}
                   >
                     {link.label}
@@ -164,7 +164,7 @@ export default function Navbar() {
             {/* CTA BUTTON */}
             <Link
               href="/book-consultation"
-              className="bg-[#cc1f1f] hover:bg-[#a81515] text-white font-medium rounded-full flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
+              className="bg-[#cc1f1f] hover:bg-[#a81515] text-white font-semibold rounded-full flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
               style={{ padding: 'clamp(12px, 1vw, 16px) clamp(20px, 1.75vw, 32px)', fontSize: 'clamp(17px, 1.18vw, 23px)' }}
             >
               Get Consultation <span className="leading-none ml-1" style={{ fontSize: '1.1em' }}>›</span>
@@ -199,7 +199,7 @@ export default function Navbar() {
                   <div key={link.label} className="border-b border-gray-100 pb-5">
                     <button
                       onClick={() => setServicesOpen(!servicesOpen)}
-                      className="flex items-center justify-between w-full text-left text-[22px] font-medium text-[#111]"
+                      className="flex items-center justify-between w-full text-left text-[22px] font-semibold text-[#111]"
                     >
                       {link.label}
                       <svg xmlns="http://www.w3.org/2000/svg" className={`w-6 h-6 transition-transform ${servicesOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -208,11 +208,11 @@ export default function Navbar() {
                     </button>
                     {servicesOpen && (
                       <div className="mt-4 flex flex-col gap-4 pl-5 border-l-2 border-gray-100">
-                        <Link href={link.href} className="text-[19px] font-medium text-[#d71920] hover:underline">
+                        <Link href={link.href} className="text-[19px] font-semibold text-[#d71920] hover:underline">
                           All Services
                         </Link>
                         {link.dropdown?.map((item) => (
-                          <Link key={item.label} href={item.href} className="text-[19px] font-medium text-[#555] hover:text-[#d71920]">
+                          <Link key={item.label} href={item.href} className="text-[19px] font-semibold text-[#555] hover:text-[#d71920]">
                             {item.label}
                           </Link>
                         ))}
@@ -220,7 +220,7 @@ export default function Navbar() {
                     )}
                   </div>
                 ) : (
-                  <Link key={link.label} href={link.href} className="text-[22px] font-medium text-[#111] border-b border-gray-100 pb-5">
+                  <Link key={link.label} href={link.href} className="text-[22px] font-semibold text-[#111] border-b border-gray-100 pb-5">
                     {link.label}
                   </Link>
                 )
@@ -230,7 +230,7 @@ export default function Navbar() {
                 <div className="relative w-[150px] h-[45px] mx-auto">
                   <Image src="/assets/rcic-badge.png" alt="RCIC-IRB" fill className="object-contain" />
                 </div>
-                <Link href="/book-consultation" className="bg-[#cc1f1f] text-white text-[20px] font-medium px-8 py-4 rounded-xl flex items-center justify-center gap-2 text-center w-full">
+                <Link href="/book-consultation" className="bg-[#cc1f1f] text-white text-[20px] font-semibold px-8 py-4 rounded-xl flex items-center justify-center gap-2 text-center w-full">
                   Get Consultation <span>›</span>
                 </Link>
               </div>

@@ -9,6 +9,14 @@ type MixedHeadingTextProps = {
 
 const LEADING_ARTICLES = new Set(["a", "an", "the"]);
 
+function isWordChar(char: string | undefined) {
+  return Boolean(char && /[A-Za-z0-9]/.test(char));
+}
+
+function isWholePhraseMatch(text: string, index: number, length: number) {
+  return !isWordChar(text[index - 1]) && !isWordChar(text[index + length]);
+}
+
 function renderWithBoldPhrases(text: string, phrases: string[]) {
   if (phrases.length === 0) return text;
 
@@ -26,7 +34,11 @@ function renderWithBoldPhrases(text: string, phrases: string[]) {
     let nextPhrase = "";
 
     for (const phrase of normalizedPhrases) {
-      const index = lowerText.indexOf(phrase.lower, cursor);
+      let index = lowerText.indexOf(phrase.lower, cursor);
+      while (index !== -1 && !isWholePhraseMatch(text, index, phrase.original.length)) {
+        index = lowerText.indexOf(phrase.lower, index + 1);
+      }
+
       if (
         index !== -1 &&
         (nextIndex === -1 || index < nextIndex || (index === nextIndex && phrase.original.length > nextPhrase.length))

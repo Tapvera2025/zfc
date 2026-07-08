@@ -18,6 +18,11 @@
   font-family: var(--fa-font-b);
 }
 
+.zfc-assessment-page .zfc-about-hero__bg img {
+  transform: scale(1.1);
+  transform-origin: center;
+}
+
 /* ════════════════════════════════════════════════════════════
    FORM SECTION — outer + decorative dots + card
    ════════════════════════════════════════════════════════════ */
