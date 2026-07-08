@@ -32,7 +32,7 @@ ul   { list-style: none; }
 
   .zfc-services-page .zfc-about-hero.zfc-blog-hero {
     min-height: clamp(360px, 32vw, 560px);
-    border-radius: 0 0 48px 48px;
+    border-radius: clamp(22px, 2.3vw, 48px);
   }
 
   .zfc-services-page .zfc-blog-hero .zfc-about-hero__content {
@@ -41,7 +41,8 @@ ul   { list-style: none; }
   }
 
   .zfc-services-page .zfc-blog-hero .zfc-about-hero__title {
-    font-size: clamp(4.2rem, 6.4vw, 7.2rem);
+    font-size: var(--zfc-banner-title-size-desktop) !important;
+    letter-spacing: 0 !important;
   }
 
   .zfc-services-page .zfc-blog-hero .zfc-about-hero__breadcrumb-link,

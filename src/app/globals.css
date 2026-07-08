@@ -7,10 +7,14 @@
   --zfc-body-font-stack: wfont_8aaa1f_f9106bcb0bd54cdd91143aff21b21794, wf_f9106bcb0bd54cdd91143aff2, orig_poppins_light, var(--font-poppins), "Poppins", system-ui, sans-serif;
   --zfc-font-heading: var(--zfc-heading-font-stack);
   --zfc-font-body: var(--zfc-body-font-stack);
-  --zfc-copy-size: clamp(15.5px, 0.28vw + 14.4px, 17px);
+  --zfc-copy-size: 14px;
   --zfc-copy-line-height: 1.66;
   --zfc-copy-paragraph-gap: 1.25em;
   --zfc-copy-letter-spacing: 0.01em;
+  --zfc-banner-title-size: 26.6px;
+  --zfc-banner-title-size-tablet: 22.4px;
+  --zfc-banner-title-size-mobile: 18.9px;
+  --zfc-banner-title-size-desktop: clamp(2.205rem, 3.36vw, 3.78rem);
 }
 
 @theme inline {

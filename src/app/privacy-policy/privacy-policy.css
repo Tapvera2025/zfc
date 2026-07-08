@@ -29,7 +29,29 @@
 }
 
 .zfc-privacy-hero .zfc-about-hero__title {
-  font-size: clamp(2.4rem, 4.2vw, 5rem);
+  font-size: var(--zfc-banner-title-size) !important;
+  letter-spacing: 0 !important;
+}
+
+@media (min-width: 901px) {
+  .zfc-privacy-hero .zfc-about-hero__title {
+    font-size: var(--zfc-banner-title-size-desktop) !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .zfc-privacy-hero .zfc-about-hero__title {
+    font-size: var(--zfc-banner-title-size-tablet) !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .zfc-privacy-hero .zfc-about-hero__title {
+    font-size: var(--zfc-banner-title-size-mobile) !important;
+    letter-spacing: 0 !important;
+  }
 }
 
 .zfc-privacy-content {

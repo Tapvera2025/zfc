@@ -162,7 +162,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   gap: 4px;
   padding: 9px clamp(7px, 0.7vw, 12px);
   font-size: clamp(19px, 1.28vw, 24px);
-  font-weight: 600;
+  font-weight: 500;
   color: #1a1a2e;
   border-radius: 8px;
   white-space: nowrap;
@@ -253,7 +253,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .zfc-about-nav__dropdown-footer a {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--zfc-red);
   text-decoration: none;
   display: inline-flex;
@@ -286,7 +286,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   background: var(--zfc-red);
   color: #ffffff;
   font-size: 19px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 13px 26px;
   border-radius: 50px;
   white-space: nowrap;
@@ -323,7 +323,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   padding: 13px 8px;
   font-size: 19px;
   font-family: var(--zfc-body-font-stack);
-  font-weight: 600;
+  font-weight: 500;
   color: #1a1a2e;
   border-bottom: 1px solid #f5f5f5;
   text-decoration: none;
@@ -477,8 +477,11 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   font-weight: 700;
   color: #080808;
   line-height: 1.08;
-  margin: clamp(22px, 2vw, 30px) 0 0;
+  margin: clamp(22px, 2vw, 30px) auto 0;
+  width: min(100%, 1180px);
   max-width: 1180px;
+  align-self: center;
+  text-align: center;
 }
 
 .zfc-about-intro__heading span {
@@ -1577,12 +1580,53 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   object-position: center;
 }
 
+.zfc-about-page .zfc-contact--journey {
+  padding: clamp(72px, 7vw, 120px) clamp(24px, 6.25vw, 8rem);
+}
+
+.zfc-about-page .zfc-contact--journey .zfc-contact__inner {
+  grid-template-columns: minmax(0, 0.84fr) minmax(460px, 1.16fr);
+  gap: clamp(64px, 6vw, 128px);
+  max-width: 1360px;
+}
+
+.zfc-about-page .zfc-contact--journey .zfc-contact__heading {
+  max-width: 580px;
+  font-size: clamp(30px, 2.35vw, 44px);
+  line-height: 1.1;
+  letter-spacing: 0.045em !important;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.zfc-about-page .zfc-contact--journey .zfc-contact__heading .zfc-heading-line,
+.zfc-about-page .zfc-contact--journey .zfc-contact__heading-red {
+  display: block;
+}
+
+.zfc-about-page .zfc-contact--journey .zfc-contact__right {
+  min-height: clamp(560px, 44vw, 720px);
+}
+
 @media (max-width: 900px) {
   .zfc-contact__inner {
     grid-template-columns: 1fr;
   }
 
+  .zfc-about-page .zfc-contact--journey .zfc-contact__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(36px, 7vw, 56px);
+  }
+
   .zfc-contact__right {
+    min-height: clamp(430px, 105vw, 720px);
+  }
+
+  .zfc-about-page .zfc-contact--journey .zfc-contact__heading {
+    max-width: 100%;
+  }
+
+  .zfc-about-page .zfc-contact--journey .zfc-contact__right {
     min-height: clamp(430px, 105vw, 720px);
   }
 }
@@ -1600,6 +1644,10 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   .zfc-contact__upload {
     flex-direction: column;
     gap: 10px;
+  }
+
+  .zfc-about-page .zfc-contact--journey {
+    padding-inline: 20px;
   }
 }
 
@@ -2425,7 +2473,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 .zfc-shared-page-header .zfc-about-nav__link {
   padding: 8px clamp(6px, 0.58vw, 11px);
   font-size: clamp(15px, 0.9vw, 19px);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .zfc-shared-page-header .zfc-about-nav__sep {
@@ -2470,5 +2518,31 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 
   .zfc-shared-page-header .zfc-about-nav__logo {
     width: clamp(84px, 26vw, 118px);
+  }
+}
+
+.zfc-about-page .zfc-about-hero__title {
+  font-size: var(--zfc-banner-title-size) !important;
+  letter-spacing: 0 !important;
+}
+
+@media (min-width: 901px) {
+  .zfc-about-page .zfc-about-hero__title {
+    font-size: var(--zfc-banner-title-size-desktop) !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .zfc-about-page .zfc-about-hero__title {
+    font-size: var(--zfc-banner-title-size-tablet) !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .zfc-about-page .zfc-about-hero__title {
+    font-size: var(--zfc-banner-title-size-mobile) !important;
+    letter-spacing: 0 !important;
   }
 }

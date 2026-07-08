@@ -91,10 +91,10 @@ export default function HomeWhoWeAreSection() {
 
         <div className="zfc-home-who__media">
           <Image
-            src="/assets/home-who-border-officer.png"
-            alt="Canadian border officer reviewing a traveler's passport"
+            src="/assets/home-who-canada-skyline.png"
+            alt="Canadian flag with Toronto skyline and ZF Canada maple leaf logo"
             fill
-            sizes="(max-width: 900px) min(92vw, 440px), 27vw"
+            sizes="(max-width: 900px) min(92vw, 440px), 31vw"
             className="zfc-home-who__group-img"
           />
         </div>
