@@ -11,8 +11,8 @@
   --bk-border:     #e5e5e5;
   --bk-text:       #1a1a1a;
   --bk-muted:      #6b7280;
-  --bk-font-h:     var(--font-itim), system-ui, sans-serif;
-  --bk-font-b:     var(--font-eb-garamond), "EB Garamond", serif;
+  --bk-font-h:     var(--zfc-heading-font-stack);
+  --bk-font-b:     var(--zfc-body-font-stack);
   --bk-trans:      200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 

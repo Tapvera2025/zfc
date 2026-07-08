@@ -121,13 +121,13 @@ export default function HumanitarianCompassionatePage() {
 
       <main className="zfc-hc-intro" aria-labelledby="humanitarian-intro-heading">
         <div className="zfc-hc-intro__inner">
-          <h2 id="humanitarian-intro-heading" className="zfc-hc-intro__heading">
+          <h2 id="humanitarian-intro-heading" className="zfc-hc-intro__heading zfc-heading-balanced">
             Expert Assistance for Humanitarian &amp;{" "}
-            <span>Compassionate Applications in Canada</span>
+            <span><strong>Compassionate Applications in Canada</strong></span>
           </h2>
 
-          <h3 className="zfc-hc-intro__subheading">
-            What Does Humanitarian &amp; Compassionate in Canada Mean for Applicants?
+          <h3 className="zfc-hc-intro__subheading zfc-heading-balanced">
+            What Does <strong>Humanitarian &amp; Compassionate</strong> in Canada Mean for Applicants?
           </h3>
 
           <p className="zfc-hc-intro__body">
@@ -167,8 +167,8 @@ export default function HumanitarianCompassionatePage() {
 
       <section className="zfc-hc-eligibility" aria-labelledby="humanitarian-eligibility-heading">
         <div className="zfc-hc-eligibility__inner">
-          <h2 id="humanitarian-eligibility-heading" className="zfc-hc-eligibility__heading">
-            Who Is Eligible for Humanitarian Compassionate Cases in Canada?
+          <h2 id="humanitarian-eligibility-heading" className="zfc-hc-eligibility__heading zfc-heading-balanced">
+            Who Is Eligible for <strong>Humanitarian Compassionate Cases</strong> in Canada?
           </h2>
 
           <p className="zfc-hc-eligibility__text">
@@ -201,8 +201,8 @@ export default function HumanitarianCompassionatePage() {
 
       <section className="zfc-hc-common" aria-labelledby="humanitarian-common-heading">
         <div className="zfc-hc-common__inner">
-          <h2 id="humanitarian-common-heading" className="zfc-hc-common__heading">
-            Common Humanitarian Compassionate Cases in Canada
+          <h2 id="humanitarian-common-heading" className="zfc-hc-common__heading zfc-heading-balanced">
+            Common <strong>Humanitarian Compassionate Cases</strong> in Canada
           </h2>
 
           <div className="zfc-hc-common__grid">
@@ -242,7 +242,7 @@ export default function HumanitarianCompassionatePage() {
         excludeSlug="humanitarian-compassionate"
         heading={(
           <>
-            ZF Immigration Solutions & Immigration Consultants
+            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
             offer services tailored to your needs
           </>
@@ -251,8 +251,8 @@ export default function HumanitarianCompassionatePage() {
 
       <section className="zfc-hc-strengthen" aria-labelledby="humanitarian-strengthen-heading">
         <div className="zfc-hc-strengthen__inner">
-          <h2 id="humanitarian-strengthen-heading" className="zfc-hc-strengthen__heading">
-            Circumstances That May Strengthen a Humanitarian &amp; Compassionate Application
+          <h2 id="humanitarian-strengthen-heading" className="zfc-hc-strengthen__heading zfc-heading-balanced">
+            Circumstances That May Strengthen a <strong>Humanitarian &amp; Compassionate Application</strong>
           </h2>
 
           <div className="zfc-hc-strengthen__top">
@@ -280,7 +280,7 @@ export default function HumanitarianCompassionatePage() {
           </div>
 
           <div className="zfc-hc-strengthen__block">
-            <h3 className="zfc-hc-strengthen__subheading">How to Strengthen Your Application</h3>
+            <h3 className="zfc-hc-strengthen__subheading zfc-heading-balanced">How to <strong>Strengthen Your Application</strong></h3>
             <p className="zfc-hc-strengthen__text">
               A strong application can improve your chances of success. Supporting evidence may include:
             </p>
@@ -295,7 +295,7 @@ export default function HumanitarianCompassionatePage() {
           </div>
 
           <div className="zfc-hc-strengthen__block">
-            <h3 className="zfc-hc-strengthen__subheading">Processing Times and Legal Support</h3>
+            <h3 className="zfc-hc-strengthen__subheading zfc-heading-balanced">Processing Times and <strong>Legal Support</strong></h3>
             <p className="zfc-hc-strengthen__text">
               Applying for Humanitarian and Compassionate (H&amp;C) cases in Canada takes several months, and each one is judged based on its own strengths. If accepted, you could get permanent residency.
             </p>

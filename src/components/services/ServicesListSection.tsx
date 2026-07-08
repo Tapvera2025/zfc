@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 
 const services = [
   {
@@ -84,11 +85,13 @@ interface ServicesListSectionProps {
 export default function ServicesListSection({
   className,
   excludeSlug,
-  heading = <>Choose Required Services<br />From Our List</>,
+  heading = "Choose Required Services\nFrom Our List",
 }: ServicesListSectionProps) {
   const visibleServices = excludeSlug
     ? services.filter((service) => service.slug !== excludeSlug)
     : services;
+  const headingContent =
+    typeof heading === "string" ? <ServiceHeadingText text={heading} /> : heading;
 
   return (
     <section className={`zfc-svc-list${className ? ` ${className}` : ""}`} aria-labelledby="svc-list-heading">
@@ -106,8 +109,8 @@ export default function ServicesListSection({
           </svg>
           OUR SERVICES
         </div>
-        <h2 className="zfc-svc-list__heading" id="svc-list-heading">
-          {heading}
+        <h2 className="zfc-svc-list__heading zfc-heading-balanced" id="svc-list-heading">
+          {headingContent}
         </h2>
       </div>
 

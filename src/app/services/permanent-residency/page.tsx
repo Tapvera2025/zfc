@@ -114,15 +114,15 @@ export default function PermanentResidencyPage() {
 
       <main className="zfc-permanent-residency-intro" aria-labelledby="permanent-residency-intro-heading">
         <div className="zfc-permanent-residency-intro__inner">
-          <h2 id="permanent-residency-intro-heading" className="zfc-permanent-residency-intro__heading">
+          <h2 id="permanent-residency-intro-heading" className="zfc-permanent-residency-intro__heading zfc-heading-balanced">
             Start Your Permanent Residency
-            <span>Journey in Canada</span>
+            <span><strong>Journey in Canada</strong></span>
           </h2>
 
           <div className="zfc-permanent-residency-intro__layout">
             <div className="zfc-permanent-residency-intro__content">
-              <h3 className="zfc-permanent-residency-intro__subheading">
-                What Is Permanent Residency in Canada?
+              <h3 className="zfc-permanent-residency-intro__subheading zfc-heading-balanced">
+                What Is <strong>Permanent Residency</strong> in Canada?
               </h3>
 
               <div className="zfc-permanent-residency-intro__copy">
@@ -161,9 +161,9 @@ export default function PermanentResidencyPage() {
 
       <section className="zfc-permanent-residency-benefits" aria-labelledby="permanent-residency-benefits-heading">
         <div className="zfc-permanent-residency-benefits__inner">
-          <h2 id="permanent-residency-benefits-heading" className="zfc-permanent-residency-benefits__heading">
+          <h2 id="permanent-residency-benefits-heading" className="zfc-permanent-residency-benefits__heading zfc-heading-balanced">
             Key Benefits of Permanent
-            <span>Residency in Canada</span>
+            <span><strong>Residency in Canada</strong></span>
           </h2>
 
           <p className="zfc-permanent-residency-benefits__intro">
@@ -185,8 +185,8 @@ export default function PermanentResidencyPage() {
 
       <section className="zfc-permanent-residency-benefit-list" aria-labelledby="permanent-residency-benefit-list-heading">
         <div className="zfc-permanent-residency-benefit-list__inner">
-          <h2 id="permanent-residency-benefit-list-heading" className="zfc-permanent-residency-benefit-list__heading">
-            What Is Permanent Residency in Canada?
+          <h2 id="permanent-residency-benefit-list-heading" className="zfc-permanent-residency-benefit-list__heading zfc-heading-balanced">
+            What Is <strong>Permanent Residency</strong> in Canada?
           </h2>
 
           <ul className="zfc-permanent-residency-benefit-list__items">
@@ -203,9 +203,9 @@ export default function PermanentResidencyPage() {
 
       <section className="zfc-permanent-residency-eligibility" aria-labelledby="permanent-residency-eligibility-heading">
         <div className="zfc-permanent-residency-eligibility__inner">
-          <h2 id="permanent-residency-eligibility-heading" className="zfc-permanent-residency-eligibility__heading">
+          <h2 id="permanent-residency-eligibility-heading" className="zfc-permanent-residency-eligibility__heading zfc-heading-balanced">
             Eligibility Requirements for Permanent
-            <span>Residency in Canada</span>
+            <span><strong>Residency in Canada</strong></span>
           </h2>
 
           <div className="zfc-permanent-residency-eligibility__media">
@@ -245,9 +245,9 @@ export default function PermanentResidencyPage() {
 
       <section className="zfc-permanent-residency-basic" aria-labelledby="permanent-residency-basic-heading">
         <div className="zfc-permanent-residency-basic__inner">
-          <h2 id="permanent-residency-basic-heading" className="zfc-permanent-residency-basic__heading">
+          <h2 id="permanent-residency-basic-heading" className="zfc-permanent-residency-basic__heading zfc-heading-balanced">
             Basic Eligibility Requirements for
-            <span>Permanent Residency</span>
+            <span><strong>Permanent Residency</strong></span>
           </h2>
 
           <div className="zfc-permanent-residency-basic__media">
@@ -285,9 +285,9 @@ export default function PermanentResidencyPage() {
 
       <section className="zfc-permanent-residency-refusals" aria-labelledby="permanent-residency-refusals-heading">
         <div className="zfc-permanent-residency-refusals__inner">
-          <h2 id="permanent-residency-refusals-heading" className="zfc-permanent-residency-refusals__heading">
+          <h2 id="permanent-residency-refusals-heading" className="zfc-permanent-residency-refusals__heading zfc-heading-balanced">
             Common Reasons Permanent Residency
-            <span>Applications Are Refused</span>
+            <span><strong>Applications Are Refused</strong></span>
           </h2>
 
           <div className="zfc-permanent-residency-refusals__media">
@@ -326,7 +326,7 @@ export default function PermanentResidencyPage() {
         excludeSlug="permanent-residency"
         heading={(
           <>
-            ZF Immigration Solutions &amp; Immigration Consultants
+            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
             offer services tailored to your needs
           </>
@@ -348,9 +348,9 @@ export default function PermanentResidencyPage() {
         </div>
 
         <div className="zfc-permanent-residency-process__content">
-          <h3 className="zfc-permanent-residency-process__cta-heading">
+          <h3 className="zfc-permanent-residency-process__cta-heading zfc-heading-balanced">
             Start Your Permanent Residency
-            <span>Journey With ZF Canada</span>
+            <span><strong>Journey With ZF Canada</strong></span>
           </h3>
 
           <p className="zfc-permanent-residency-process__body">

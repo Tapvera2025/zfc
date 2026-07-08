@@ -1,4 +1,5 @@
 import Image from "next/image";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 interface AboutIntroSectionProps {
   heading?: string;
@@ -20,12 +21,12 @@ export default function AboutIntroSection({
 }: AboutIntroSectionProps) {
   const headingContent =
     heading === DEFAULT_HEADING ? (
-      <>
-        <span>ZF Canada - Trusted Canada Visa</span>
-        <span>Consultants Since 1992</span>
-      </>
+      <MixedHeadingText
+        text={"ZF Canada - Trusted Canada Visa\nConsultants Since 1992"}
+        boldPhrases={["Trusted Canada Visa"]}
+      />
     ) : (
-      heading
+      <MixedHeadingText text={heading} boldPhrases={["ZF Canada", "Canada Visa Consultants"]} />
     );
 
   const paragraphs = body
@@ -55,7 +56,7 @@ export default function AboutIntroSection({
             WHO WE ARE
           </div>
 
-          <h2 className="zfc-about-intro__heading" id="about-intro-heading">
+          <h2 className="zfc-about-intro__heading zfc-heading-balanced" id="about-intro-heading">
             {headingContent}
           </h2>
         </div>

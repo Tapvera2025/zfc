@@ -3,6 +3,14 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --zfc-heading-font-stack: wfont_459113_ebfb1394532347b3b7691d160bb35bd1, wf_ebfb1394532347b3b7691d160, orig_poppins_light, var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --zfc-body-font-stack: wfont_8aaa1f_f9106bcb0bd54cdd91143aff21b21794, wf_f9106bcb0bd54cdd91143aff2, orig_poppins_light, var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --zfc-font-heading: var(--zfc-heading-font-stack);
+  --zfc-font-body: var(--zfc-body-font-stack);
+  --zfc-copy-size: clamp(15.5px, 0.28vw + 14.4px, 17px);
+  --zfc-copy-line-height: 1.66;
+  --zfc-copy-paragraph-gap: 1.25em;
+  --zfc-copy-letter-spacing: 0.01em;
 }
 
 @theme inline {
@@ -17,10 +25,116 @@ body {
   --font-system-mono: "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-eb-garamond, var(--font-system-sans));
+  font-family: var(--zfc-font-body);
+  font-weight: 300;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--zfc-font-heading) !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+}
+
+h1 > strong,
+h2 > strong,
+h3 > strong,
+h4 > strong,
+h5 > strong,
+h6 > strong,
+.zfc-heading-bold,
+.zfc-heading-line--bold {
+  font-weight: 700 !important;
+}
+
+.zfc-heading-balanced {
+  font-family: var(--zfc-font-heading) !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+}
+
+.zfc-heading-balanced .zfc-heading-line {
+  display: block;
+  font-weight: 300 !important;
+}
+
+.zfc-heading-balanced .zfc-heading-bold,
+.zfc-heading-balanced .zfc-heading-line--bold,
+.zfc-heading-balanced strong {
+  font-weight: 700 !important;
+}
+
+:is(
+  .zfc-home-page,
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page,
+  .zfc-location-page,
+  .zfc-blog-page,
+  .blog-page,
+  .blog-single-page
+) :where(
+  p:not([class*="heading"]):not([class*="title"]):not([class*="badge"]):not([class*="meta"]):not([class*="label"]):not([class*="name"]),
+  main li:not([class*="nav"]):not([class*="menu"]):not([class*="badge"]):not([class*="meta"]),
+  section li:not([class*="nav"]):not([class*="menu"]):not([class*="badge"]):not([class*="meta"])
+) {
+  font-size: var(--zfc-copy-size) !important;
+  font-weight: 300 !important;
+  line-height: var(--zfc-copy-line-height) !important;
+  letter-spacing: var(--zfc-copy-letter-spacing) !important;
+}
+
+:is(
+  .zfc-home-page,
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page,
+  .zfc-location-page,
+  .zfc-blog-page,
+  .blog-page,
+  .blog-single-page
+) :where(
+  p:not([class*="heading"]):not([class*="title"]):not([class*="badge"]):not([class*="meta"]):not([class*="label"]):not([class*="name"]) + p:not([class*="heading"]):not([class*="title"]):not([class*="badge"]):not([class*="meta"]):not([class*="label"]):not([class*="name"]),
+  main li + li,
+  section li + li
+) {
+  margin-top: var(--zfc-copy-paragraph-gap) !important;
+}
+
+:is(
+  .zfc-home-page,
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page,
+  .zfc-location-page,
+  .zfc-blog-page,
+  .blog-page,
+  .blog-single-page
+) :where(
+  p:not([class*="heading"]):not([class*="title"]):not([class*="badge"]):not([class*="meta"]):not([class*="label"]):not([class*="name"]) strong,
+  li strong
+) {
+  font-weight: 700 !important;
 }
 
 html,

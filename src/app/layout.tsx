@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Advent_Pro, EB_Garamond, Itim } from "next/font/google";
+import { Advent_Pro, Poppins } from "next/font/google";
 
 import { siteConfig } from "@/config/site";
 
@@ -12,17 +12,10 @@ const adventPro = Advent_Pro({
   display: "swap",
 });
 
-const itim = Itim({
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-itim",
-  display: "swap",
-});
-
-const ebGaramond = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-eb-garamond",
+  weight: ["300", "600", "700"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -47,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${adventPro.variable} ${itim.variable} ${ebGaramond.variable}`}
+      className={`${adventPro.variable} ${poppins.variable}`}
     >
       <body suppressHydrationWarning>
         {children}

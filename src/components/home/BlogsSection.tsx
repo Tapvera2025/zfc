@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 const smallPosts = [
   {
@@ -42,7 +43,9 @@ export default function BlogsSection() {
       {/* Header row */}
       <div className="zfc-blogs__header">
         <div className="zfc-blogs__title-group">
-          <h2 className="zfc-blogs__heading">Weekly Best Blogs</h2>
+          <h2 className="zfc-blogs__heading zfc-heading-balanced">
+            <MixedHeadingText text="Weekly Best Blogs" boldPhrases={["Best Blogs"]} />
+          </h2>
           <div className="zfc-blogs__underline" aria-hidden="true" />
         </div>
         <Link href="/blog" className="zfc-blogs__view-all">

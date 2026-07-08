@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════
    ZF Canada – Homepage styles
-   Font: Itim headings + EB Garamond body copy
+   Font: Poppins headings + Poppins body copy
    ════════════════════════════════════════════════════════════════ */
 
 /* ── Custom font ─────────────────────────────────────────────── */
@@ -19,8 +19,8 @@
   --zfc-nav-bg: rgba(255 255 255 / 0.96);
   --zfc-nav-shadow: 0 4px 24px rgba(0 0 0 / 0.10);
   --zfc-transition: 220ms cubic-bezier(0.4, 0, 0.2, 1);
-  --zfc-font-heading: var(--font-itim), system-ui, sans-serif;
-  --zfc-font-body: var(--font-eb-garamond), "EB Garamond", serif;
+  --zfc-font-heading: var(--zfc-heading-font-stack);
+  --zfc-font-body: var(--zfc-body-font-stack);
   --zfc-border-radius: 10px;
   --zfc-hero-height: 100svh;
   --zfc-nav-height: 88px;
@@ -587,29 +587,6 @@ button {
   object-position: center;
 }
 
-/* Multi-layer overlay matching the screenshot:
-   Strong dark navy on the left where text lives,
-   transparent on the right to let the photo show */
-.zfc-hero__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(10, 22, 55, 0.94) 0%,
-    rgba(10, 22, 55, 0.78) 32%,
-    rgba(10, 22, 55, 0.34) 56%,
-    rgba(10, 22, 55, 0.05) 76%,
-    transparent 100%
-  ),
-  linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.12) 0%,
-    transparent 42%,
-    rgba(0, 0, 0, 0.16) 100%
-  );
-  z-index: 1;
-}
-
 .zfc-hero__content {
   position: relative;
   z-index: 2;
@@ -625,12 +602,12 @@ button {
 }
 
 .zfc-hero__text {
-  max-width: 580px;
+  max-width: min(720px, 100%);
 }
 
 .zfc-hero__heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(5.8rem, 7.6vw, 8rem);
+  font-size: clamp(3.45rem, 4.8vw, 4.95rem);
   font-weight: 700;
   line-height: 1.05;
   color: var(--zfc-white);
@@ -640,9 +617,13 @@ button {
   animation: zfc-fade-up 0.7s 0.15s both ease-out;
 }
 
+.zfc-hero__heading .zfc-heading-line {
+  white-space: nowrap;
+}
+
 .zfc-hero__subheading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(1.35rem, 1.7vw, 2rem);
+  font-size: clamp(1.013rem, 1.275vw, 1.5rem);
   font-weight: 700;
   line-height: 1.35;
   color: #ffffff;
@@ -652,7 +633,7 @@ button {
 }
 
 .zfc-hero__body {
-  font-size: 1.2rem;
+  font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.96);
@@ -757,7 +738,7 @@ button {
   }
 
   .zfc-hero__heading {
-    font-size: clamp(2.4rem, 9vw, 3.5rem);
+    font-size: clamp(1.8rem, 6.75vw, 2.775rem);
   }
 
   .zfc-hero__subheading {
@@ -817,7 +798,7 @@ button {
 /* Large screens */
 @media (min-width: 1280px) {
   .zfc-hero__heading {
-    font-size: 5.5rem;
+    font-size: 4.95rem;
   }
 }
 
@@ -844,7 +825,7 @@ button {
 
 .zfc-home-page .zfc-svc-list__heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(24px, 3vw, 44px);
+  font-size: clamp(18px, 2.25vw, 33px);
   line-height: 1.15;
   max-width: 1180px;
   text-wrap: balance;
@@ -977,57 +958,61 @@ button {
   align-items: center;
   gap: 4px;
   font-family: var(--zfc-font-heading);
-  font-size: clamp(34px, 3.25vw, 58px);
+  font-size: clamp(24px, 2.25vw, 42px);
   font-weight: 700;
   color: #080808;
   line-height: 1.15;
   margin: 0;
+  max-width: min(100%, 1180px);
   text-wrap: balance;
 }
 
 .zfc-assess__timeline {
   position: relative;
-  width: 100%;
-  min-height: clamp(360px, 28vw, 430px);
-  margin-top: clamp(52px, 6vw, 92px);
+  width: min(100%, 1420px);
+  min-height: clamp(500px, 36vw, 650px);
+  margin: clamp(52px, 6vw, 92px) auto 0;
 }
 
 .zfc-assess__vector {
+  z-index: 0;
   object-fit: contain;
   object-position: center;
+  opacity: 0.86;
   pointer-events: none;
 }
 
 .zfc-assess__item {
   position: absolute;
   z-index: 2;
-  width: min(20.5vw, 285px);
+  width: clamp(218px, 15.5vw, 252px);
   text-align: center;
   color: #111111;
 }
 
 .zfc-assess__item-title {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-family: var(--zfc-font-body);
-  font-size: clamp(18px, 1.22vw, 25px);
+  font-size: clamp(18px, 1.05vw, 22px);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.16;
   color: #111111;
 }
 
 .zfc-assess__item-body {
   margin: 0 auto;
-  max-width: 275px;
-  font-size: clamp(14px, 0.95vw, 18px);
-  font-weight: 500;
-  line-height: 1.46;
+  max-width: 252px;
+  font-size: clamp(14px, 0.72vw, 15.5px) !important;
+  font-weight: 300 !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0.01em !important;
   color: #4a4a4a;
   white-space: pre-line;
 }
 
 .zfc-assess__item--1 {
   top: 0;
-  left: clamp(24px, 4vw, 86px);
+  left: clamp(34px, 4vw, 86px);
   transform: none;
   text-align: left;
 }
@@ -1037,26 +1022,26 @@ button {
 }
 
 .zfc-assess__item--2 {
-  top: 57%;
-  left: 29.85%;
+  top: 65%;
+  left: 28%;
   transform: translateX(-50%);
 }
 
 .zfc-assess__item--3 {
-  top: 0;
+  top: 2%;
   left: 49.95%;
   transform: translateX(-50%);
 }
 
 .zfc-assess__item--4 {
-  top: 62%;
-  left: 70%;
+  top: 66%;
+  left: 72%;
   transform: translateX(-50%);
 }
 
 .zfc-assess__item--5 {
   top: 0;
-  right: clamp(24px, 4vw, 86px);
+  right: clamp(34px, 4vw, 86px);
   left: auto;
   transform: none;
   text-align: right;
@@ -1098,53 +1083,9 @@ button {
   flex-shrink: 0;
 }
 
-@media (max-width: 1180px) {
-  .zfc-assess__timeline {
-    min-height: 610px;
-    margin-top: 48px;
-  }
-
-  .zfc-assess__vector {
-    object-fit: contain;
-    object-position: center;
-  }
-
-  .zfc-assess__item {
-    width: min(34vw, 290px);
-  }
-
-  .zfc-assess__item--1 {
-    top: 2%;
-    left: clamp(18px, 4vw, 48px);
-    transform: none;
-  }
-
-  .zfc-assess__item--2 {
-    top: 57%;
-    left: 29.85%;
-  }
-
-  .zfc-assess__item--3 {
-    top: 2%;
-    left: 49.95%;
-  }
-
-  .zfc-assess__item--4 {
-    top: 60%;
-    left: 70%;
-  }
-
-  .zfc-assess__item--5 {
-    top: 2%;
-    right: clamp(18px, 4vw, 48px);
-    left: auto;
-    transform: none;
-  }
-}
-
-@media (max-width: 900px) {
+@media (max-width: 1360px) {
   .zfc-assess {
-    padding: 50px 18px 62px;
+    padding: clamp(46px, 4.6vw, 72px) clamp(18px, 4vw, 52px) clamp(58px, 5.8vw, 90px);
   }
 
   .zfc-assess__header {
@@ -1152,15 +1093,17 @@ button {
   }
 
   .zfc-assess__heading {
-    font-size: clamp(32px, 9vw, 44px);
+    font-size: clamp(24px, 3.3vw, 40px);
   }
 
   .zfc-assess__timeline {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: min(100%, 1120px);
     min-height: 0;
-    margin-top: 34px;
+    margin-top: clamp(34px, 4vw, 56px);
+    padding: 0;
   }
 
   .zfc-assess__vector {
@@ -1177,12 +1120,23 @@ button {
     inset: auto;
     transform: none;
     width: 100%;
-    padding: 20px 18px;
-    border: 1px solid #eeeeee;
+    max-width: none;
+    padding: 22px 24px;
+    border: 1px solid rgba(17, 17, 17, 0.1);
     border-radius: 10px;
     background: #ffffff;
-    box-shadow: 0 12px 30px rgba(16, 24, 40, 0.06);
+    box-shadow: 0 12px 30px rgba(16, 24, 40, 0.055);
     text-align: left;
+  }
+
+  .zfc-assess__item--5 {
+    grid-column: 1 / -1;
+  }
+
+  .zfc-assess__item-title {
+    margin-bottom: 8px;
+    font-size: clamp(18px, 1.4vw, 22px);
+    line-height: 1.2;
   }
 
   .zfc-assess__item-body,
@@ -1191,7 +1145,37 @@ button {
     margin-left: 0;
     margin-right: 0;
     max-width: none;
-    font-size: 15px;
+    font-size: var(--zfc-copy-size) !important;
+    line-height: var(--zfc-copy-line-height) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .zfc-assess {
+    padding: 50px 18px 62px;
+  }
+
+  .zfc-assess__heading {
+    font-size: clamp(24px, 6.75vw, 33px);
+  }
+
+  .zfc-assess__timeline {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 34px;
+  }
+
+  .zfc-assess__item,
+  .zfc-assess__item--1,
+  .zfc-assess__item--2,
+  .zfc-assess__item--3,
+  .zfc-assess__item--4,
+  .zfc-assess__item--5 {
+    padding: 20px 18px;
+  }
+
+  .zfc-assess__item--5 {
+    grid-column: auto;
   }
 }
 
@@ -1327,7 +1311,7 @@ button {
 .zfc-video-testimonials__copy {
   margin: 0 0 14px;
   color: #111111;
-  font-size: clamp(17px, 1.05vw, 20px);
+  font-size: clamp(13px, 0.788vw, 15px);
   line-height: 1.42;
   max-width: 500px;
 }
@@ -1477,7 +1461,7 @@ button {
 /* Heading */
 .zfc-about__heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(2.25rem, 2.9vw, 3.65rem);
+  font-size: clamp(1.688rem, 2.175vw, 2.737rem);
   font-weight: 700;
   color: var(--zfc-text-dark);
   line-height: 1.08;
@@ -1493,11 +1477,11 @@ button {
 
 .zfc-about__body p {
   font-family: var(--zfc-font-body);
-  font-size: clamp(1.05rem, 1.22vw, 1.5rem);
+  font-size: clamp(0.788rem, 0.915vw, 1.125rem);
   font-weight: 400;
   color: #111111;
   line-height: 1.26;
-  text-align: justify;
+  text-align: left;
   margin: 0 0 0.4em;
 }
 
@@ -1512,7 +1496,7 @@ button {
 
 .zfc-about__body ul li {
   font-family: var(--zfc-font-body);
-  font-size: clamp(1.05rem, 1.22vw, 1.5rem);
+  font-size: clamp(0.788rem, 0.915vw, 1.125rem);
   font-weight: 400;
   color: #111111;
   line-height: 1.28;
@@ -1635,7 +1619,7 @@ button {
   margin: 0 0 clamp(20px, 2.2vw, 30px);
   color: #050505;
   font-family: var(--zfc-font-heading);
-  font-size: clamp(2.25rem, 2.9vw, 3.65rem);
+  font-size: clamp(1.688rem, 2.175vw, 2.737rem);
   font-weight: 700;
   line-height: 1.08;
 }
@@ -1646,7 +1630,7 @@ button {
 
 .zfc-home-who__copy {
   color: #050505;
-  font-size: clamp(1.05rem, 1.22vw, 1.5rem);
+  font-size: clamp(0.788rem, 0.915vw, 1.125rem);
   font-weight: 400;
   line-height: 1.26;
 }
@@ -1736,7 +1720,7 @@ button {
   }
 
   .zfc-home-who__heading {
-    font-size: clamp(2.1rem, 9.2vw, 3rem);
+    font-size: clamp(1.575rem, 6.9vw, 2.25rem);
   }
 
   .zfc-home-who__copy {
@@ -1962,14 +1946,14 @@ button {
 .zfc-countries__badge svg { width: clamp(18px, 1.3vw, 28px); height: clamp(18px, 1.3vw, 28px); flex-shrink: 0; }
 .zfc-countries__heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(3rem, 4vw, 5rem);
+  font-size: clamp(2.25rem, 3vw, 3.75rem);
   font-weight: 700;
   color: #111111;
   line-height: 1.15;
   margin: 0 0 clamp(24px, 2vw, 36px);
 }
 .zfc-countries__body {
-  font-size: clamp(1.1rem, 1.25vw, 1.65rem);
+  font-size: clamp(0.825rem, 0.938vw, 1.237rem);
   color: #444444;
   line-height: 1.7;
   margin: 0;
@@ -2073,7 +2057,7 @@ button {
 
 .zfc-visa-steps__heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(34px, 3.45vw, 62px);
+  font-size: clamp(26px, 2.588vw, 46px);
   font-weight: 700;
   line-height: 1.12;
   color: #050505;
@@ -2184,7 +2168,7 @@ button {
 
 .zfc-visa-steps__body {
   max-width: 330px;
-  font-size: clamp(16px, 1.08vw, 20px);
+  font-size: clamp(12px, 0.81vw, 15px);
   font-weight: 500;
   line-height: 1.44;
   color: #4a4a4a;
@@ -2249,7 +2233,7 @@ button {
   }
 
   .zfc-visa-steps__heading {
-    font-size: clamp(30px, 10vw, 42px);
+    font-size: clamp(22px, 7.5vw, 32px);
   }
 
   .zfc-visa-steps__orb {
@@ -2275,7 +2259,7 @@ button {
 }
 .zfc-testimonials__heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(3rem, 4vw, 5rem);
+  font-size: clamp(2.25rem, 3vw, 3.75rem);
   font-weight: 700;
   color: #111111;
   margin: 0 0 16px;
@@ -2345,7 +2329,7 @@ button {
   overflow: hidden;
 }
 .zfc-testimonial-card__text {
-  font-size: clamp(1.05rem, 1.1vw, 1.4rem);
+  font-size: clamp(0.788rem, 0.825vw, 1.05rem);
   color: #444444;
   line-height: 1.8;
   margin: 0;
@@ -2414,7 +2398,9 @@ button {
 /* Blogs Section */
 .zfc-blogs {
   background: #ffffff;
-  padding: clamp(80px, 7vw, 125px) clamp(24px, 6.25vw, 8rem);
+  /* Bottom padding trimmed (top unchanged) so it doesn't stack with
+     Contact's top padding into a dead gap between the two white sections. */
+  padding: clamp(80px, 7vw, 125px) clamp(24px, 6.25vw, 8rem) clamp(46px, 5vw, 78px);
 }
 
 /* Header: title left, VIEW ALL right */
@@ -2434,7 +2420,7 @@ button {
 
 .zfc-blogs__heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(2.25rem, 3vw, 4rem);
+  font-size: clamp(1.688rem, 2.25vw, 3rem);
   font-weight: 700;
   color: #0d1b4b;
   margin: 0;
@@ -2716,7 +2702,7 @@ button {
 
 .zfc-footer__newsletter-heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(1.5rem, 2.1vw, 2.4rem);
+  font-size: clamp(1.125rem, 1.575vw, 1.8rem);
   font-weight: 700;
   color: #ffffff;
   margin: 0 0 20px 0;
@@ -3011,7 +2997,9 @@ button {
 
 .zfc-contact {
   background: #ffffff;
-  padding: clamp(90px, 8vw, 150px) clamp(24px, 6.25vw, 8rem) clamp(44px, 4vw, 72px);
+  /* Top padding matched to .zfc-video-testimonials so the Blogs -> Contact
+     transition (both white, no divider) doesn't stack into a dead gap. */
+  padding: clamp(72px, 6.7vw, 108px) clamp(24px, 6.25vw, 8rem) clamp(44px, 4vw, 72px);
 }
 
 .zfc-contact__inner {
@@ -3026,7 +3014,7 @@ button {
 /* ── Heading ── */
 .zfc-contact__heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(3rem, 4vw, 5rem);
+  font-size: clamp(2.25rem, 3vw, 3.75rem);
   font-weight: 700;
   color: #111111;
   margin: 0 0 16px 0;
@@ -3038,7 +3026,7 @@ button {
 }
 
 .zfc-contact__subtitle {
-  font-size: clamp(1.1rem, 1.2vw, 1.5rem);
+  font-size: clamp(0.825rem, 0.9vw, 1.125rem);
   color: #666666;
   line-height: 1.7;
   margin: 0 0 clamp(36px, 3vw, 56px) 0;
@@ -3077,7 +3065,7 @@ button {
   border: none;
   outline: none;
   background: transparent;
-  font-size: clamp(1.05rem, 1.1vw, 1.35rem);
+  font-size: clamp(0.788rem, 0.825vw, 1.013rem);
   color: #333333;
   padding: clamp(16px, 1.2vw, 22px) 4px;
   resize: none;
@@ -3332,7 +3320,7 @@ button {
 /* ── Left: Accordion ── */
 .zfc-faq__heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(3rem, 4vw, 5rem);
+  font-size: clamp(2.25rem, 3vw, 3.75rem);
   font-weight: 700;
   color: #1a1a2e;
   text-align: center;
@@ -3422,7 +3410,7 @@ button {
 
 .zfc-faq__widget-heading {
   font-family: var(--zfc-font-heading);
-  font-size: clamp(1.6rem, 2.25vw, 3rem);
+  font-size: clamp(1.2rem, 1.688vw, 2.25rem);
   font-weight: 700;
   color: #1a1a2e;
   margin: 0 0 8px 0;
@@ -3658,7 +3646,7 @@ button {
   cursor: pointer;
   transition: color var(--zfc-transition);
   text-decoration: none;
-  font-family: var(--font-eb-garamond), "EB Garamond", serif;
+  font-family: var(--zfc-body-font-stack);
   line-height: 1;
 }
 .zfc-about-nav__link:hover   { color: var(--zfc-red); }
@@ -3795,7 +3783,7 @@ button {
 .zfc-about-nav__mobile-link {
   padding: 13px 8px;
   font-size: 19px;
-  font-family: var(--font-eb-garamond), "EB Garamond", serif;
+  font-family: var(--zfc-body-font-stack);
   font-weight: 700;
   color: #1a1a2e;
   border-bottom: 1px solid #f5f5f5;
@@ -4025,25 +4013,7 @@ button {
   }
 
   .zfc-hero__video {
-    object-position: 54% center;
-    transform: scale(1.08);
-    filter: brightness(0.62) saturate(0.92);
-  }
-
-  .zfc-hero__overlay {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(8, 18, 43, 0.72) 0%,
-        rgba(8, 18, 43, 0.82) 32%,
-        rgba(8, 18, 43, 0.9) 100%
-      ),
-      linear-gradient(
-        90deg,
-        rgba(8, 18, 43, 0.96) 0%,
-        rgba(8, 18, 43, 0.78) 58%,
-        rgba(8, 18, 43, 0.58) 100%
-      );
+    object-position: center;
   }
 }
 

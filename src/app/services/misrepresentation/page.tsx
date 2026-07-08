@@ -78,13 +78,13 @@ export default function MisrepresentationPage() {
 
       <main className="zfc-misrepresentation-intro" aria-labelledby="misrepresentation-intro-heading">
         <div className="zfc-misrepresentation-intro__inner">
-          <h2 id="misrepresentation-intro-heading" className="zfc-misrepresentation-intro__heading">
+          <h2 id="misrepresentation-intro-heading" className="zfc-misrepresentation-intro__heading zfc-heading-balanced">
             Professional Assistance for
-            <span>Misrepresentation in Canada Cases</span>
+            <span><strong>Misrepresentation in Canada Cases</strong></span>
           </h2>
 
-          <h3 className="zfc-misrepresentation-intro__subheading">
-            What Is Misrepresentation in Canada?
+          <h3 className="zfc-misrepresentation-intro__subheading zfc-heading-balanced">
+            What Is <strong>Misrepresentation in Canada</strong>?
           </h3>
 
           <div className="zfc-misrepresentation-intro__grid">
@@ -132,9 +132,9 @@ export default function MisrepresentationPage() {
 
       <section className="zfc-misrepresentation-accused" aria-labelledby="misrepresentation-accused-heading">
         <div className="zfc-misrepresentation-accused__inner">
-          <h2 id="misrepresentation-accused-heading" className="zfc-misrepresentation-accused__heading">
+          <h2 id="misrepresentation-accused-heading" className="zfc-misrepresentation-accused__heading zfc-heading-balanced">
             What Can You Do If You Are Accused of
-            <span>Misrepresentation in Canada?</span>
+            <span><strong>Misrepresentation in Canada?</strong></span>
           </h2>
 
           <div className="zfc-misrepresentation-accused__grid">
@@ -161,9 +161,9 @@ export default function MisrepresentationPage() {
 
       <section className="zfc-misrepresentation-challenge" aria-labelledby="misrepresentation-challenge-heading">
         <div className="zfc-misrepresentation-challenge__inner">
-          <h2 id="misrepresentation-challenge-heading" className="zfc-misrepresentation-challenge__heading">
+          <h2 id="misrepresentation-challenge-heading" className="zfc-misrepresentation-challenge__heading zfc-heading-balanced">
             Can a Misrepresentation Decision in
-            <span>Canada Be Challenged?</span>
+            <span><strong>Canada Be Challenged?</strong></span>
           </h2>
 
           <p className="zfc-misrepresentation-challenge__intro">
@@ -194,7 +194,7 @@ export default function MisrepresentationPage() {
         excludeSlug="misrepresentation"
         heading={(
           <>
-            ZF Immigration Solutions &amp; Immigration Consultants
+            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
             offer services tailored to your needs
           </>
@@ -204,9 +204,9 @@ export default function MisrepresentationPage() {
       <section className="zfc-misrepresentation-trust" aria-labelledby="misrepresentation-trust-heading">
         <div className="zfc-misrepresentation-trust__inner">
           <div className="zfc-misrepresentation-trust__block">
-            <h2 id="misrepresentation-trust-heading" className="zfc-misrepresentation-trust__heading">
+            <h2 id="misrepresentation-trust-heading" className="zfc-misrepresentation-trust__heading zfc-heading-balanced">
               Why ZF Canada Is a Trusted Choice
-              <span>for Complex Immigration Matters?</span>
+              <span><strong>for Complex Immigration Matters?</strong></span>
             </h2>
             <p className="zfc-misrepresentation-trust__text">
               We at ZF Canada know for certain that immigration cases can be very complex in nature, thus demanding much attention, precision, and a proper course of action. We give careful consideration to each and every case, determining possible difficulties and finding ways to tackle them with efficiency and ease. Be it a matter of misrepresentation, inadmissibility, visa denial, or some other kind of immigration difficulty, rest assured that you will receive expert guidance along the way.
@@ -214,9 +214,9 @@ export default function MisrepresentationPage() {
           </div>
 
           <div className="zfc-misrepresentation-trust__block zfc-misrepresentation-trust__block--cta">
-            <h2 className="zfc-misrepresentation-trust__heading">
+            <h2 className="zfc-misrepresentation-trust__heading zfc-heading-balanced">
               Facing a Misrepresentation Allegation?
-              <span>Speak With Our Team Today</span>
+              <span><strong>Speak With Our Team Today</strong></span>
             </h2>
             <p className="zfc-misrepresentation-trust__text">
               Facing a misrepresentation allegation can put your immigration future at risk, but timely action can make a significant difference. Whether you have received a Procedural Fairness Letter, a visa refusal, or concerns about information submitted in your application, ZF Canada is here to help. To discuss your situation and understand your available options, contact our team today at +1 (905) 858-5589 and schedule a confidential consultation.

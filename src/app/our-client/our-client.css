@@ -5,8 +5,8 @@
 :root {
   --oc-red:    #cc1f1f;
   --oc-navy:   #0b1535;
-  --oc-font-h: var(--font-itim), system-ui, sans-serif;
-  --oc-font-b: var(--font-eb-garamond), "EB Garamond", serif;
+  --oc-font-h: var(--zfc-heading-font-stack);
+  --oc-font-b: var(--zfc-body-font-stack);
   --oc-trans:  220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -77,7 +77,7 @@
 
 .zfc-oc-intro__heading {
   font-family: var(--oc-font-h);
-  font-size: clamp(30px, 3.5vw, 46px);
+  font-size: clamp(22px, 2.625vw, 34px);
   font-weight: 700;
   color: #050505;
   margin-bottom: clamp(24px, 2vw, 36px);
@@ -85,10 +85,10 @@
 }
 
 .zfc-oc-intro__body {
-  font-size: clamp(18px, 1.1vw, 19.5px);
+  font-size: clamp(14px, 0.825vw, 15px);
   color: #050505;
   line-height: 1.42;
-  text-align: justify;
+  text-align: left;
   max-width: 1080px;
 }
 
@@ -335,13 +335,13 @@
 
   .zfc-oc-intro__heading,
   .zfc-oc-links__heading {
-    font-size: clamp(3rem, 4vw, 5rem);
+    font-size: clamp(2.25rem, 3vw, 3.75rem);
   }
 
   .zfc-oc-intro__body,
   .zfc-oc-accordion__title,
   .zfc-oc-accordion__link {
-    font-size: clamp(1.25rem, 1.28vw, 1.65rem);
+    font-size: clamp(0.938rem, 0.96vw, 1.237rem);
   }
 
   .zfc-oc-intro__img-col {

@@ -44,7 +44,7 @@
 .zfc-privacy-section__text,
 .zfc-privacy-section__list,
 .zfc-privacy-section__note {
-  font-size: clamp(1.05rem, 1.18vw, 1.42rem);
+  font-size: clamp(0.788rem, 0.885vw, 1.065rem);
   line-height: 1.28;
   max-width: 1180px;
 }

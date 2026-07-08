@@ -89,15 +89,15 @@ export default function TemporaryResidencePage() {
 
       <main className="zfc-temporary-intro" aria-labelledby="temporary-intro-heading">
         <div className="zfc-temporary-intro__inner">
-          <h2 id="temporary-intro-heading" className="zfc-temporary-intro__heading">
+          <h2 id="temporary-intro-heading" className="zfc-temporary-intro__heading zfc-heading-balanced">
             Apply for Temporary Residence in
-            <span>Canada With Confidence</span>
+            <span><strong>Canada With Confidence</strong></span>
           </h2>
 
           <div className="zfc-temporary-intro__layout">
             <div className="zfc-temporary-intro__copy">
-              <h3 className="zfc-temporary-intro__subheading">
-                Understanding Temporary Residence in Canada
+              <h3 className="zfc-temporary-intro__subheading zfc-heading-balanced">
+                Understanding <strong>Temporary Residence in Canada</strong>
               </h3>
               <p className="zfc-temporary-intro__body">
                 Temporary residence in Canada provides foreigners with the opportunity to enter Canada temporarily for purposes like tourism, family visit, studies, employment, or business. The visa requirement depends on the individual&apos;s purpose of entering the country. For example, one needs either a visitor visa, a study permit, or a work permit to be able to enter the country temporarily. One will need to understand the different types of visa options in order to select the best one.
@@ -125,9 +125,9 @@ export default function TemporaryResidencePage() {
 
       <section className="zfc-temporary-services" aria-labelledby="temporary-services-heading">
         <div className="zfc-temporary-services__inner">
-          <h2 id="temporary-services-heading" className="zfc-temporary-services__heading">
+          <h2 id="temporary-services-heading" className="zfc-temporary-services__heading zfc-heading-balanced">
             Types of Temporary Residence Services
-            <span>ZF Canada Offer</span>
+            <span><strong>ZF Canada Offer</strong></span>
           </h2>
           <p className="zfc-temporary-services__body">
             ZF Canada offers expert advice on all types of temporary resident applications. If you plan to visit, study, work, or handle any intricate immigration issue, our professionals can guide you in making decisions about your application process.
@@ -159,9 +159,9 @@ export default function TemporaryResidencePage() {
 
       <section className="zfc-temporary-refusals" aria-labelledby="temporary-refusals-heading">
         <div className="zfc-temporary-refusals__inner">
-          <h2 id="temporary-refusals-heading" className="zfc-temporary-refusals__heading">
+          <h2 id="temporary-refusals-heading" className="zfc-temporary-refusals__heading zfc-heading-balanced">
             Common Reasons Temporary Residence in
-            <span>Canada Applications Are Refused</span>
+            <span><strong>Canada Applications Are Refused</strong></span>
           </h2>
 
           <div className="zfc-temporary-refusals__image-wrap">
@@ -214,7 +214,7 @@ export default function TemporaryResidencePage() {
         excludeSlug="temporary-residence"
         heading={(
           <>
-            ZF Immigration Solutions &amp; Immigration Consultants
+            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
             offer services tailored to your needs
           </>
@@ -223,9 +223,9 @@ export default function TemporaryResidencePage() {
 
       <section className="zfc-temporary-documents" aria-labelledby="temporary-documents-heading">
         <div className="zfc-temporary-documents__inner">
-          <h2 id="temporary-documents-heading" className="zfc-temporary-documents__heading">
+          <h2 id="temporary-documents-heading" className="zfc-temporary-documents__heading zfc-heading-balanced">
             Key Documents Required for a Temporary
-            <span>Residence in Canada Application</span>
+            <span><strong>Residence in Canada Application</strong></span>
           </h2>
 
           <div className="zfc-temporary-documents__image-wrap">
@@ -250,9 +250,9 @@ export default function TemporaryResidencePage() {
       </section>
 
       <section className="zfc-temporary-process" aria-labelledby="temporary-process-heading">
-        <h2 id="temporary-process-heading" className="zfc-temporary-process__heading">
+        <h2 id="temporary-process-heading" className="zfc-temporary-process__heading zfc-heading-balanced">
           Our Temporary Residence
-          <span>Application Process</span>
+          <span><strong>Application Process</strong></span>
         </h2>
 
         <div className="zfc-temporary-process__graphic" aria-label="Temporary residence application process steps">
@@ -267,7 +267,7 @@ export default function TemporaryResidencePage() {
         </div>
 
         <div className="zfc-temporary-process__help">
-          <h2>Need Help With Temporary<br />Residence in Canada?</h2>
+          <h2 className="zfc-heading-balanced">Need Help With Temporary<br /><strong>Residence in Canada?</strong></h2>
           <p>
             Temporary residence applications can be refused if the purpose, documents, or eligibility are not presented clearly. ZF Canada can review your situation, prepare your application, and guide you through the right pathway.
           </p>

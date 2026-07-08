@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 const services = [
   "Express Entry Consultant Canada services",
@@ -42,9 +43,11 @@ export default function HomeWhoWeAreSection() {
             WHO WE ARE ?
           </div>
 
-          <h2 className="zfc-home-who__heading" id="home-who-heading">
-            <span>Leading Immigration</span>
-            <span>Consulting Firm Canada</span>
+          <h2 className="zfc-home-who__heading zfc-heading-balanced" id="home-who-heading">
+            <MixedHeadingText
+              text={"Leading Immigration\nConsulting Firm Canada"}
+              boldPhrases={["Immigration"]}
+            />
           </h2>
 
           <div className="zfc-home-who__copy">

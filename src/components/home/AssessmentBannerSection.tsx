@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 type WhyCard = {
   title: string;
@@ -67,7 +68,16 @@ function PaperPlaneIcon({ className }: { className?: string }) {
 }
 
 function HeadingLines({ heading }: { heading: string }) {
-  return <span>{heading}</span>;
+  if (heading === DEFAULT_HEADING) {
+    return (
+      <MixedHeadingText
+        text={"Why Choose ZF Canada\nfor All Immigration Services?"}
+        boldPhrases={["ZF Canada"]}
+      />
+    );
+  }
+
+  return <MixedHeadingText text={heading} boldPhrases={["ZF Canada"]} />;
 }
 
 function resolveHeading(heading: string | undefined) {
@@ -107,7 +117,7 @@ export default function AssessmentBannerSection({ heading, cards }: AssessmentBa
             WHO WE ARE ?
           </div>
 
-          <h2 className="zfc-assess__heading">
+          <h2 className="zfc-assess__heading zfc-heading-balanced">
             <HeadingLines heading={resolvedHeading} />
           </h2>
         </div>

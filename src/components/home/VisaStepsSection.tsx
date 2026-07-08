@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 type StepTone = "red" | "navy";
 
@@ -45,8 +46,8 @@ export default function VisaStepsSection({ heading, ctaText, steps }: VisaStepsS
   return (
     <section className="zfc-visa-steps" aria-labelledby="visa-steps-heading">
       <div className="zfc-visa-steps__inner">
-        <h2 className="zfc-visa-steps__heading" id="visa-steps-heading">
-          {resolvedHeading}
+        <h2 className="zfc-visa-steps__heading zfc-heading-balanced" id="visa-steps-heading">
+          <MixedHeadingText text={resolvedHeading} boldPhrases={["Your Visa", "ZF Canada"]} />
         </h2>
 
         <div className="zfc-visa-steps__grid">

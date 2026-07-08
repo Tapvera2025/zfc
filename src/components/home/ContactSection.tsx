@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 type SubmitState = "idle" | "loading" | "success" | "error";
 type ContactVisual =
@@ -74,7 +75,6 @@ export default function ContactSection({
     }
   }
 
-  const headingLines = heading.split("\n");
   const sectionClassName = ["zfc-contact", className].filter(Boolean).join(" ");
   const fileInputId = `${idPrefix}-file-upload`;
 
@@ -84,17 +84,12 @@ export default function ContactSection({
 
         {/* Left: Form */}
         <div className="zfc-contact__left">
-          <h2 className="zfc-contact__heading">
-            {headingLines.map((line, index) => (
-              <span key={`${line}-${index}`}>
-                {line}
-                {index < headingLines.length - 1 && <br />}
-              </span>
-            ))}
+          <h2 className="zfc-contact__heading zfc-heading-balanced">
+            <MixedHeadingText text={heading} boldPhrases={["Get"]} />
             {headingHighlight && (
               <>
                 {" "}
-                <span className="zfc-contact__heading-red">{headingHighlight}</span>
+                <span className="zfc-contact__heading-red zfc-heading-bold">{headingHighlight}</span>
               </>
             )}
           </h2>

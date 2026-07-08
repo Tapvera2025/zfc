@@ -40,17 +40,6 @@ const citizenshipApplicationChecklist = [
   "Eligibility requirements not fully met at the time of application.",
 ];
 
-const prCardHelpSteps = [
-  "Initial Consultation",
-  "Eligibility Assessment",
-  "Document Checklist Preparation",
-  "Application Review",
-  "Application Submission",
-  "Follow-Up Support",
-  "Responding to Additional Requests",
-  "Decision Guidance",
-];
-
 const prCardFaqQuestions = [
   "How Do I Start My PR Card Renewal or Citizenship Application?",
   "Can You Help Replace a Lost or Expired PR Card?",
@@ -75,9 +64,9 @@ export default function PrCardCitizenshipPage() {
 
       <main className="zfc-pr-card-intro" aria-labelledby="pr-card-intro-heading">
         <div className="zfc-pr-card-intro__inner">
-          <h2 id="pr-card-intro-heading" className="zfc-pr-card-intro__heading">
+          <h2 id="pr-card-intro-heading" className="zfc-pr-card-intro__heading zfc-heading-balanced">
             PR Card and Canadian Citizenship
-            <span>Support for Permanent Residents</span>
+            <span><strong>Support for Permanent Residents</strong></span>
           </h2>
 
           <div className="zfc-pr-card-intro__layout">
@@ -94,7 +83,7 @@ export default function PrCardCitizenshipPage() {
             </div>
 
             <div className="zfc-pr-card-intro__copy">
-              <h3>What Are PR Cards and Canadian Citizenship?</h3>
+              <h3 className="zfc-heading-balanced">What Are <strong>PR Cards and Canadian Citizenship</strong>?</h3>
               <p>
                 Permanent Resident (PR) Card is the legal documentation that proves that you are a permanent resident of Canada. This card serves as a proof that you have the right to live, work, and study in Canada and is commonly required upon entering the country after traveling. Citizenship comes afterward in many cases for those who qualify as permanent residents to apply. With Canadian citizenship comes the right to vote, hold a Canadian passport, and even participate in politics by standing for elections.
               </p>
@@ -109,9 +98,9 @@ export default function PrCardCitizenshipPage() {
 
       <section className="zfc-pr-card-benefits" aria-labelledby="pr-card-benefits-heading">
         <div className="zfc-pr-card-benefits__inner">
-          <h2 id="pr-card-benefits-heading" className="zfc-pr-card-benefits__heading">
+          <h2 id="pr-card-benefits-heading" className="zfc-pr-card-benefits__heading zfc-heading-balanced">
             Benefits of Permanent Resident Status
-            <span>in Canada</span>
+            <span><strong>in Canada</strong></span>
           </h2>
           <p className="zfc-pr-card-benefits__intro">
             Permanent residency in Canada provides many benefits and possibilities for people interested in settling in Canada for their future. Permanent residents have similar rights and privileges to that of Canadian citizens but still hold their own nationality.
@@ -147,8 +136,8 @@ export default function PrCardCitizenshipPage() {
 
       <section className="zfc-pr-card-citizenship" aria-labelledby="pr-card-citizenship-heading">
         <div className="zfc-pr-card-citizenship__inner">
-          <h2 id="pr-card-citizenship-heading" className="zfc-pr-card-citizenship__heading">
-            Who Can Apply for Canadian Citizenship?
+          <h2 id="pr-card-citizenship-heading" className="zfc-pr-card-citizenship__heading zfc-heading-balanced">
+            Who Can Apply for <strong>Canadian Citizenship</strong>?
           </h2>
 
           <div className="zfc-pr-card-citizenship__image-wrap">
@@ -177,9 +166,9 @@ export default function PrCardCitizenshipPage() {
 
       <section className="zfc-pr-card-citizenship-checklist" aria-labelledby="pr-card-checklist-heading">
         <div className="zfc-pr-card-citizenship-checklist__inner">
-          <h2 id="pr-card-checklist-heading" className="zfc-pr-card-citizenship-checklist__heading">
+          <h2 id="pr-card-checklist-heading" className="zfc-pr-card-citizenship-checklist__heading zfc-heading-balanced">
             Common Issues That Can Delay PR Card
-            <span>or Citizenship Applications</span>
+            <span><strong>or Citizenship Applications</strong></span>
           </h2>
           <ul className="zfc-pr-card-citizenship-checklist__list">
             {citizenshipApplicationChecklist.map((item) => <li key={item}>{item}</li>)}
@@ -195,7 +184,7 @@ export default function PrCardCitizenshipPage() {
         excludeSlug="pr-card-citizenship"
         heading={(
           <>
-            ZF Immigration Solutions &amp; Immigration Consultants
+            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
             offer services tailored to your needs
           </>
@@ -204,34 +193,27 @@ export default function PrCardCitizenshipPage() {
 
       <section className="zfc-pr-card-help" aria-labelledby="pr-card-help-heading">
         <div className="zfc-pr-card-help__heading-wrap">
-          <h2 id="pr-card-help-heading" className="zfc-pr-card-help__heading">
+          <h2 id="pr-card-help-heading" className="zfc-pr-card-help__heading zfc-heading-balanced">
             How We Help With PR Card
-            <span>and Citizenship Applications</span>
+            <span><strong>and Citizenship Applications</strong></span>
           </h2>
         </div>
 
         <div className="zfc-pr-card-help__timeline" aria-label="PR card and citizenship application support process">
           <Image
             src="/assets/pr-card-citizenship-help-wave.png"
-            alt=""
+            alt="How we help with PR Card and Citizenship applications: Initial Consultation, Eligibility Assessment, Document Checklist Preparation, Application Review, Application Submission, Follow-Up Support, Responding to Additional Requests, and Decision Guidance"
             width={1440}
             height={101}
             sizes="100vw"
             className="zfc-pr-card-help__wave"
           />
-          <ol className="zfc-pr-card-help__steps">
-            {prCardHelpSteps.map((step) => (
-              <li key={step} className="zfc-pr-card-help__step">
-                {step}
-              </li>
-            ))}
-          </ol>
         </div>
 
         <div className="zfc-pr-card-help__cta">
-          <h2 className="zfc-pr-card-help__cta-heading">
+          <h2 className="zfc-pr-card-help__cta-heading zfc-heading-balanced">
             Ready to Apply for a PR Card or
-            <span>Canadian Citizenship?</span>
+            <span><strong>Canadian Citizenship?</strong></span>
           </h2>
           <p className="zfc-pr-card-help__cta-text">
             Ready to renew your PR card, replace a lost card, apply for a Permanent Resident Travel Document, or pursue Canadian citizenship? ZF Canada is here to help. Our experienced team can assess your eligibility, prepare your application, and guide you through every step of the process.

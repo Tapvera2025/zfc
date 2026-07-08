@@ -83,13 +83,13 @@ export default function RefusedApplicationsPage() {
 
       <main className="zfc-refused-main" aria-labelledby="refused-applications-heading">
         <div className="zfc-refused-main__inner">
-          <h2 id="refused-applications-heading" className="zfc-refused-main__heading">
+          <h2 id="refused-applications-heading" className="zfc-refused-main__heading zfc-heading-balanced">
             Professional Support for
-            <span>Refused Applications in Canada</span>
+            <span><strong>Refused Applications in Canada</strong></span>
           </h2>
 
-          <h3 className="zfc-refused-main__subheading">
-            Canadian Immigration Application Refusal: What to do Next?
+          <h3 className="zfc-refused-main__subheading zfc-heading-balanced">
+            Canadian Immigration <strong>Application Refusal</strong>: What to do Next?
           </h3>
 
           <div className="zfc-refused-main__copy">
@@ -119,8 +119,8 @@ export default function RefusedApplicationsPage() {
           </div>
 
           <section className="zfc-refused-reasons" aria-labelledby="refused-reasons-heading">
-            <h2 id="refused-reasons-heading" className="zfc-refused-reasons__heading">
-              Common Reasons Why Canadian Visa Applications Get Refused
+            <h2 id="refused-reasons-heading" className="zfc-refused-reasons__heading zfc-heading-balanced">
+              Common Reasons Why Canadian <strong>Visa Applications Get Refused</strong>
             </h2>
 
             <p className="zfc-refused-reasons__body">
@@ -152,7 +152,7 @@ export default function RefusedApplicationsPage() {
         excludeSlug="refused-applications"
         heading={(
           <>
-            ZF Immigration Solutions & Immigration Consultants
+            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
             offer services tailored to your needs
           </>
@@ -161,9 +161,9 @@ export default function RefusedApplicationsPage() {
 
       <section className="zfc-refused-approach" aria-labelledby="refused-approach-heading">
         <div className="zfc-refused-approach__inner">
-          <h2 id="refused-approach-heading" className="zfc-refused-approach__heading">
+          <h2 id="refused-approach-heading" className="zfc-refused-approach__heading zfc-heading-balanced">
             Our Approach to Resolving
-            <span>Refused Applications in Canada</span>
+            <span><strong>Refused Applications in Canada</strong></span>
           </h2>
 
           <div className="zfc-refused-approach__layout">

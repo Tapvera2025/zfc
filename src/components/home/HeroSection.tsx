@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 function HeroCtaArrow() {
   return (
@@ -26,6 +27,10 @@ export default function HeroSection({
   ctaText = "Explore More",
   ctaHref = "/about",
 }: HeroSectionProps) {
+  const titleLines = title.split(/\n|\\n/).map((line) => line.trim()).filter(Boolean);
+  const startsWithArticle = /^(a|an|the)\s/i.test(titleLines[0] ?? "");
+  const boldLineIndexes = startsWithArticle ? [] : [1];
+
   return (
     <section
       id="hero"
@@ -45,17 +50,18 @@ export default function HeroSection({
         >
           <source src="/assets/home-hero-banner-video.webm" type="video/webm" />
         </video>
-        {/* Gradient overlay – dark on left, clear on right */}
-        <div className="zfc-hero__overlay" aria-hidden="true" />
       </div>
 
       {/* Content */}
       <div className="zfc-hero__content">
         <div className="zfc-hero__text">
-          <h1 className="zfc-hero__heading">
-            {title.split(/\n|\\n/).map((line, i, arr) => (
-              <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
-            ))}
+          <h1 className="zfc-hero__heading zfc-heading-balanced">
+            <MixedHeadingText
+              text={title}
+              boldPhrases={["ZF Canada"]}
+              boldLineIndexes={boldLineIndexes}
+              emphasizeAfterLeadingArticle
+            />
           </h1>
           <p className="zfc-hero__subheading">{subtitle}</p>
           {description && (

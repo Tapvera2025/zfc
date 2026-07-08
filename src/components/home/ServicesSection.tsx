@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 type ServiceCard = { title: string; description: string; href: string; image?: string };
 
@@ -47,10 +48,10 @@ function renderServicesHeading(heading: string) {
   if (heading !== SERVICES_HEADING) return heading;
 
   return (
-    <>
-      <span>ZF Canada Immigration Solutions &amp; Immigration Consultants</span>
-      <span>Offer Services Tailored to Your Needs</span>
-    </>
+    <MixedHeadingText
+      text={"ZF Canada Immigration Solutions & Immigration Consultants\nOffer Services Tailored to Your Needs"}
+      boldPhrases={["Immigration Solutions & Immigration Consultants"]}
+    />
   );
 }
 
@@ -76,7 +77,7 @@ export default function ServicesSection({
           </svg>
           OUR SERVICES
         </div>
-        <h2 className="zfc-svc-list__heading">{renderServicesHeading(heading)}</h2>
+        <h2 className="zfc-svc-list__heading zfc-heading-balanced">{renderServicesHeading(heading)}</h2>
         {intro && <p className="zfc-svc-list__intro">{intro}</p>}
       </div>
 

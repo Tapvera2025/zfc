@@ -6,8 +6,8 @@
   --fa-red:        #cc1f1f;
   --fa-red-dark:   #a81515;
   --fa-navy:       #0b1535;
-  --fa-font-h: var(--font-itim), system-ui, sans-serif;
-  --fa-font-b: var(--font-eb-garamond), "EB Garamond", serif;
+  --fa-font-h: var(--zfc-heading-font-stack);
+  --fa-font-b: var(--zfc-body-font-stack);
   --fa-trans:      220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -601,6 +601,6 @@
   }
 
   .zfc-af-section-heading {
-    font-size: clamp(1.15rem, 1.35vw, 1.6rem);
+    font-size: clamp(0.862rem, 1.013vw, 1.2rem);
   }
 }

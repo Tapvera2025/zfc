@@ -78,15 +78,15 @@ export default function RefugeeClaimPage() {
 
       <section className="zfc-refugee-claim-intro" aria-labelledby="refugee-claim-intro-heading">
         <div className="zfc-refugee-claim-intro__inner">
-          <h2 id="refugee-claim-intro-heading" className="zfc-refugee-claim-intro__heading">
+          <h2 id="refugee-claim-intro-heading" className="zfc-refugee-claim-intro__heading zfc-heading-balanced">
             Refugee Claim Applications and
-            <span>Process in Canada</span>
+            <span><strong>Process in Canada</strong></span>
           </h2>
 
           <div className="zfc-refugee-claim-intro__layout">
             <div className="zfc-refugee-claim-intro__content">
-              <h3 className="zfc-refugee-claim-intro__subheading">
-                What Is a Refugee Claim in Canada?
+              <h3 className="zfc-refugee-claim-intro__subheading zfc-heading-balanced">
+                What Is a <strong>Refugee Claim</strong> in Canada?
               </h3>
               <p className="zfc-refugee-claim-intro__text">
                 A refugee claim is a claim filed by an individual who feels they would be persecuted, tortured, and harmed if they were to go back to their own country. There are people who receive protection from Canada on the condition that they meet all the criteria laid out in the Canadian immigration law as being a Convention refugee or a person in need of protection. The refugee claim is evaluated by the Immigration and Refugee Board of Canada.
@@ -110,9 +110,9 @@ export default function RefugeeClaimPage() {
 
       <section className="zfc-refugee-claim-eligibility" aria-labelledby="refugee-claim-eligibility-heading">
         <div className="zfc-refugee-claim-eligibility__inner">
-          <h2 id="refugee-claim-eligibility-heading" className="zfc-refugee-claim-eligibility__heading">
+          <h2 id="refugee-claim-eligibility-heading" className="zfc-refugee-claim-eligibility__heading zfc-heading-balanced">
             Who Can Apply for Refugee
-            <span>Protection in Canada?</span>
+            <span><strong>Protection in Canada?</strong></span>
           </h2>
 
           <div className="zfc-refugee-claim-eligibility__layout">
@@ -136,8 +136,8 @@ export default function RefugeeClaimPage() {
 
       <section className="zfc-refugee-claim-process" aria-labelledby="refugee-claim-process-heading">
         <div className="zfc-refugee-claim-process__inner">
-          <h2 id="refugee-claim-process-heading" className="zfc-refugee-claim-process__heading">
-            Step-by-Step Refugee Claim Process in Canada
+          <h2 id="refugee-claim-process-heading" className="zfc-refugee-claim-process__heading zfc-heading-balanced">
+            Step-by-Step <strong>Refugee Claim Process</strong> in Canada
           </h2>
 
           <ol className="zfc-refugee-claim-process__steps">
@@ -166,7 +166,7 @@ export default function RefugeeClaimPage() {
         excludeSlug="refugee-claim"
         heading={(
           <>
-            ZF Immigration Solutions &amp; Immigration Consultants
+            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
             offer services tailored to your needs
           </>
@@ -175,8 +175,8 @@ export default function RefugeeClaimPage() {
 
       <section className="zfc-refugee-claim-refusals" aria-labelledby="refugee-claim-refusals-heading">
         <div className="zfc-refugee-claim-refusals__inner">
-          <h2 id="refugee-claim-refusals-heading" className="zfc-refugee-claim-refusals__heading">
-            Common Reasons Refugee Claims Are Refused
+          <h2 id="refugee-claim-refusals-heading" className="zfc-refugee-claim-refusals__heading zfc-heading-balanced">
+            Common Reasons <strong>Refugee Claims Are Refused</strong>
           </h2>
 
           <div className="zfc-refugee-claim-refusals__layout">
@@ -204,8 +204,8 @@ export default function RefugeeClaimPage() {
 
       <section className="zfc-refugee-claim-strengthen" aria-labelledby="refugee-claim-strengthen-heading">
         <div className="zfc-refugee-claim-strengthen__inner">
-          <h2 id="refugee-claim-strengthen-heading" className="zfc-refugee-claim-strengthen__heading">
-            How to Strengthen Your Refugee Claim
+          <h2 id="refugee-claim-strengthen-heading" className="zfc-refugee-claim-strengthen__heading zfc-heading-balanced">
+            How to Strengthen Your <strong>Refugee Claim</strong>
           </h2>
 
           <div className="zfc-refugee-claim-strengthen__layout">
@@ -234,9 +234,9 @@ export default function RefugeeClaimPage() {
 
       <section className="zfc-refugee-claim-start" aria-labelledby="refugee-claim-start-heading">
         <div className="zfc-refugee-claim-start__inner">
-          <h2 id="refugee-claim-start-heading" className="zfc-refugee-claim-start__heading">
+          <h2 id="refugee-claim-start-heading" className="zfc-refugee-claim-start__heading zfc-heading-balanced">
             Start Your Refugee Claim Process
-            <span>in Canada Today</span>
+            <span><strong>in Canada Today</strong></span>
           </h2>
 
           <p className="zfc-refugee-claim-start__text">

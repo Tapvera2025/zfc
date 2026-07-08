@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 type TestimonialItem = { photo: string; text: string; name: string; role: string; rating: number };
 
@@ -100,7 +101,9 @@ export default function TestimonialsSection({
     <section className="zfc-testimonials" aria-label="Client testimonials">
       {/* Heading block */}
       <div className="zfc-testimonials__header">
-        <h2 className="zfc-testimonials__heading">{heading}</h2>
+        <h2 className="zfc-testimonials__heading zfc-heading-balanced">
+          <MixedHeadingText text={heading} boldPhrases={["CLIENTS SAY", "CLIENTS"]} />
+        </h2>
         <p className="zfc-testimonials__sub">{subheading}</p>
       </div>
 

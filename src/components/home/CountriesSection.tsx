@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 const topCountries = [
   { name: "India",      flag: "/assets/flag-india.png" },
@@ -57,10 +58,11 @@ export default function CountriesSection({
             </span>
           </div>
 
-          <h2 className="zfc-countries__heading">
-            {resolvedHeading.split(/\n|\\n/).map((line, i, arr) => (
-              <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
-            ))}
+          <h2 className="zfc-countries__heading zfc-heading-balanced">
+            <MixedHeadingText
+              text={resolvedHeading}
+              boldPhrases={["Canada Immigration Consultant", "All Over the World"]}
+            />
           </h2>
 
           <p className="zfc-countries__body">{body}</p>

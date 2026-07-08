@@ -117,15 +117,15 @@ export default function SponsorshipPage() {
 
       <main className="zfc-sponsorship-intro" aria-labelledby="sponsorship-intro-heading">
         <div className="zfc-sponsorship-intro__inner">
-          <h2 id="sponsorship-intro-heading" className="zfc-sponsorship-intro__heading">
+          <h2 id="sponsorship-intro-heading" className="zfc-sponsorship-intro__heading zfc-heading-balanced">
             Helping Families Reunite Through
-            <span>Sponsorship in Canada</span>
+            <span><strong>Sponsorship in Canada</strong></span>
           </h2>
 
           <div className="zfc-sponsorship-intro__layout">
             <div className="zfc-sponsorship-intro__content">
-              <h3 className="zfc-sponsorship-intro__subheading">
-                What Is Sponsorship in Canada?
+              <h3 className="zfc-sponsorship-intro__subheading zfc-heading-balanced">
+                What Is <strong>Sponsorship in Canada</strong>?
               </h3>
 
               <div className="zfc-sponsorship-intro__copy">
@@ -168,9 +168,9 @@ export default function SponsorshipPage() {
 
       <section className="zfc-sponsorship-qualifies" aria-labelledby="sponsorship-qualifies-heading">
         <div className="zfc-sponsorship-qualifies__inner">
-          <h2 id="sponsorship-qualifies-heading" className="zfc-sponsorship-qualifies__heading">
+          <h2 id="sponsorship-qualifies-heading" className="zfc-sponsorship-qualifies__heading zfc-heading-balanced">
             Who Qualifies for Family Sponsorship in
-            <span>Canada?</span>
+            <span><strong>Canada?</strong></span>
           </h2>
 
           <div className="zfc-sponsorship-qualifies__layout">
@@ -260,7 +260,7 @@ export default function SponsorshipPage() {
         excludeSlug="sponsorship"
         heading={(
           <>
-            ZF Immigration Solutions &amp; Immigration Consultants
+            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
             offer services tailored to your needs
           </>
@@ -270,9 +270,9 @@ export default function SponsorshipPage() {
       <section className="zfc-sponsorship-trust" aria-labelledby="sponsorship-trust-heading">
         <div className="zfc-sponsorship-trust__inner">
           <div className="zfc-sponsorship-trust__block">
-            <h2 id="sponsorship-trust-heading" className="zfc-sponsorship-trust__heading">
+            <h2 id="sponsorship-trust-heading" className="zfc-sponsorship-trust__heading zfc-heading-balanced">
               Why Families Trust ZF Canada for
-              <span>Sponsorship Applications</span>
+              <span><strong>Sponsorship Applications</strong></span>
             </h2>
 
             <p className="zfc-sponsorship-trust__text">
@@ -291,9 +291,9 @@ export default function SponsorshipPage() {
           </div>
 
           <div className="zfc-sponsorship-trust__block">
-            <h2 className="zfc-sponsorship-trust__heading zfc-sponsorship-trust__heading--narrow">
+            <h2 className="zfc-sponsorship-trust__heading zfc-sponsorship-trust__heading--narrow zfc-heading-balanced">
               Begin Your Family Sponsorship
-              <span>Application Today</span>
+              <span><strong>Application Today</strong></span>
             </h2>
 
             <p className="zfc-sponsorship-trust__text">

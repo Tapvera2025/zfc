@@ -78,15 +78,15 @@ export default function IrbHearingsPage() {
 
       <main className="zfc-irb-intro" aria-labelledby="irb-intro-heading">
         <div className="zfc-irb-intro__inner">
-          <h2 id="irb-intro-heading" className="zfc-irb-intro__heading">
+          <h2 id="irb-intro-heading" className="zfc-irb-intro__heading zfc-heading-balanced">
             Immigration and Refugee Board (IRB)
-            <span>Hearings &amp; Appeals Consultation</span>
+            <span><strong>Hearings &amp; Appeals Consultation</strong></span>
           </h2>
 
           <div className="zfc-irb-intro__layout">
             <div className="zfc-irb-intro__copy">
-              <h3 className="zfc-irb-intro__subheading">
-                Trusted IRB Hearing and Appeal Support in Canada
+              <h3 className="zfc-irb-intro__subheading zfc-heading-balanced">
+                Trusted <strong>IRB Hearing and Appeal Support</strong> in Canada
               </h3>
 
               <p>
@@ -120,9 +120,9 @@ export default function IrbHearingsPage() {
 
       <section className="zfc-irb-board" aria-labelledby="irb-board-heading">
         <div className="zfc-irb-board__inner">
-          <h2 id="irb-board-heading" className="zfc-irb-board__heading">
+          <h2 id="irb-board-heading" className="zfc-irb-board__heading zfc-heading-balanced">
             What Is the Immigration and
-            <span>Refugee Board of Canada?</span>
+            <span><strong>Refugee Board of Canada?</strong></span>
           </h2>
 
           <div className="zfc-irb-board__layout">
@@ -146,9 +146,9 @@ export default function IrbHearingsPage() {
 
       <section className="zfc-irb-services" aria-labelledby="irb-services-heading">
         <div className="zfc-irb-services__inner">
-          <h2 id="irb-services-heading" className="zfc-irb-services__heading">
+          <h2 id="irb-services-heading" className="zfc-irb-services__heading zfc-heading-balanced">
             Our IRB – Hearing &amp; Appeals Consultation in
-            <span>Canada Services</span>
+            <span><strong>Canada Services</strong></span>
           </h2>
 
           <div className="zfc-irb-services__image-wrap">
@@ -182,7 +182,7 @@ export default function IrbHearingsPage() {
         excludeSlug="irb-hearings"
         heading={(
           <>
-            ZF Immigration Solutions &amp; Immigration Consultants
+            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
             offer services tailored to your needs
           </>
@@ -191,8 +191,8 @@ export default function IrbHearingsPage() {
 
       <section className="zfc-irb-hearing" aria-labelledby="irb-hearing-heading">
         <div className="zfc-irb-hearing__inner">
-          <h2 id="irb-hearing-heading" className="zfc-irb-hearing__heading">
-            What Happens at an IRB Hearing?
+          <h2 id="irb-hearing-heading" className="zfc-irb-hearing__heading zfc-heading-balanced">
+            What Happens at an <strong>IRB Hearing</strong>?
           </h2>
 
           <div className="zfc-irb-hearing__layout">
@@ -224,8 +224,8 @@ export default function IrbHearingsPage() {
 
       <section className="zfc-irb-closing" aria-labelledby="irb-mistakes-heading">
         <div className="zfc-irb-closing__inner">
-          <h2 id="irb-mistakes-heading" className="zfc-irb-closing__heading">
-            Common Mistakes That Can Affect IRB Cases
+          <h2 id="irb-mistakes-heading" className="zfc-irb-closing__heading zfc-heading-balanced">
+            Common Mistakes That Can Affect <strong>IRB Cases</strong>
           </h2>
 
           <div className="zfc-irb-closing__mistakes-layout">
@@ -252,9 +252,9 @@ export default function IrbHearingsPage() {
 
           <div className="zfc-irb-closing__consultation-layout">
             <div className="zfc-irb-closing__consultation-copy">
-              <h2 className="zfc-irb-closing__consultation-heading">
+              <h2 className="zfc-irb-closing__consultation-heading zfc-heading-balanced">
                 Book an IRB Hearing &amp; Appeals
-                <span>Consultation in Canada</span>
+                <span><strong>Consultation in Canada</strong></span>
               </h2>
               <p className="zfc-irb-closing__consultation-body">
                 Facing an IRB hearing or appeal can be stressful, but you do not have to navigate the process alone. Whether you are preparing for a refugee hearing, responding to an admissibility concern, appealing a sponsorship refusal, or challenging a removal order, ZF Canada is here to help. Our experienced team can assess your case, explain your options, help prepare supporting documentation, and guide you through every stage of the process.

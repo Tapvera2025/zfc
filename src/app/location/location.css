@@ -4,8 +4,8 @@
   --tor-red: #cc1f1f;
   --tor-navy: #0b1535;
   --tor-muted: #7a7a7a;
-  --tor-font-h: var(--font-itim), system-ui, sans-serif;
-  --tor-font-b: var(--font-eb-garamond), "EB Garamond", serif;
+  --tor-font-h: var(--zfc-heading-font-stack);
+  --tor-font-b: var(--zfc-body-font-stack);
 }
 
 .zfc-location-page {
@@ -71,10 +71,10 @@
 }
 
 .zfc-location-intro__body {
-  font-size: clamp(1.12rem, 1.18vw, 1.45rem);
+  font-size: clamp(0.84rem, 0.885vw, 1.087rem);
   line-height: 1.28;
   font-weight: 700;
-  text-align: justify;
+  text-align: left;
 }
 
 .zfc-location-intro__body p {
@@ -185,7 +185,7 @@
 
 .zfc-location-contact__item h2 {
   font-family: var(--tor-font-b);
-  font-size: clamp(1.65rem, 1.8vw, 2.35rem);
+  font-size: clamp(1.237rem, 1.35vw, 1.763rem);
   line-height: 1;
   color: #323232;
   font-weight: 400;

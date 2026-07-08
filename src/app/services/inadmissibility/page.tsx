@@ -97,9 +97,9 @@ export default function InadmissibilityPage() {
 
       <main className="zfc-inadmissibility-intro" aria-labelledby="inadmissibility-intro-heading">
         <div className="zfc-inadmissibility-intro__inner">
-          <h2 id="inadmissibility-intro-heading" className="zfc-inadmissibility-intro__heading">
+          <h2 id="inadmissibility-intro-heading" className="zfc-inadmissibility-intro__heading zfc-heading-balanced">
             Get Reliable Inadmissibility
-            <span>Consultation in Canada</span>
+            <span><strong>Consultation in Canada</strong></span>
           </h2>
 
           <div className="zfc-inadmissibility-intro__copy">
@@ -112,10 +112,10 @@ export default function InadmissibilityPage() {
 
           <div className="zfc-inadmissibility-intro__image-wrap">
             <Image
-              src="/assets/inadmissibility-consultation-hd.webp"
-              alt="Couple holding travel documents for inadmissibility consultation in Canada"
-              width={2040}
-              height={1472}
+              src="/assets/inadmissibility-consultation-review.png"
+              alt="Immigration consultant and client reviewing admissibility documents in Canada"
+              width={1774}
+              height={887}
               sizes="(max-width: 900px) calc(100vw - 40px), 82vw"
               className="zfc-inadmissibility-intro__image"
               priority={false}
@@ -126,9 +126,9 @@ export default function InadmissibilityPage() {
 
       <section className="zfc-inadmissibility-admissibility" aria-labelledby="inadmissibility-admissibility-heading">
         <div className="zfc-inadmissibility-admissibility__inner">
-          <h2 id="inadmissibility-admissibility-heading" className="zfc-inadmissibility-admissibility__heading">
+          <h2 id="inadmissibility-admissibility-heading" className="zfc-inadmissibility-admissibility__heading zfc-heading-balanced">
             Trusted Immigration
-            <span>Admissibility Services in Canada</span>
+            <span><strong>Admissibility Services in Canada</strong></span>
           </h2>
 
           <div className="zfc-inadmissibility-admissibility__grid">
@@ -181,7 +181,7 @@ export default function InadmissibilityPage() {
         excludeSlug="inadmissibility"
         heading={(
           <>
-            ZF Immigration Solutions &amp; Immigration Consultants
+            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
             offer services tailored to your needs
           </>
@@ -190,9 +190,9 @@ export default function InadmissibilityPage() {
 
       <section className="zfc-inadmissibility-reasons" aria-labelledby="inadmissibility-reasons-heading">
         <div className="zfc-inadmissibility-reasons__inner">
-          <h2 id="inadmissibility-reasons-heading" className="zfc-inadmissibility-reasons__heading">
+          <h2 id="inadmissibility-reasons-heading" className="zfc-inadmissibility-reasons__heading zfc-heading-balanced">
             Why Someone May Become
-            <span>Inadmissible to Canada</span>
+            <span><strong>Inadmissible to Canada</strong></span>
           </h2>
 
           <div className="zfc-inadmissibility-reasons__grid">
@@ -204,7 +204,8 @@ export default function InadmissibilityPage() {
               <ul className="zfc-inadmissibility-reasons__list">
                 {inadmissibilityReasons.map((reason) => (
                   <li key={reason.title}>
-                    <strong>{reason.title}</strong> - {reason.text}
+                    <strong className="zfc-inadmissibility-reasons__reason-title">{reason.title}</strong>
+                    <span className="zfc-inadmissibility-reasons__reason-text">{reason.text}</span>
                   </li>
                 ))}
               </ul>
@@ -227,9 +228,9 @@ export default function InadmissibilityPage() {
           </div>
 
           <div className="zfc-inadmissibility-reasons__cta-block">
-            <h2 className="zfc-inadmissibility-reasons__cta-heading">
+            <h2 className="zfc-inadmissibility-reasons__cta-heading zfc-heading-balanced">
               Need Professional Inadmissibility
-              <span>Consultation in Canada?</span>
+              <span><strong>Consultation in Canada?</strong></span>
             </h2>
 
             <p className="zfc-inadmissibility-reasons__cta-text">

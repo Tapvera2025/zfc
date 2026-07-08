@@ -1,4 +1,5 @@
 import Image from "next/image";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 export default function AboutServicesSection() {
   return (
@@ -59,8 +60,11 @@ export default function AboutServicesSection() {
           </div>
 
           {/* Heading */}
-          <h2 className="zfc-about-services__heading" id="about-services-heading">
-            Comprehensive<br />Immigration Services
+          <h2 className="zfc-about-services__heading zfc-heading-balanced" id="about-services-heading">
+            <MixedHeadingText
+              text={"Comprehensive\nImmigration Services"}
+              boldLineIndexes={[1]}
+            />
           </h2>
 
           {/* Body paragraphs */}

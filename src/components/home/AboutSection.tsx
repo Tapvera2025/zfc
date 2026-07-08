@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 import { HOME_ABOUT_BODY, HOME_ABOUT_HEADING } from "@/lib/home-about-content";
 
 interface AboutSectionProps {
@@ -49,7 +50,12 @@ export default function AboutSection({
 
         {/* ── Right: content ── */}
         <div className="zfc-about__content">
-          <h2 className="zfc-about__heading">{heading}</h2>
+          <h2 className="zfc-about__heading zfc-heading-balanced">
+            <MixedHeadingText
+              text={heading}
+              boldPhrases={["Immigration Consultants Canada", "Trusted Visa & PR Services"]}
+            />
+          </h2>
 
           <div className="zfc-about__body">
             {blocks.map((block, i) =>

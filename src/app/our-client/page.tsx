@@ -3,6 +3,7 @@ import Link from "next/link";
 import ServicesPageHeader from "@/components/services/ServicesPageHeader";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import Footer from "@/components/home/Footer";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 import OurClientAccordion from "./OurClientAccordion";
 const c = {
   hero:  { title: "Our Client", breadcrumb: "Our Client" },
@@ -28,7 +29,9 @@ export default function OurClientPage() {
           </div>
           <div className="zfc-about-hero__overlay" aria-hidden="true" />
           <div className="zfc-about-hero__content">
-            <h1 className="zfc-about-hero__title">{c.hero.title}</h1>
+            <h1 className="zfc-about-hero__title zfc-heading-balanced">
+              <MixedHeadingText text={c.hero.title} boldPhrases={["Client"]} />
+            </h1>
             <nav className="zfc-about-hero__breadcrumb" aria-label="Breadcrumb">
               <Link href="/" className="zfc-about-hero__breadcrumb-link">Home</Link>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -43,7 +46,9 @@ export default function OurClientPage() {
       <section className="zfc-oc-intro" aria-label="About our clients">
         <div className="zfc-oc-intro__inner">
           <div className="zfc-oc-intro__text-col">
-            <h2 className="zfc-oc-intro__heading">{c.intro.heading}</h2>
+            <h2 className="zfc-oc-intro__heading zfc-heading-balanced">
+              <MixedHeadingText text={c.intro.heading} boldPhrases={["Client"]} />
+            </h2>
             <div className="zfc-oc-intro__body">
               {c.intro.paragraphs.map((para, i) => (
                 <p key={i}>{para}</p>

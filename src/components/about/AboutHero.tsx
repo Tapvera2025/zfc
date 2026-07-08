@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 interface AboutHeroProps {
   title?: string;
@@ -25,7 +26,12 @@ export default function AboutHero({ title = "About" }: AboutHeroProps) {
 
       {/* Content */}
       <div className="zfc-about-hero__content">
-        <h1 className="zfc-about-hero__title">{title}</h1>
+        <h1 className="zfc-about-hero__title zfc-heading-balanced">
+          <MixedHeadingText
+            text={title}
+            boldPhrases={["Us", "Services", "Assessment", "Consultation", "Client", "Policy"]}
+          />
+        </h1>
         <nav className="zfc-about-hero__breadcrumb" aria-label="Breadcrumb">
           <Link href="/" className="zfc-about-hero__breadcrumb-link">
             Home

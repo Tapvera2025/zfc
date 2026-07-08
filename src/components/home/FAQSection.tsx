@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 type SubmitState = "idle" | "loading" | "success" | "error";
 
@@ -63,7 +64,9 @@ export default function FAQSection({ heading, questions }: FAQSectionProps) {
       </div>
 
       <div className="zfc-faq__inner">
-        <h2 className="zfc-faq__heading">{resolvedHeading}</h2>
+        <h2 className="zfc-faq__heading zfc-heading-balanced">
+          <MixedHeadingText text={resolvedHeading} boldPhrases={["Questions"]} />
+        </h2>
 
         {/* Left: accordion */}
         <div className="zfc-faq__left">

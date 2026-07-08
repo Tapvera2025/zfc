@@ -5,6 +5,7 @@ import Link from "next/link";
 import ServicesPageHeader from "@/components/services/ServicesPageHeader";
 import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 import BookingWizard from "./BookingWizard";
 
 export default function BookConsultationPage() {
@@ -27,7 +28,9 @@ export default function BookConsultationPage() {
           </div>
           <div className="zfc-about-hero__overlay" aria-hidden="true" />
           <div className="zfc-about-hero__content">
-            <h1 className="zfc-about-hero__title">Book a Consultation</h1>
+            <h1 className="zfc-about-hero__title zfc-heading-balanced">
+              <MixedHeadingText text="Book a Consultation" boldPhrases={["Consultation"]} />
+            </h1>
             <nav className="zfc-about-hero__breadcrumb" aria-label="Breadcrumb">
               <Link href="/" className="zfc-about-hero__breadcrumb-link">Home</Link>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
