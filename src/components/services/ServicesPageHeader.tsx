@@ -36,7 +36,7 @@ export default function ServicesPageHeader({ activePage = "Services" }: { active
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   return (
-    <header className="zfc-about-header">
+    <header className="zfc-about-header zfc-shared-page-header">
       {/* ── Top info bar ── */}
       <div className="zfc-about-topbar">
         <div className="zfc-about-topbar__inner">
@@ -76,8 +76,8 @@ export default function ServicesPageHeader({ activePage = "Services" }: { active
               alt="ZF Canada — We Speak for you, We make the law work for you"
               width={220}
               height={150}
-              className="object-contain"
-              style={{ width: "auto", height: "clamp(100px, 11vw, 160px)" }}
+              className="object-contain zfc-about-nav__logo-image"
+              style={{ width: "auto", height: "clamp(78px, 6vw, 118px)" }}
               priority
             />
           </Link>

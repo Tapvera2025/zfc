@@ -139,7 +139,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   gap: 4px;
   padding: 9px clamp(7px, 0.7vw, 12px);
   font-size: clamp(19px, 1.28vw, 24px);
-  font-weight: 700;
+  font-weight: 600;
   color: #1a1a2e;
   border-radius: 8px;
   white-space: nowrap;
@@ -182,7 +182,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   padding: 12px 16px 8px;
   border-bottom: 1px solid rgba(0,0,0,0.06);
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--zfc-red);
@@ -199,7 +199,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   justify-content: space-between;
   padding: 8px 10px 8px 16px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: #222222;
   border-radius: 8px;
   text-decoration: none;
@@ -228,7 +228,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .zfc-about-nav__dropdown-footer a {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--zfc-red);
   text-decoration: none;
   display: inline-flex;
@@ -258,7 +258,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   background: var(--zfc-red);
   color: #ffffff;
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 13px 26px;
   border-radius: 50px;
   white-space: nowrap;
@@ -293,7 +293,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   padding: 13px 8px;
   font-size: 19px;
   font-family: var(--zfc-body-font-stack);
-  font-weight: 700;
+  font-weight: 600;
   color: #1a1a2e;
   border-bottom: 1px solid #f5f5f5;
   text-decoration: none;
@@ -1121,5 +1121,100 @@ a.zfc-office__info-value:hover { color: var(--zfc-red); }
 
   .zfc-about-hero__breadcrumb {
     flex-wrap: wrap;
+  }
+}
+
+/* Shared inner-page header polish: keep the reused page header compact and balanced. */
+.zfc-shared-page-header {
+  padding: clamp(12px, 1.5vw, 22px) clamp(18px, 2.4vw, 46px) 0;
+}
+
+.zfc-shared-page-header .zfc-about-topbar,
+.zfc-shared-page-header .zfc-about-nav__inner {
+  max-width: 1900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.zfc-shared-page-header .zfc-about-topbar__inner {
+  padding: clamp(9px, 0.75vw, 14px) clamp(20px, 2.4vw, 44px);
+}
+
+.zfc-shared-page-header .zfc-about-topbar__location-pill,
+.zfc-shared-page-header .zfc-about-topbar__contact-pill {
+  padding: 5px clamp(12px, 0.9vw, 17px);
+  font-size: clamp(13px, 0.82vw, 17px);
+}
+
+.zfc-shared-page-header .zfc-about-nav__inner {
+  padding: clamp(10px, 1.25vw, 20px) 0 clamp(8px, 1vw, 16px);
+  gap: clamp(16px, 1.8vw, 28px);
+}
+
+.zfc-shared-page-header .zfc-about-nav__logo {
+  width: clamp(126px, 10vw, 210px);
+}
+
+.zfc-shared-page-header .zfc-about-nav__logo-image {
+  width: 100% !important;
+  height: auto !important;
+}
+
+.zfc-shared-page-header .zfc-about-nav__pill {
+  padding: clamp(8px, 0.85vw, 13px) clamp(8px, 0.9vw, 14px) clamp(8px, 0.85vw, 13px) clamp(18px, 1.5vw, 28px);
+  gap: clamp(6px, 0.75vw, 14px);
+  min-width: 0;
+  flex-shrink: 1;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.11), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.zfc-shared-page-header .zfc-about-nav__link {
+  padding: 8px clamp(6px, 0.58vw, 11px);
+  font-size: clamp(15px, 0.9vw, 19px);
+  font-weight: 700;
+}
+
+.zfc-shared-page-header .zfc-about-nav__sep {
+  height: clamp(26px, 1.8vw, 34px);
+}
+
+.zfc-shared-page-header .zfc-about-nav__rcic img {
+  height: clamp(28px, 2vw, 38px) !important;
+}
+
+.zfc-shared-page-header .zfc-about-nav__cta {
+  padding: clamp(10px, 0.8vw, 13px) clamp(17px, 1.35vw, 25px);
+  font-size: clamp(15px, 0.9vw, 19px);
+}
+
+.zfc-about-hero {
+  border-radius: clamp(22px, 2.3vw, 48px);
+}
+
+@media (max-width: 1360px) {
+  .zfc-shared-page-header {
+    padding: 8px 12px 0;
+  }
+
+  .zfc-shared-page-header .zfc-about-nav__logo {
+    width: clamp(96px, 12vw, 150px);
+  }
+}
+
+@media (max-width: 600px) {
+  .zfc-about-hero {
+    border-radius: 18px;
+  }
+
+  .zfc-about-hero-wrap {
+    padding: 0 12px;
+  }
+
+  .zfc-shared-page-header .zfc-about-nav__inner {
+    padding: 10px 16px;
+  }
+
+  .zfc-shared-page-header .zfc-about-nav__logo {
+    width: clamp(84px, 26vw, 118px);
   }
 }

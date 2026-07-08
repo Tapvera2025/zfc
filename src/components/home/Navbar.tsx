@@ -51,14 +51,14 @@ export default function Navbar() {
         {/* TOP BAR */}
         <div className="hidden lg:flex items-center justify-between border border-white/60 bg-white/10 backdrop-blur-md rounded-[12px] shadow-sm mb-6 w-full"
              style={{ padding: 'clamp(14px, 1.15vw, 18px) clamp(24px, 2.2vw, 38px)' }}>
-          <div className="flex items-center text-white font-bold gap-3" style={{ fontSize: 'clamp(15px, 1vw, 20px)' }}>
+          <div className="flex items-center text-white font-semibold gap-3" style={{ fontSize: 'clamp(15px, 1vw, 20px)' }}>
             <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7 text-white shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4}>
                <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z" />
                <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
             <span className="truncate max-w-[280px] xl:max-w-none">214-808 Britannia Rd W, Mississauga, ON L5V 0A7, Canada</span>
           </div>
-          <div className="flex items-center text-white font-bold gap-7 shrink-0" style={{ fontSize: 'clamp(15px, 1vw, 20px)' }}>
+          <div className="flex items-center text-white font-semibold gap-7 shrink-0" style={{ fontSize: 'clamp(15px, 1vw, 20px)' }}>
             <div className="flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4}>
                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -101,7 +101,7 @@ export default function Navbar() {
                     onMouseEnter={() => setServicesOpen(true)}
                     onMouseLeave={() => setServicesOpen(false)}
                   >
-                    <div className="flex items-center gap-1 font-extrabold text-[#111] hover:text-[#d71920] transition-colors py-2 whitespace-nowrap"
+                    <div className="flex items-center gap-1 font-bold text-[#111] hover:text-[#d71920] transition-colors py-2 whitespace-nowrap"
                          style={{ fontSize: 'clamp(17px, 1.18vw, 23px)' }}>
                       <Link href={link.href}>{link.label}</Link>
                       <svg xmlns="http://www.w3.org/2000/svg" className={`w-4 h-4 transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -140,7 +140,7 @@ export default function Navbar() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    className="font-extrabold text-[#111] hover:text-[#d71920] transition-colors py-2 whitespace-nowrap"
+                    className="font-bold text-[#111] hover:text-[#d71920] transition-colors py-2 whitespace-nowrap"
                     style={{ fontSize: 'clamp(17px, 1.18vw, 23px)' }}
                   >
                     {link.label}
@@ -164,7 +164,7 @@ export default function Navbar() {
             {/* CTA BUTTON */}
             <Link
               href="/book-consultation"
-              className="bg-[#cc1f1f] hover:bg-[#a81515] text-white font-extrabold rounded-full flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
+              className="bg-[#cc1f1f] hover:bg-[#a81515] text-white font-bold rounded-full flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
               style={{ padding: 'clamp(12px, 1vw, 16px) clamp(20px, 1.75vw, 32px)', fontSize: 'clamp(17px, 1.18vw, 23px)' }}
             >
               Get Consultation <span className="leading-none ml-1" style={{ fontSize: '1.1em' }}>›</span>
@@ -199,7 +199,7 @@ export default function Navbar() {
                   <div key={link.label} className="border-b border-gray-100 pb-5">
                     <button
                       onClick={() => setServicesOpen(!servicesOpen)}
-                      className="flex items-center justify-between w-full text-left text-[22px] font-extrabold text-[#111]"
+                      className="flex items-center justify-between w-full text-left text-[22px] font-bold text-[#111]"
                     >
                       {link.label}
                       <svg xmlns="http://www.w3.org/2000/svg" className={`w-6 h-6 transition-transform ${servicesOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -208,11 +208,11 @@ export default function Navbar() {
                     </button>
                     {servicesOpen && (
                       <div className="mt-4 flex flex-col gap-4 pl-5 border-l-2 border-gray-100">
-                        <Link href={link.href} className="text-[19px] font-bold text-[#d71920] hover:underline">
+                        <Link href={link.href} className="text-[19px] font-semibold text-[#d71920] hover:underline">
                           All Services
                         </Link>
                         {link.dropdown?.map((item) => (
-                          <Link key={item.label} href={item.href} className="text-[19px] font-bold text-[#555] hover:text-[#d71920]">
+                          <Link key={item.label} href={item.href} className="text-[19px] font-semibold text-[#555] hover:text-[#d71920]">
                             {item.label}
                           </Link>
                         ))}
@@ -220,7 +220,7 @@ export default function Navbar() {
                     )}
                   </div>
                 ) : (
-                  <Link key={link.label} href={link.href} className="text-[22px] font-extrabold text-[#111] border-b border-gray-100 pb-5">
+                  <Link key={link.label} href={link.href} className="text-[22px] font-bold text-[#111] border-b border-gray-100 pb-5">
                     {link.label}
                   </Link>
                 )
@@ -230,7 +230,7 @@ export default function Navbar() {
                 <div className="relative w-[150px] h-[45px] mx-auto">
                   <Image src="/assets/rcic-badge.png" alt="RCIC-IRB" fill className="object-contain" />
                 </div>
-                <Link href="/book-consultation" className="bg-[#cc1f1f] text-white text-[20px] font-extrabold px-8 py-4 rounded-xl flex items-center justify-center gap-2 text-center w-full">
+                <Link href="/book-consultation" className="bg-[#cc1f1f] text-white text-[20px] font-bold px-8 py-4 rounded-xl flex items-center justify-center gap-2 text-center w-full">
                   Get Consultation <span>›</span>
                 </Link>
               </div>

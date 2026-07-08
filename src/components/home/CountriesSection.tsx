@@ -61,7 +61,7 @@ export default function CountriesSection({
           <h2 className="zfc-countries__heading zfc-heading-balanced">
             <MixedHeadingText
               text={resolvedHeading}
-              boldPhrases={["Canada Immigration Consultant", "All Over the World"]}
+              boldPhrases={["Canada Immigration Consultant"]}
             />
           </h2>
 

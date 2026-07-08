@@ -91,11 +91,10 @@ export default function HomeWhoWeAreSection() {
 
         <div className="zfc-home-who__media">
           <Image
-            src="/assets/home-who-we-are-group.png"
-            alt="ZF Canada immigration consulting and passport services"
-            width={631}
-            height={767}
-            sizes="(max-width: 900px) min(92vw, 560px), 42vw"
+            src="/assets/home-who-border-officer.png"
+            alt="Canadian border officer reviewing a traveler's passport"
+            fill
+            sizes="(max-width: 900px) min(92vw, 440px), 27vw"
             className="zfc-home-who__group-img"
           />
         </div>
