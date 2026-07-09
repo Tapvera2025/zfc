@@ -132,11 +132,8 @@ export default function TestimonialsSection({
                 {/* Review text */}
                 <p className="zfc-testimonial-card__text">{t.text}</p>
 
-                {/* Dots + name + role */}
+                {/* Name + role */}
                 <div className="zfc-testimonial-card__meta">
-                  <span className="zfc-testimonial-card__dots" aria-hidden="true">
-                    <span /><span />
-                  </span>
                   <div className="zfc-testimonial-card__info">
                     <p className="zfc-testimonial-card__name">{t.name}</p>
                     <p className="zfc-testimonial-card__role">{t.role}</p>

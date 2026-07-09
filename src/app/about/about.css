@@ -1740,19 +1740,6 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   align-items: center;
   gap: 10px;
 }
-.zfc-testimonial-card__dots {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  flex-shrink: 0;
-}
-.zfc-testimonial-card__dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #F97316;
-  display: block;
-}
 .zfc-testimonial-card__info { display: flex; flex-direction: column; gap: 1px; }
 .zfc-testimonial-card__name {
   font-size: 18px;

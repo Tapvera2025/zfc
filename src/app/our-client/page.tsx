@@ -25,7 +25,7 @@ export default function OurClientPage() {
       <div className="zfc-about-hero-wrap">
         <section className="zfc-about-hero zfc-oc-hero" aria-label="Our Client hero">
           <div className="zfc-about-hero__bg" aria-hidden="true">
-            <Image src="/assets/zfc-passport-flight-banner.png" alt="" fill sizes="100vw" className="object-cover object-center" priority />
+            <Image src="/assets/zfc-inner-page-banner.webp" alt="" fill sizes="100vw" className="object-cover object-center" priority />
           </div>
           <div className="zfc-about-hero__content">
             <h1 className="zfc-about-hero__title zfc-heading-balanced">

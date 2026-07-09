@@ -1,5 +1,6 @@
 import Image from "next/image";
 import ServicesPageHeader from "@/components/services/ServicesPageHeader";
+import ServiceDetailHero from "@/components/services/ServiceDetailHero";
 import Footer from "@/components/home/Footer";
 import type { CountryDatum, LocationPageProfile, TrendDatum } from "@/lib/location-page-data";
 
@@ -124,6 +125,14 @@ export default function LocationCityPage({ profile }: { profile: LocationPagePro
   return (
     <div className="zfc-location-page">
       <ServicesPageHeader activePage="" />
+
+      <div className="zfc-about-hero-wrap">
+        <ServiceDetailHero
+          title={profile.city}
+          image="/assets/zfc-inner-page-banner.webp"
+          breadcrumb={profile.city}
+        />
+      </div>
 
       <main>
         <section className="zfc-location-intro" aria-label={`Immigration consultants serving ${profile.city}`}>

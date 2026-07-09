@@ -112,7 +112,7 @@ export default function SponsorshipPage() {
     <div className="zfc-services-page zfc-sponsorship-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={title} image="/assets/zfc-passport-flight-banner.png" breadcrumb={title} />
+        <ServiceDetailHero title={title} image="/assets/zfc-inner-page-banner.webp" breadcrumb={title} />
       </div>
 
       <main className="zfc-sponsorship-intro" aria-labelledby="sponsorship-intro-heading">
@@ -260,9 +260,9 @@ export default function SponsorshipPage() {
         excludeSlug="sponsorship"
         heading={(
           <>
-            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
+            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
-            offer services tailored to your needs
+            Offer Services Tailored to Your Needs
           </>
         )}
       />

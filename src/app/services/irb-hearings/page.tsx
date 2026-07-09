@@ -73,7 +73,7 @@ export default function IrbHearingsPage() {
     <div className="zfc-services-page zfc-irb-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={title} image="/assets/zfc-passport-flight-banner.png" breadcrumb={title} />
+        <ServiceDetailHero title={title} image="/assets/zfc-inner-page-banner.webp" breadcrumb={title} />
       </div>
 
       <main className="zfc-irb-intro" aria-labelledby="irb-intro-heading">
@@ -121,7 +121,7 @@ export default function IrbHearingsPage() {
       <section className="zfc-irb-board" aria-labelledby="irb-board-heading">
         <div className="zfc-irb-board__inner">
           <h2 id="irb-board-heading" className="zfc-irb-board__heading zfc-heading-balanced">
-            What Is the Immigration and
+            What Is the Immigration and{" "}
             <span><strong>Refugee Board of Canada?</strong></span>
           </h2>
 
@@ -157,7 +157,7 @@ export default function IrbHearingsPage() {
               alt="People receiving immigration consultation support"
               width={1144}
               height={613}
-              sizes="(max-width: 1080px) calc(100vw - 48px), 1028px"
+              sizes="(max-width: 1288px) calc(100vw - 48px), 1240px"
               className="zfc-irb-services__image"
             />
           </div>
@@ -182,9 +182,9 @@ export default function IrbHearingsPage() {
         excludeSlug="irb-hearings"
         heading={(
           <>
-            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
+            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
-            offer services tailored to your needs
+            Offer Services Tailored to Your Needs
           </>
         )}
       />

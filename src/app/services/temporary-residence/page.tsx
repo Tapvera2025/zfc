@@ -84,7 +84,7 @@ export default function TemporaryResidencePage() {
     <div className="zfc-services-page zfc-temporary-residence-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={title} image="/assets/zfc-passport-flight-banner.png" breadcrumb={title} />
+        <ServiceDetailHero title={title} image="/assets/zfc-inner-page-banner.webp" breadcrumb={title} />
       </div>
 
       <main className="zfc-temporary-intro" aria-labelledby="temporary-intro-heading">
@@ -214,9 +214,9 @@ export default function TemporaryResidencePage() {
         excludeSlug="temporary-residence"
         heading={(
           <>
-            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
+            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
-            offer services tailored to your needs
+            Offer Services Tailored to Your Needs
           </>
         )}
       />

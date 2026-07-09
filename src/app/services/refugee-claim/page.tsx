@@ -73,7 +73,7 @@ export default function RefugeeClaimPage() {
     <div className="zfc-services-page zfc-refugee-claim-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={title} image="/assets/zfc-passport-flight-banner.png" breadcrumb={title} />
+        <ServiceDetailHero title={title} image="/assets/zfc-inner-page-banner.webp" breadcrumb={title} />
       </div>
 
       <section className="zfc-refugee-claim-intro" aria-labelledby="refugee-claim-intro-heading">
@@ -166,9 +166,9 @@ export default function RefugeeClaimPage() {
         excludeSlug="refugee-claim"
         heading={(
           <>
-            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
+            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
-            offer services tailored to your needs
+            Offer Services Tailored to Your Needs
           </>
         )}
       />

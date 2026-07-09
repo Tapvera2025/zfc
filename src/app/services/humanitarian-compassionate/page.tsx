@@ -116,7 +116,7 @@ export default function HumanitarianCompassionatePage() {
     <div className="zfc-services-page zfc-humanitarian-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title="Humanitarian & Compassionate" image="/assets/zfc-passport-flight-banner.png" breadcrumb="Humanitarian & Compassionate" />
+        <ServiceDetailHero title="Humanitarian & Compassionate" image="/assets/zfc-inner-page-banner.webp" breadcrumb="Humanitarian & Compassionate" />
       </div>
 
       <main className="zfc-hc-intro" aria-labelledby="humanitarian-intro-heading">
@@ -242,9 +242,9 @@ export default function HumanitarianCompassionatePage() {
         excludeSlug="humanitarian-compassionate"
         heading={(
           <>
-            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
+            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
-            offer services tailored to your needs
+            Offer Services Tailored to Your Needs
           </>
         )}
       />

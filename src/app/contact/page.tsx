@@ -19,7 +19,7 @@ export default function ContactPage() {
       <div className="zfc-about-hero-wrap">
         <ServiceDetailHero
           title="Contact Us"
-          image="/assets/zfc-passport-flight-banner.png"
+          image="/assets/zfc-inner-page-banner.webp"
           breadcrumb="Contact us"
         />
       </div>
@@ -100,7 +100,7 @@ export default function ContactPage() {
       <ScrollToHash />
       <div id="contact-form" className="zfc-contact-page__form-wrap" style={{ scrollMarginTop: "100px" }}>
         <div className="zfc-contact-page__form-header">
-          <h2 className="zfc-contact-page__form-heading">LET&apos;S CONTACT</h2>
+          <h2 className="zfc-contact-page__form-heading">LET&apos;S CONNECT</h2>
           <p className="zfc-contact-page__form-sub">Don&apos;t Hesitate to Contact Us</p>
         </div>
         <ContactFormCard />

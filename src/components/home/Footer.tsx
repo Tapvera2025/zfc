@@ -2,6 +2,35 @@ import Image from "next/image";
 import Link from "next/link";
 import NewsletterForm from "@/components/home/NewsletterForm";
 
+const companyLinks = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Blog", href: "/blog" },
+  { label: "Our Client", href: "/our-client" },
+  { label: "Contact", href: "/contact" },
+];
+
+const serviceLinks = [
+  { label: "Refused Applications", href: "/services/refused-applications" },
+  { label: "Humanitarian & Compassionate", href: "/services/humanitarian-compassionate" },
+  { label: "Inadmissibility", href: "/services/inadmissibility" },
+  { label: "Misrepresentation", href: "/services/misrepresentation" },
+  { label: "Sponsorship", href: "/services/sponsorship" },
+  { label: "Refugee Claim", href: "/services/refugee-claim" },
+  { label: "IRB Hearings & Appeals", href: "/services/irb-hearings" },
+  { label: "Temporary Residence", href: "/services/temporary-residence" },
+  { label: "PR Card / Citizenship", href: "/services/pr-card-citizenship" },
+  { label: "Permanent Residency", href: "/services/permanent-residency" },
+];
+
+const footerActionLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Free Assessment", href: "/free-assessment" },
+  { label: "Book Consultation", href: "/book-consultation" },
+  { label: "Contact", href: "/contact" },
+];
+
 export default function Footer() {
   return (
     <footer className="zfc-footer">
@@ -47,7 +76,7 @@ export default function Footer() {
       <div className="zfc-footer__body">
         {/* Logo + tagline + social */}
         <div>
-          <div className="zfc-footer__logo-wrap">
+          <Link href="/" className="zfc-footer__logo-wrap" aria-label="ZF Canada home" style={{ display: "block" }}>
             <Image
               src="/assets/zfc-logo-final-01-1-1_2.png"
               alt="ZF Canada"
@@ -56,69 +85,32 @@ export default function Footer() {
               className="object-contain"
               style={{ height: "auto" }}
             />
-          </div>
+          </Link>
           <p className="zfc-footer__tagline">
             We Speak for you, We make the<br />law work for you
           </p>
           <p className="zfc-footer__description">
             ZF Canada is a leading immigration<br />consultancy firm in Canada.
           </p>
-          <div className="zfc-footer__socials">
-            {/* Facebook */}
-            <Link href="#" className="zfc-footer__social-btn" aria-label="Facebook">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-              </svg>
-            </Link>
-            {/* Instagram */}
-            <Link href="#" className="zfc-footer__social-btn" aria-label="Instagram">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-              </svg>
-            </Link>
-            {/* Google+ */}
-            <Link href="#" className="zfc-footer__social-btn" aria-label="Google Plus">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/>
-              </svg>
-            </Link>
-            {/* X / Twitter */}
-            <Link href="#" className="zfc-footer__social-btn" aria-label="X">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
-              </svg>
-            </Link>
-            {/* LinkedIn */}
-            <Link href="#" className="zfc-footer__social-btn" aria-label="LinkedIn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                <rect x="2" y="9" width="4" height="12"/>
-                <circle cx="4" cy="4" r="2"/>
-              </svg>
-            </Link>
-          </div>
         </div>
 
         {/* Company */}
         <div>
           <h4 className="zfc-footer__col-heading">Company</h4>
           <ul className="zfc-footer__nav">
-            <li><Link href="#">About us</Link></li>
-            <li><Link href="#">Services</Link></li>
-            <li><Link href="#">Community</Link></li>
-            <li><Link href="#">Testimonial</Link></li>
+            {companyLinks.map((item) => (
+              <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
+            ))}
           </ul>
         </div>
 
-        {/* Our communities */}
+        {/* Services */}
         <div>
-          <h4 className="zfc-footer__col-heading">Our communities</h4>
+          <h4 className="zfc-footer__col-heading">Services</h4>
           <ul className="zfc-footer__nav">
-            <li><Link href="#">ZF Communities</Link></li>
-            <li><Link href="#">ZF Forum</Link></li>
-            <li><Link href="#">ZF Chat</Link></li>
+            {serviceLinks.map((item) => (
+              <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
+            ))}
           </ul>
         </div>
 
@@ -132,7 +124,7 @@ export default function Footer() {
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.11 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
               </div>
-              <span className="zfc-footer__contact-text">+1 (905) 858-5589</span>
+              <a href="tel:+19058585589" className="zfc-footer__contact-text">+1 (905) 858-5589</a>
             </li>
             <li className="zfc-footer__contact-item">
               <div className="zfc-footer__contact-icon">
@@ -141,7 +133,7 @@ export default function Footer() {
                   <polyline points="22,6 12,13 2,6"/>
                 </svg>
               </div>
-              <span className="zfc-footer__contact-text">info@zfcanada.com</span>
+              <a href="mailto:info@zfcanada.com" className="zfc-footer__contact-text">info@zfcanada.com</a>
             </li>
           </ul>
         </div>
@@ -153,10 +145,9 @@ export default function Footer() {
           Copyright 2026 ZF Canada. All Right Reserved By Tapvera Technologies Pvt. Ltd.
         </p>
         <div className="zfc-footer__bottom-links">
-          <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="#">Terms of Use</Link>
-          <Link href="#">Legal</Link>
-          <Link href="#">Site Map</Link>
+          {footerActionLinks.map((item) => (
+            <Link key={item.href} href={item.href}>{item.label}</Link>
+          ))}
         </div>
       </div>
     </footer>

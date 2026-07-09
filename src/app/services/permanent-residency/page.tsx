@@ -109,7 +109,7 @@ export default function PermanentResidencyPage() {
     <div className="zfc-services-page zfc-permanent-residency-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={title} image="/assets/zfc-passport-flight-banner.png" breadcrumb={title} />
+        <ServiceDetailHero title={title} image="/assets/zfc-inner-page-banner.webp" breadcrumb={title} />
       </div>
 
       <main className="zfc-permanent-residency-intro" aria-labelledby="permanent-residency-intro-heading">
@@ -326,9 +326,9 @@ export default function PermanentResidencyPage() {
         excludeSlug="permanent-residency"
         heading={(
           <>
-            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
+            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
-            offer services tailored to your needs
+            Offer Services Tailored to Your Needs
           </>
         )}
       />

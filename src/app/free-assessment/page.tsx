@@ -18,7 +18,7 @@ export default function FreeAssessmentPage() {
         <section className="zfc-about-hero" aria-label="Free Assessment hero">
           <div className="zfc-about-hero__bg" aria-hidden="true">
             <Image
-              src="/assets/zfc-passport-flight-banner.png"
+              src="/assets/zfc-inner-page-banner.webp"
               alt=""
               fill
               sizes="100vw"

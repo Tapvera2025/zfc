@@ -82,16 +82,32 @@ interface ServicesListSectionProps {
   heading?: ReactNode;
 }
 
+function DefaultServicesListHeading() {
+  return (
+    <>
+      <span className="zfc-heading-line zfc-svc-list__heading-line">
+        ZF Canada <strong className="zfc-heading-bold">Immigration Solutions &amp; Immigration Consultants</strong>{" "}
+      </span>
+      <span className="zfc-heading-line zfc-svc-list__heading-line">Offer Services Tailored to Your Needs</span>
+    </>
+  );
+}
+
 export default function ServicesListSection({
   className,
   excludeSlug,
-  heading = "Choose Required Services\nFrom Our List",
+  heading,
 }: ServicesListSectionProps) {
   const visibleServices = excludeSlug
     ? services.filter((service) => service.slug !== excludeSlug)
     : services;
+  const isRelatedServicesList = className?.split(/\s+/).includes("zfc-svc-list--related");
   const headingContent =
-    typeof heading === "string" ? <ServiceHeadingText text={heading} /> : heading;
+    heading == null || isRelatedServicesList
+      ? <DefaultServicesListHeading />
+      : typeof heading === "string"
+        ? <ServiceHeadingText text={heading} />
+        : heading;
 
   return (
     <section className={`zfc-svc-list${className ? ` ${className}` : ""}`} aria-labelledby="svc-list-heading">

@@ -59,7 +59,7 @@ export default function PrCardCitizenshipPage() {
     <div className="zfc-services-page zfc-pr-card-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={title} image="/assets/zfc-passport-flight-banner.png" breadcrumb={title} />
+        <ServiceDetailHero title={title} image="/assets/zfc-inner-page-banner.webp" breadcrumb={title} />
       </div>
 
       <main className="zfc-pr-card-intro" aria-labelledby="pr-card-intro-heading">
@@ -184,9 +184,9 @@ export default function PrCardCitizenshipPage() {
         excludeSlug="pr-card-citizenship"
         heading={(
           <>
-            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
+            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
-            offer services tailored to your needs
+            Offer Services Tailored to Your Needs
           </>
         )}
       />

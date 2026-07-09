@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import ServicesPageHeader from "@/components/services/ServicesPageHeader";
 import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
+import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 const FALLBACK_IMG = "/assets/blog-featured.png";
 
@@ -114,6 +116,33 @@ export default function BlogPostPage() {
   return (
     <div className="zfc-services-page">
       <ServicesPageHeader activePage="Blog" />
+
+      <div className="zfc-about-hero-wrap zfc-blog-hero-wrap">
+        <section className="zfc-about-hero zfc-blog-hero" aria-label="Blog article hero">
+          <div className="zfc-about-hero__bg" aria-hidden="true">
+            <Image
+              src="/assets/zfc-inner-page-banner.webp"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
+              priority
+            />
+          </div>
+          <div className="zfc-about-hero__content">
+            <h1 className="zfc-about-hero__title zfc-heading-balanced">
+              <MixedHeadingText text="Blog & Articles" boldPhrases={["Articles"]} />
+            </h1>
+            <nav className="zfc-about-hero__breadcrumb" aria-label="Breadcrumb">
+              <Link href="/" className="zfc-about-hero__breadcrumb-link">Home</Link>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+              <Link href="/blog" className="zfc-about-hero__breadcrumb-link">Blog</Link>
+            </nav>
+          </div>
+        </section>
+      </div>
 
       {loading ? (
         <div className="blog-single-loading">Loading article…</div>

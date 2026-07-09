@@ -78,7 +78,7 @@ export default function RefusedApplicationsPage() {
     <div className="zfc-services-page zfc-refused-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title="Refused Applications" image="/assets/zfc-passport-flight-banner.png" breadcrumb="Refused Applications" />
+        <ServiceDetailHero title="Refused Applications" image="/assets/zfc-inner-page-banner.webp" breadcrumb="Refused Applications" />
       </div>
 
       <main className="zfc-refused-main" aria-labelledby="refused-applications-heading">
@@ -152,9 +152,9 @@ export default function RefusedApplicationsPage() {
         excludeSlug="refused-applications"
         heading={(
           <>
-            ZF <strong>Immigration Solutions &amp; Immigration Consultants</strong>
+            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
             <br />
-            offer services tailored to your needs
+            Offer Services Tailored to Your Needs
           </>
         )}
       />
