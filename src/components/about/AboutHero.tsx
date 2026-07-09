@@ -12,7 +12,7 @@ export default function AboutHero({ title = "About" }: AboutHeroProps) {
       {/* Background image */}
       <div className="zfc-about-hero__bg" aria-hidden="true">
         <Image
-          src="/assets/about-hero-bg.png"
+          src="/assets/zfc-passport-flight-banner.png"
           alt=""
           fill
           sizes="100vw"
@@ -20,9 +20,6 @@ export default function AboutHero({ title = "About" }: AboutHeroProps) {
           priority
         />
       </div>
-
-      {/* Dark overlay */}
-      <div className="zfc-about-hero__overlay" aria-hidden="true" />
 
       {/* Content */}
       <div className="zfc-about-hero__content">

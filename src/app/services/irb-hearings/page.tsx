@@ -73,7 +73,7 @@ export default function IrbHearingsPage() {
     <div className="zfc-services-page zfc-irb-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={title} image="/assets/services-banner.png" breadcrumb={title} />
+        <ServiceDetailHero title={title} image="/assets/zfc-passport-flight-banner.png" breadcrumb={title} />
       </div>
 
       <main className="zfc-irb-intro" aria-labelledby="irb-intro-heading">
@@ -290,7 +290,7 @@ export default function IrbHearingsPage() {
         showNda
         visual={{
           type: "image",
-          src: "/assets/about-journey-form.webp",
+          src: "/assets/canada-passport-journey-cropped.webp",
           alt: "Canadian passport held in front of a Canadian flag",
         }}
         idPrefix="irb-hearings-journey"

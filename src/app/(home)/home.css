@@ -1239,11 +1239,11 @@ button {
 
 .zfc-video-testimonials__inner {
   display: grid;
-  grid-template-columns: minmax(0, 690px) minmax(330px, 460px);
+  grid-template-columns: minmax(0, 690px) minmax(360px, 500px);
   align-items: center;
   justify-content: center;
   gap: clamp(54px, 6vw, 96px);
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
 }
 
@@ -1318,7 +1318,7 @@ button {
 .zfc-video-testimonials__reviews {
   display: flex;
   flex-direction: column;
-  gap: clamp(52px, 5vw, 76px);
+  gap: clamp(48px, 4.6vw, 70px);
   min-width: 0;
 }
 
@@ -1332,9 +1332,9 @@ button {
 .zfc-video-testimonials__copy {
   margin: 0 0 14px;
   color: #111111;
-  font-size: clamp(13px, 0.788vw, 15px);
-  line-height: 1.42;
-  max-width: 500px;
+  font-size: clamp(16px, 1.02vw, 19px);
+  line-height: 1.48;
+  max-width: 560px;
 }
 
 .zfc-video-testimonials__person {
@@ -1346,16 +1346,9 @@ button {
 .zfc-video-testimonials__name {
   margin: 0;
   color: #050505;
-  font-size: clamp(20px, 1.3vw, 24px);
+  font-size: clamp(24px, 1.55vw, 30px);
   font-weight: 800;
   line-height: 1.1;
-}
-
-.zfc-video-testimonials__role {
-  margin: 0;
-  color: #111111;
-  font-size: clamp(16px, 1vw, 18px);
-  line-height: 1.35;
 }
 
 .zfc-video-testimonials__stars {
@@ -1399,6 +1392,11 @@ button {
     min-height: 500px;
     margin: 0 auto;
   }
+
+  .zfc-video-testimonials__review {
+    width: min(100%, 420px);
+    margin: 0 auto;
+  }
 }
 
 @media (max-width: 420px) {
@@ -1428,14 +1426,15 @@ button {
 .zfc-about__photo-wrap {
   position: relative;
   flex: 0 0 clamp(320px, 30%, 500px);
-  aspect-ratio: 478 / 850;
+  aspect-ratio: 2 / 3;
   border-radius: 48px;
   overflow: hidden;
   min-height: 0;
   align-self: flex-start;
 }
 
-.zfc-about__video {
+.zfc-about__video,
+.zfc-about__image {
   position: absolute;
   inset: 0;
   width: 100%;

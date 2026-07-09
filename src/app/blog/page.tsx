@@ -175,7 +175,7 @@ export default function BlogPage() {
         <section className="zfc-about-hero zfc-blog-hero" aria-label="Blog hero">
           <div className="zfc-about-hero__bg" aria-hidden="true">
             <Image
-              src="/assets/about-hero-bg.png"
+              src="/assets/zfc-passport-flight-banner.png"
               alt=""
               fill
               sizes="100vw"
@@ -183,7 +183,6 @@ export default function BlogPage() {
               priority
             />
           </div>
-          <div className="zfc-about-hero__overlay" aria-hidden="true" />
           <div className="zfc-about-hero__content">
             <h1 className="zfc-about-hero__title zfc-heading-balanced">
               <MixedHeadingText text="Blog & Articles" boldPhrases={["Articles"]} />

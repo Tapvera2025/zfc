@@ -116,7 +116,7 @@ export default function HumanitarianCompassionatePage() {
     <div className="zfc-services-page zfc-humanitarian-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title="Humanitarian & Compassionate" image="/assets/services-banner.png" breadcrumb="Humanitarian & Compassionate" />
+        <ServiceDetailHero title="Humanitarian & Compassionate" image="/assets/zfc-passport-flight-banner.png" breadcrumb="Humanitarian & Compassionate" />
       </div>
 
       <main className="zfc-hc-intro" aria-labelledby="humanitarian-intro-heading">
@@ -315,7 +315,7 @@ export default function HumanitarianCompassionatePage() {
         showNda
         visual={{
           type: "image",
-          src: "/assets/about-journey-form.webp",
+          src: "/assets/canada-passport-journey-cropped.webp",
           alt: "Canadian passport held in front of a Canadian flag",
         }}
         idPrefix="humanitarian-journey"

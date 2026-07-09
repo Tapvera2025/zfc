@@ -16,22 +16,6 @@
   font-family: var(--oc-font-b);
 }
 
-.zfc-oc-hero .zfc-about-hero__overlay {
-  background:
-    linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.72) 0%,
-      rgba(0, 0, 0, 0.58) 45%,
-      rgba(0, 0, 0, 0.36) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.28) 0%,
-      rgba(0, 0, 0, 0.12) 45%,
-      rgba(0, 0, 0, 0.42) 100%
-    );
-}
-
 /* ════════════════════════════════════════════════════════════
    INTRO SECTION  (text left, image right)
    ════════════════════════════════════════════════════════════ */

@@ -78,7 +78,7 @@ export default function RefusedApplicationsPage() {
     <div className="zfc-services-page zfc-refused-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title="Refused Applications" image="/assets/services-banner.png" breadcrumb="Refused Applications" />
+        <ServiceDetailHero title="Refused Applications" image="/assets/zfc-passport-flight-banner.png" breadcrumb="Refused Applications" />
       </div>
 
       <main className="zfc-refused-main" aria-labelledby="refused-applications-heading">
@@ -169,10 +169,10 @@ export default function RefusedApplicationsPage() {
           <div className="zfc-refused-approach__layout">
             <div className="zfc-refused-approach__image-frame">
               <Image
-                src="/assets/refused-approach-canada-flag.webp"
-                alt="Canadian flag held by people outdoors in winter"
-                width={469}
-                height={728}
+                src="/assets/refused-approach-canada-flag-crowd.png"
+                alt="Canadian flag raised above a crowd with city buildings in the background"
+                width={1008}
+                height={1561}
                 sizes="(max-width: 900px) 100vw, 42vw"
                 className="zfc-refused-approach__image"
               />
@@ -198,7 +198,7 @@ export default function RefusedApplicationsPage() {
         showNda
         visual={{
           type: "image",
-          src: "/assets/about-journey-form.webp",
+          src: "/assets/canada-passport-journey-cropped.webp",
           alt: "Canadian passport held in front of a Canadian flag",
         }}
         idPrefix="refused-journey"

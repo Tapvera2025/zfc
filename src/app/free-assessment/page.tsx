@@ -18,7 +18,7 @@ export default function FreeAssessmentPage() {
         <section className="zfc-about-hero" aria-label="Free Assessment hero">
           <div className="zfc-about-hero__bg" aria-hidden="true">
             <Image
-              src="/assets/about-hero-bg.png"
+              src="/assets/zfc-passport-flight-banner.png"
               alt=""
               fill
               sizes="100vw"
@@ -26,7 +26,6 @@ export default function FreeAssessmentPage() {
               priority
             />
           </div>
-          <div className="zfc-about-hero__overlay" aria-hidden="true" />
           <div className="zfc-about-hero__content">
             <h1 className="zfc-about-hero__title zfc-heading-balanced">
               <MixedHeadingText text={heroTitle} boldPhrases={["Assessment"]} />

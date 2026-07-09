@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import MixedHeadingText from "@/components/common/MixedHeadingText";
 import { HOME_ABOUT_BODY, HOME_ABOUT_HEADING } from "@/lib/home-about-content";
@@ -32,20 +33,15 @@ export default function AboutSection({
   return (
     <section className="zfc-about" aria-label="Top rated immigration consultants Canada">
       <div className="zfc-about__inner">
-        {/* ── Left: video ── */}
+        {/* ── Left: media ── */}
         <div className="zfc-about__photo-wrap">
-          <video
-            className="zfc-about__video"
-            poster="/assets/about-zfc-video-poster.webp"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Know more about ZF Canada"
-          >
-            <source src="/assets/about-zfc-video.mp4" type="video/mp4" />
-          </video>
+          <Image
+            src="/assets/home-about-passport-skyline.png"
+            alt="Canadian immigration travel documents with Toronto skyline at sunset"
+            fill
+            sizes="(max-width: 1024px) min(100vw - 40px, 500px), 30vw"
+            className="zfc-about__image"
+          />
         </div>
 
         {/* ── Right: content ── */}

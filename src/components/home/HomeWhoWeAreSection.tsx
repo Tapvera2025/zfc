@@ -91,7 +91,7 @@ export default function HomeWhoWeAreSection() {
 
         <div className="zfc-home-who__media">
           <Image
-            src="/assets/home-who-canada-skyline.png"
+            src="/assets/home-who-zfc-skyline-flag.png"
             alt="Canadian flag with Toronto skyline and ZF Canada maple leaf logo"
             fill
             sizes="(max-width: 900px) min(92vw, 440px), 31vw"

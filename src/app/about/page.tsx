@@ -34,7 +34,7 @@ export default function AboutPage() {
         showNda
         visual={{
           type: "image",
-          src: "/assets/about-journey-form.webp",
+          src: "/assets/canada-passport-journey-cropped.webp",
           alt: "Canadian passport held in front of a Canadian flag",
         }}
         idPrefix="about-journey"

@@ -84,7 +84,7 @@ export default function TemporaryResidencePage() {
     <div className="zfc-services-page zfc-temporary-residence-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={title} image="/assets/services-banner.png" breadcrumb={title} />
+        <ServiceDetailHero title={title} image="/assets/zfc-passport-flight-banner.png" breadcrumb={title} />
       </div>
 
       <main className="zfc-temporary-intro" aria-labelledby="temporary-intro-heading">
@@ -284,7 +284,7 @@ export default function TemporaryResidencePage() {
         showNda
         visual={{
           type: "image",
-          src: "/assets/about-journey-form.webp",
+          src: "/assets/canada-passport-journey-cropped.webp",
           alt: "Canadian passport held in front of a Canadian flag",
         }}
         idPrefix="temporary-residence-journey"

@@ -281,3 +281,173 @@ textarea {
 .rich-editor .tiptap:focus {
   outline: none;
 }
+
+/* Shared inner-page banner treatment for the Canada immigration graphic. */
+:is(
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page
+) .zfc-about-hero {
+  align-items: flex-end !important;
+  aspect-ratio: 1983 / 793 !important;
+  min-height: 0 !important;
+  border-radius: clamp(22px, 2.3vw, 48px) !important;
+}
+
+:is(
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page
+) .zfc-about-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  background: rgba(0, 0, 0, 0.1) !important;
+  pointer-events: none !important;
+}
+
+:is(
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page
+) .zfc-about-hero__bg img {
+  object-position: center center !important;
+  filter: brightness(1.08) saturate(1.04) !important;
+}
+
+:is(
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page
+) .zfc-about-hero__content {
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(38vw, 720px) !important;
+  margin-left: clamp(74px, 5.7vw, 132px) !important;
+  margin-bottom: clamp(38px, 4.5vw, 88px) !important;
+  padding: clamp(12px, 1.4vw, 24px) clamp(16px, 1.9vw, 32px) !important;
+  text-align: left !important;
+  align-items: flex-start !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:is(
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page
+) .zfc-about-hero__title,
+:is(
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page
+) .zfc-about-hero__breadcrumb-link,
+:is(
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page
+) .zfc-about-hero__breadcrumb-current,
+:is(
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page
+) .zfc-about-hero__breadcrumb svg {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.48);
+}
+
+:is(
+  .zfc-about-page,
+  .zfc-services-page,
+  .zfc-contact-page,
+  .zfc-booking-page,
+  .zfc-assessment-page,
+  .zfc-ourclient-page,
+  .zfc-privacy-page
+) .zfc-about-hero__breadcrumb-link {
+  opacity: 0.86;
+}
+
+@media (max-width: 1180px) {
+  :is(
+    .zfc-about-page,
+    .zfc-services-page,
+    .zfc-contact-page,
+    .zfc-booking-page,
+    .zfc-assessment-page,
+    .zfc-ourclient-page,
+    .zfc-privacy-page
+  ) .zfc-about-hero__content {
+    width: min(42vw, 560px) !important;
+    margin-left: clamp(42px, 5vw, 82px) !important;
+    margin-bottom: clamp(28px, 4vw, 58px) !important;
+    padding: clamp(10px, 1.4vw, 18px) clamp(14px, 1.8vw, 24px) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  :is(
+    .zfc-about-page,
+    .zfc-services-page,
+    .zfc-contact-page,
+    .zfc-booking-page,
+    .zfc-assessment-page,
+    .zfc-ourclient-page,
+    .zfc-privacy-page
+  ) .zfc-about-hero {
+    min-height: 0 !important;
+    border-radius: 18px !important;
+  }
+
+  :is(
+    .zfc-about-page,
+    .zfc-services-page,
+    .zfc-contact-page,
+    .zfc-booking-page,
+    .zfc-assessment-page,
+    .zfc-ourclient-page,
+    .zfc-privacy-page
+  ) .zfc-about-hero__content {
+    width: min(66vw, 320px) !important;
+    margin-left: clamp(18px, 5vw, 36px) !important;
+    margin-bottom: clamp(12px, 3.4vw, 22px) !important;
+    padding: 10px 12px !important;
+  }
+}

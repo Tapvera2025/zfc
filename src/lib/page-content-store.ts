@@ -64,7 +64,7 @@ export const PAGE_DEFAULTS: Record<string, unknown> = {
       subheading: "Community development is often linked with community work or community planning, and may involve stakeholders, foundations,",
     },
     testimonials: [
-      { photo: "", text: "I would like to thank ZF Canada for their help and support in finding possible ways for our process. They are providing excellent services and their professional gesture is commendable. I am also grateful to Ms. Hina for her extraordinary support throughout the entire process.", name: "Anila Rafiq", role: "Google Review", rating: 5 },
+      { photo: "", text: "I would like to thank ZF Canada for their help and support in finding possible ways for our process. They are providing excellent services and their professional gesture is commendable. I am also grateful for the extraordinary support throughout the entire process.", name: "Anila Rafiq", role: "Google Review", rating: 5 },
       { photo: "", text: "I would like to thank ZF Canada to workout the very difficult & complex case to a happy ending. Highly qualified & professional attorney with a great experience in immigration process. I appreciate your support & generosity for this difficult case.", name: "DR AJ", role: "Google Review · Local Guide", rating: 5 },
       { photo: "", text: "I am impressed with the services provided. They informed me about various possible options and the requirements. Also guided us at every stage of the process. I found them professional in their responses and always replied to queries/questions in a timely manner.", name: "Mehdi Kazani", role: "Google Review", rating: 5 },
       { photo: "", text: "", name: "Sohel Ghori", role: "Google Review · Local Guide", rating: 5 },

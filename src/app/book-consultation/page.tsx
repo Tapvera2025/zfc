@@ -18,7 +18,7 @@ export default function BookConsultationPage() {
         <section className="zfc-about-hero" aria-label="Book a consultation hero">
           <div className="zfc-about-hero__bg" aria-hidden="true">
             <Image
-              src="/assets/services-hero-bg.png"
+              src="/assets/zfc-passport-flight-banner.png"
               alt=""
               fill
               sizes="100vw"
@@ -26,7 +26,6 @@ export default function BookConsultationPage() {
               priority
             />
           </div>
-          <div className="zfc-about-hero__overlay" aria-hidden="true" />
           <div className="zfc-about-hero__content">
             <h1 className="zfc-about-hero__title zfc-heading-balanced">
               <MixedHeadingText text="Book a Consultation" boldPhrases={["Consultation"]} />

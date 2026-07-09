@@ -10,17 +10,6 @@
   min-height: clamp(210px, 19vw, 330px);
 }
 
-.zfc-privacy-hero .zfc-about-hero__bg img {
-  filter: grayscale(1);
-  object-position: center 52%;
-}
-
-.zfc-privacy-hero .zfc-about-hero__overlay {
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.5) 48%, rgba(0, 0, 0, 0.34) 100%),
-    rgba(0, 0, 0, 0.2);
-}
-
 .zfc-privacy-hero .zfc-about-hero__content {
   justify-content: center;
   align-items: flex-start;

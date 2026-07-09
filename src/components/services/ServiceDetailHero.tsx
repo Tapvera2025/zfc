@@ -23,9 +23,6 @@ export default function ServiceDetailHero({ title, image, breadcrumb }: ServiceD
         />
       </div>
 
-      {/* Dark overlay */}
-      <div className="zfc-about-hero__overlay" aria-hidden="true" />
-
       {/* Content */}
       <div className="zfc-about-hero__content">
         <h1 className="zfc-about-hero__title zfc-heading-balanced">

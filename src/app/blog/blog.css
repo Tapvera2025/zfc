@@ -24,11 +24,6 @@ a    { text-decoration: none; color: inherit; }
 button { background: none; border: none; cursor: pointer; font: inherit; }
 ul   { list-style: none; }
 
-.zfc-blog-hero .zfc-about-hero__bg img {
-  transform: scale(1.1);
-  transform-origin: center;
-}
-
 /* Match the Blog page banner to the taller Our Client inner-page hero. */
 @media (min-width: 901px) {
   .zfc-services-page .zfc-about-hero-wrap.zfc-blog-hero-wrap {

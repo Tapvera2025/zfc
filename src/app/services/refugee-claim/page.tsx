@@ -73,7 +73,7 @@ export default function RefugeeClaimPage() {
     <div className="zfc-services-page zfc-refugee-claim-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={title} image="/assets/services-banner.png" breadcrumb={title} />
+        <ServiceDetailHero title={title} image="/assets/zfc-passport-flight-banner.png" breadcrumb={title} />
       </div>
 
       <section className="zfc-refugee-claim-intro" aria-labelledby="refugee-claim-intro-heading">
@@ -261,7 +261,7 @@ export default function RefugeeClaimPage() {
         showNda
         visual={{
           type: "image",
-          src: "/assets/about-journey-form.webp",
+          src: "/assets/canada-passport-journey-cropped.webp",
           alt: "Canadian passport held in front of a Canadian flag",
         }}
         idPrefix="refugee-claim-journey"

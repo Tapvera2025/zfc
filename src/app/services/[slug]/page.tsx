@@ -65,7 +65,7 @@ export default async function ServiceDetailPage(
       <div className="zfc-about-hero-wrap">
         <ServiceDetailHero
           title={svc.title}
-          image="/assets/services-banner.png"
+          image="/assets/zfc-passport-flight-banner.png"
           breadcrumb={svc.title}
         />
       </div>

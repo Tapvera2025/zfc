@@ -92,7 +92,7 @@ export default function InadmissibilityPage() {
     <div className="zfc-services-page zfc-inadmissibility-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={title} image="/assets/services-banner.png" breadcrumb={title} />
+        <ServiceDetailHero title={title} image="/assets/zfc-passport-flight-banner.png" breadcrumb={title} />
       </div>
 
       <main className="zfc-inadmissibility-intro" aria-labelledby="inadmissibility-intro-heading">
@@ -257,7 +257,7 @@ export default function InadmissibilityPage() {
         showNda
         visual={{
           type: "image",
-          src: "/assets/about-journey-form.webp",
+          src: "/assets/canada-passport-journey-cropped.webp",
           alt: "Canadian passport held in front of a Canadian flag",
         }}
         idPrefix="inadmissibility-journey"

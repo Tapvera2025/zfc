@@ -349,11 +349,6 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   z-index: 0;
 }
 
-.zfc-about-page .zfc-about-hero__bg img {
-  transform: scale(1.1);
-  transform-origin: center;
-}
-
 .zfc-about-hero__overlay {
   position: absolute;
   inset: 0;

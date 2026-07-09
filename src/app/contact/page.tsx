@@ -19,7 +19,7 @@ export default function ContactPage() {
       <div className="zfc-about-hero-wrap">
         <ServiceDetailHero
           title="Contact Us"
-          image="/assets/services-banner.png"
+          image="/assets/zfc-passport-flight-banner.png"
           breadcrumb="Contact us"
         />
       </div>

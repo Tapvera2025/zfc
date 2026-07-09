@@ -17,19 +17,17 @@ const videos = [
   },
 ];
 
-type VideoReview = { text: string; name: string; role: string; rating: number };
+type VideoReview = { text: string; name: string; role?: string; rating: number };
 
 const DEFAULT_REVIEWS: VideoReview[] = [
   {
     text: "ZF Canada made my study permit process feel clear from the first consultation. The team explained every document, followed up quickly, and gave me confidence before submission.",
-    name: "Ayesha Rahman",
-    role: "Student",
+    name: "Mohammad Hanif",
     rating: 5,
   },
   {
     text: "I came to ZF Canada after a complicated refusal and they helped me understand my options. Their advice was honest, organized, and focused on building a stronger application.",
-    name: "Daniel Morgan",
-    role: "Work Permit Applicant",
+    name: "Ramzan Malik",
     rating: 5,
   },
 ];
@@ -107,6 +105,25 @@ function VideoCard({ video }: { video: (typeof videos)[number] }) {
   );
 }
 
+function ReviewCard({ review }: { review: VideoReview }) {
+  return (
+    <article className="zfc-video-testimonials__review">
+      <p className="zfc-video-testimonials__copy">{review.text}</p>
+      <div className="zfc-video-testimonials__person">
+        <p className="zfc-video-testimonials__name">{review.name}</p>
+      </div>
+      <div
+        className="zfc-video-testimonials__stars"
+        aria-label={`${review.rating} out of 5 stars`}
+      >
+        {Array.from({ length: review.rating }, (_, star) => (
+          <StarIcon key={star} />
+        ))}
+      </div>
+    </article>
+  );
+}
+
 export default function VideoTestimonialsSection({ reviews }: VideoTestimonialsProps) {
   const resolvedReviews = reviews ?? DEFAULT_REVIEWS;
 
@@ -119,21 +136,7 @@ export default function VideoTestimonialsSection({ reviews }: VideoTestimonialsP
 
         <div className="zfc-video-testimonials__reviews">
           {resolvedReviews.map((review, index) => (
-            <article key={index} className="zfc-video-testimonials__review">
-              <p className="zfc-video-testimonials__copy">{review.text}</p>
-              <div className="zfc-video-testimonials__person">
-                <p className="zfc-video-testimonials__name">{review.name}</p>
-                <p className="zfc-video-testimonials__role">{review.role}</p>
-              </div>
-              <div
-                className="zfc-video-testimonials__stars"
-                aria-label={`${review.rating} out of 5 stars`}
-              >
-                {Array.from({ length: review.rating }, (_, star) => (
-                  <StarIcon key={star} />
-                ))}
-              </div>
-            </article>
+            <ReviewCard key={index} review={review} />
           ))}
         </div>
       </div>

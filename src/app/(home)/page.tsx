@@ -179,13 +179,13 @@ export default async function HomePage() {
         otherCount={cms?.countries?.otherCount}
       />
       <VisaStepsSection />
+      <VideoTestimonialsSection />
       <TestimonialsSection
         heading={cms?.testimonialsSection?.heading}
         subheading={cms?.testimonialsSection?.subheading}
         testimonials={cms?.testimonials}
       />
       <MapSection />
-      <VideoTestimonialsSection />
       <BlogsSection />
       <ContactSection
         visual={{

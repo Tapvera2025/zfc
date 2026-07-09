@@ -6190,7 +6190,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 
 .zfc-refused-approach__inner {
-  max-width: 1420px;
+  max-width: 1640px;
   margin: 0 auto;
 }
 
@@ -6212,14 +6212,14 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 
 .zfc-refused-approach__layout {
   display: grid;
-  grid-template-columns: minmax(360px, 0.9fr) minmax(0, 1.2fr);
-  gap: 58px;
+  grid-template-columns: minmax(360px, 500px) minmax(0, 1fr);
+  gap: clamp(58px, 5vw, 92px);
   align-items: center;
 }
 
 .zfc-refused-approach__image-frame {
   width: 100%;
-  max-width: 400px;
+  max-width: 460px;
   justify-self: end;
 }
 
@@ -6239,9 +6239,9 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 
 .zfc-refused-approach__body {
   margin: 0;
-  font-size: 20px;
+  font-size: clamp(22px, 1.34vw, 27px);
   font-weight: 500;
-  line-height: 1.32;
+  line-height: 1.42;
   letter-spacing: 0;
   color: #0b0b0b;
 }
