@@ -14,6 +14,24 @@ const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
 
 const AVATAR_COLORS = ["#cc1f1f", "#1a6fb5", "#1a9e6b", "#8e44ad", "#e67e22"];
 
+function cleanReviewText(text: string) {
+  return text
+    .replace(
+      /\s*I am also grateful to Ms\.?\s+Hina for her extraordinary support throughout the entire process\.?/gi,
+      " I am also grateful for the extraordinary support throughout the entire process."
+    )
+    .replace(/\bMs\.?\s+Hina\b/gi, "the team")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function cleanTestimonial(testimonial: TestimonialItem): TestimonialItem {
+  return {
+    ...testimonial,
+    text: cleanReviewText(testimonial.text),
+  };
+}
+
 function InitialAvatar({ name, size = 90 }: { name: string; size?: number }) {
   const initials = name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   const color = AVATAR_COLORS[name.charCodeAt(0) % AVATAR_COLORS.length];
@@ -51,9 +69,9 @@ export default function TestimonialsSection({
   testimonials,
 }: TestimonialsSectionProps) {
   const raw = testimonials !== undefined ? testimonials : DEFAULT_TESTIMONIALS;
-  const items = raw.filter((t) => t.text && t.text.trim() !== "");
+  const items = raw.map(cleanTestimonial).filter((t) => t.text && t.text.trim() !== "");
   const VISIBLE = Math.min(3, items.length) || 1;
-  const ITEMS = items.length > 0 ? [...items, ...items] : DEFAULT_TESTIMONIALS;
+  const ITEMS = items.length > 0 ? [...items, ...items] : DEFAULT_TESTIMONIALS.map(cleanTestimonial);
   const TOTAL = ITEMS.length;
   const STEP_PCT = 100 / TOTAL;
 
