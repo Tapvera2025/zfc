@@ -16,8 +16,8 @@ export default function AboutCommitmentSection() {
       <div className="zfc-about-commitment__inner">
         <div className="zfc-about-commitment__media zfc-about-commitment__media--landscape">
           <Image
-            src="/assets/refused-approach-canada-flag.webp"
-            alt="Canadian flag held by people outdoors"
+            src="/assets/about-commitment-canada-crowd.webp"
+            alt="Canadian flag held above a winter crowd"
             fill
             sizes="(max-width: 900px) calc(100vw - 40px), 36vw"
             className="zfc-about-commitment__image"

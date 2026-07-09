@@ -461,9 +461,11 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 .zfc-svc-card__img {
   object-fit: cover;
   object-position: center;
-  transition: transform 0.4s ease;
+  filter: brightness(1.14) saturate(1.08) contrast(1.02);
+  transition: transform 0.4s ease, filter 0.4s ease;
 }
 .zfc-svc-card:hover .zfc-svc-card__img {
+  filter: brightness(1.18) saturate(1.1) contrast(1.02);
   transform: scale(1.04);
 }
 
@@ -8882,7 +8884,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 
 .zfc-sponsorship-programs__media {
   width: 100%;
-  margin-top: 52px;
+  margin: 52px auto 0;
 }
 
 .zfc-sponsorship-programs__image {
