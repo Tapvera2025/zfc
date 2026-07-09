@@ -553,6 +553,170 @@
   font-size: 16px;
 }
 
+/* ── E-Transfer details card ── */
+.zfc-booking__etransfer {
+  background: #fffdf5;
+  border: 1.5px solid #f0e6c8;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zfc-booking__etransfer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0e6c8;
+}
+
+.zfc-booking__etransfer-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.zfc-booking__etransfer-amount {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--bk-red);
+}
+
+.zfc-booking__etransfer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  gap: 16px;
+}
+
+.zfc-booking__etransfer-label {
+  color: var(--bk-muted);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.zfc-booking__etransfer-value {
+  font-weight: 600;
+  color: var(--bk-text);
+  text-align: right;
+}
+
+.zfc-booking__etransfer-value--email {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  user-select: all;
+}
+
+.zfc-booking__etransfer-note {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #92700c;
+  line-height: 1.5;
+}
+
+/* ── Receipt upload ── */
+.zfc-booking__upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px 16px;
+  border: 2px dashed var(--bk-border);
+  border-radius: 12px;
+  background: #fafafa;
+  color: var(--bk-muted);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color var(--bk-trans), background var(--bk-trans);
+}
+
+.zfc-booking__upload:hover {
+  border-color: var(--bk-red);
+  background: #fff;
+}
+
+.zfc-booking__upload--filled {
+  border-style: solid;
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.zfc-booking__upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.zfc-booking__upload-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--bk-text);
+}
+
+.zfc-booking__upload-hint {
+  font-size: 12px;
+  color: var(--bk-muted);
+}
+
+.zfc-booking__upload-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #166534;
+  word-break: break-all;
+}
+
+.zfc-booking__upload-change {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bk-red);
+  text-decoration: underline;
+}
+
+/* ── Verification pending ── */
+.zfc-booking__confirm-icon--pending {
+  background: #fef3c7;
+}
+
+.zfc-booking__verify-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fef3c7;
+  border: 1.5px solid #fde68a;
+  color: #92400e;
+  font-size: 13.5px;
+  border-radius: 999px;
+  padding: 8px 18px;
+}
+
+.zfc-booking__verify-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  animation: zfc-verify-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes zfc-verify-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+.zfc-booking__confirm-value--pending {
+  color: #b45309;
+}
+
 /* ── Error ── */
 .zfc-booking__error {
   font-size: 13px;

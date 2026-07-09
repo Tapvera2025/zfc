@@ -25,8 +25,75 @@ const FORM_TYPE_LABELS: Record<string, string> = {
   quote:        "Quote Request",
 };
 
+type PaymentStatus = "pending" | "approved" | "declined";
+
+const PAYMENT_COLORS: Record<PaymentStatus, string> = {
+  pending:  "bg-amber-100 text-amber-700",
+  approved: "bg-green-100 text-green-700",
+  declined: "bg-red-100 text-red-700",
+};
+
+const PAYMENT_LABELS: Record<PaymentStatus, string> = {
+  pending:  "Payment Pending",
+  approved: "Payment Approved",
+  declined: "Payment Declined",
+};
+
 function label(type: string) {
   return FORM_TYPE_LABELS[type] ?? type.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function isPdfUrl(url: string): boolean {
+  // Cloudinary PDFs: resource_type=raw or format=pdf in URL path, or ends with .pdf
+  return /\.pdf($|\?)/i.test(url) || url.includes("/raw/upload/") || url.includes("f_pdf");
+}
+
+function ReceiptPreview({ url, onClick }: { url: string; onClick: (e: React.MouseEvent) => void }) {
+  const [expanded, setExpanded] = useState(false);
+  const pdf = isPdfUrl(url);
+
+  if (pdf) {
+    return (
+      <div className="bg-zinc-50 px-4 py-3" onClick={onClick}>
+        <p className="mb-2 text-xs font-semibold text-zinc-400 uppercase tracking-wide">Receipt Preview</p>
+        <iframe
+          src={url}
+          title="Payment Receipt"
+          className="w-full rounded border border-zinc-200 bg-white"
+          style={{ height: "480px" }}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-zinc-50 px-4 py-3" onClick={onClick}>
+      <p className="mb-2 text-xs font-semibold text-zinc-400 uppercase tracking-wide">Receipt Preview</p>
+      <div
+        className={`relative overflow-hidden rounded border border-zinc-200 bg-white cursor-pointer transition-all ${expanded ? "" : "max-h-72"}`}
+        onClick={(e) => { e.stopPropagation(); setExpanded((v) => !v); }}
+        title={expanded ? "Click to collapse" : "Click to expand"}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={url}
+          alt="Payment Receipt"
+          className="w-full object-contain"
+          style={{ display: "block" }}
+        />
+        {!expanded && (
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-center bg-gradient-to-t from-white/90 to-transparent pb-2 pt-8">
+            <span className="rounded-full bg-zinc-800 px-3 py-1 text-xs font-semibold text-white shadow">Click to expand ↕</span>
+          </div>
+        )}
+        {expanded && (
+          <div className="absolute inset-x-0 top-0 flex justify-center pt-2">
+            <span className="rounded-full bg-zinc-800 px-3 py-1 text-xs font-semibold text-white shadow opacity-70">Click to collapse ↕</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export default function SubmissionsPage() {
@@ -36,6 +103,7 @@ export default function SubmissionsPage() {
   const [statusFilter, setStatusFilter] = useState<SubmissionStatus | "all">("all");
   const [expanded, setExpanded] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [deciding, setDeciding] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -58,6 +126,32 @@ export default function SubmissionsPage() {
       body: JSON.stringify({ id, status }),
     });
     setSubmissions((prev) => prev.map((s) => s.id === id ? { ...s, status } : s));
+  }
+
+  async function decidePayment(id: string, decision: "approved" | "declined") {
+    if (!confirm(`${decision === "approved" ? "Approve" : "Decline"} this payment? The user will be notified by email.`)) return;
+    setDeciding(id);
+    try {
+      const res = await fetch("/api/form-submission/payment", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, decision }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setSubmissions((prev) =>
+          prev.map((s) =>
+            s.id === id ? { ...s, data: { ...s.data, paymentStatus: decision } } : s
+          )
+        );
+      } else {
+        alert(json.message || "Failed to update payment status.");
+      }
+    } catch {
+      alert("Failed to update payment status.");
+    } finally {
+      setDeciding(null);
+    }
   }
 
   async function remove(id: string) {
@@ -161,9 +255,16 @@ export default function SubmissionsPage() {
                     onClick={() => setExpanded(expanded === sub.id ? null : sub.id)}
                   >
                     <td className="px-5 py-4">
-                      <span className="rounded-full bg-blue-50 text-blue-700 px-2 py-0.5 text-xs font-semibold">
-                        {label(sub.formType)}
-                      </span>
+                      <div className="flex flex-col items-start gap-1">
+                        <span className="rounded-full bg-blue-50 text-blue-700 px-2 py-0.5 text-xs font-semibold">
+                          {label(sub.formType)}
+                        </span>
+                        {typeof sub.data.paymentStatus === "string" && (
+                          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${PAYMENT_COLORS[sub.data.paymentStatus as PaymentStatus] ?? "bg-zinc-100 text-zinc-600"}`}>
+                            {PAYMENT_LABELS[sub.data.paymentStatus as PaymentStatus] ?? String(sub.data.paymentStatus)}
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="px-5 py-4 text-zinc-800 font-medium">
                       {String(
@@ -205,8 +306,53 @@ export default function SubmissionsPage() {
                   {expanded === sub.id && (
                     <tr className="bg-zinc-50">
                       <td colSpan={5} className="px-5 py-4">
+                         {/* Payment verification panel */}
+                        {typeof sub.data.receiptUrl === "string" && sub.data.receiptUrl && (
+                          <div className="mb-4 rounded-lg border border-zinc-200 bg-white overflow-hidden">
+                            {/* Header row */}
+                            <div className="flex flex-wrap items-center gap-3 px-4 py-3 border-b border-zinc-100">
+                              <div className="flex flex-col">
+                                <p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">Payment Verification</p>
+                                <span className={`mt-1 w-fit rounded-full px-2.5 py-0.5 text-xs font-semibold ${PAYMENT_COLORS[(sub.data.paymentStatus as PaymentStatus) ?? "pending"] ?? "bg-zinc-100 text-zinc-600"}`}>
+                                  {PAYMENT_LABELS[(sub.data.paymentStatus as PaymentStatus) ?? "pending"] ?? "Unknown"}
+                                </span>
+                              </div>
+                              <a
+                                href={String(sub.data.receiptUrl)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition-colors"
+                              >
+                                Open in New Tab ↗
+                              </a>
+                              {sub.data.paymentStatus === "pending" && (
+                                <div className="ml-auto flex gap-2">
+                                  <button
+                                    onClick={(e) => { e.stopPropagation(); decidePayment(sub.id, "approved"); }}
+                                    disabled={deciding === sub.id}
+                                    className="rounded-md bg-green-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-green-700 disabled:opacity-50 transition-colors"
+                                  >
+                                    {deciding === sub.id ? "…" : "✓ Approve"}
+                                  </button>
+                                  <button
+                                    onClick={(e) => { e.stopPropagation(); decidePayment(sub.id, "declined"); }}
+                                    disabled={deciding === sub.id}
+                                    className="rounded-md bg-red-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50 transition-colors"
+                                  >
+                                    {deciding === sub.id ? "…" : "✕ Disapprove"}
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+                            {/* Receipt preview */}
+                            <ReceiptPreview url={String(sub.data.receiptUrl)} onClick={(e) => e.stopPropagation()} />
+                          </div>
+                        )}
                         <div className="grid grid-cols-2 gap-x-8 gap-y-2 md:grid-cols-3">
-                          {Object.entries(sub.data).map(([key, val]) => (
+                          {Object.entries(sub.data)
+                            .filter(([key]) => key !== "receiptUrl") // already shown in preview panel
+                            .map(([key, val]) => (
                             <div key={key}>
                               <p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">
                                 {key.replace(/([A-Z])/g, " $1").trim()}

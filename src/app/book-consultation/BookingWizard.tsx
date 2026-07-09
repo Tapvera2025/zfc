@@ -26,8 +26,14 @@ const MONTHS = [
 ];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 
+const ETRANSFER = {
+  recipientName: "ZFC Canada",
+  email: "payments@zfcanada.com", // TODO: replace with the real Interac e-transfer email
+  note: "Please include your full name in the transfer message.",
+};
+
 interface ServiceType { name: string; price: number }
-type Step = 1 | 2 | 3 | 4;
+type Step = 1 | 2 | 3 | 4 | 5;
 
 interface Booking {
   service: ServiceType | null;
@@ -51,6 +57,8 @@ export default function BookingWizard() {
     const d = new Date(); d.setDate(1); return d;
   });
   const [submitState, setSubmitState] = useState<"idle" | "loading" | "error">("idle");
+  const [receiptFile, setReceiptFile] = useState<File | null>(null);
+  const [submitError, setSubmitError] = useState("");
 
   const today = useMemo(() => {
     const d = new Date(); d.setHours(0, 0, 0, 0); return d;
@@ -135,35 +143,59 @@ export default function BookingWizard() {
     ].join("\r\n");
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleInfoSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setStep(4);
+  }
+
+  async function handlePaymentSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!receiptFile) return;
     setSubmitState("loading");
+    setSubmitError("");
     try {
+      // 1. Upload the receipt
+      const fd = new FormData();
+      fd.append("file", receiptFile);
+      const upRes  = await fetch("/api/upload-receipt", { method: "POST", body: fd });
+      const upJson = await upRes.json();
+      if (!upJson.success) {
+        setSubmitError(upJson.message || "Receipt upload failed. Please try again.");
+        setSubmitState("error");
+        setTimeout(() => setSubmitState("idle"), 4000);
+        return;
+      }
+
+      // 2. Create the booking with the receipt attached
       const res = await fetch("/api/form-submission", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           formType: "consultation",
           data: {
-            service:      booking.service?.name,
-            servicePrice: booking.service?.price,
-            date:         booking.date ? formatDate(booking.date) : "",
-            time:         booking.time,
-            firstName:    booking.firstName,
-            lastName:     booking.lastName,
-            email:        booking.email,
-            phone:        booking.phone,
+            service:       booking.service?.name,
+            servicePrice:  booking.service?.price,
+            date:          booking.date ? formatDate(booking.date) : "",
+            time:          booking.time,
+            firstName:     booking.firstName,
+            lastName:      booking.lastName,
+            email:         booking.email,
+            phone:         booking.phone,
+            receiptUrl:    upJson.data.url,
+            paymentStatus: "pending",
           },
         }),
       });
       const json = await res.json();
       if (json.success) {
-        setStep(4);
+        setStep(5);
       } else {
+        setSubmitError("Something went wrong. Please try again.");
         setSubmitState("error");
         setTimeout(() => setSubmitState("idle"), 4000);
       }
     } catch {
+      setSubmitError("Something went wrong. Please try again.");
       setSubmitState("error");
       setTimeout(() => setSubmitState("idle"), 4000);
     }
@@ -173,9 +205,10 @@ export default function BookingWizard() {
     { num: 1 as const, label: "Select Service" },
     { num: 2 as const, label: "Pick Date & Time" },
     { num: 3 as const, label: "Your Information" },
+    { num: 4 as const, label: "Payment" },
   ];
 
-  const isConfirmed = step === 4;
+  const isConfirmed = step === 5;
 
   return (
     <section className="zfc-booking-section">
@@ -212,6 +245,7 @@ export default function BookingWizard() {
                       {s.num === 1 && booking.service?.name}
                       {s.num === 2 && booking.date && `${formatDate(booking.date)}, ${booking.time}`}
                       {s.num === 3 && booking.firstName && `${booking.firstName} ${booking.lastName}`}
+                      {s.num === 4 && "Receipt uploaded"}
                     </span>
                   )}
                 </div>
@@ -399,7 +433,7 @@ export default function BookingWizard() {
               <h3 className="zfc-booking__pane-title">Your Information</h3>
               <p className="zfc-booking__pane-sub">Provide your contact details to confirm your appointment.</p>
 
-              <form className="zfc-booking__form" onSubmit={handleSubmit}>
+              <form className="zfc-booking__form" onSubmit={handleInfoSubmit}>
                 <div className="zfc-booking__form-row">
                   <div className="zfc-booking__form-field">
                     <label className="zfc-booking__form-label">First Name</label>
@@ -460,38 +494,137 @@ export default function BookingWizard() {
                   </div>
                 </div>
 
-                {submitState === "error" && (
-                  <p className="zfc-booking__error">Something went wrong. Please try again.</p>
-                )}
-
                 <div className="zfc-booking__nav">
                   <button type="button" className="zfc-booking__btn-back" onClick={() => setStep(2)}>← Back</button>
-                  <button
-                    type="submit"
-                    className="zfc-booking__btn-next"
-                    disabled={submitState === "loading"}
-                  >
-                    {submitState === "loading" ? "Booking…" : "Confirm Booking"}
+                  <button type="submit" className="zfc-booking__btn-next">
+                    Continue to Payment →
                   </button>
                 </div>
               </form>
             </div>
           )}
 
-          {/* ── Step 4: Confirmation ── */}
+          {/* ── Step 4: Payment ── */}
           {step === 4 && (
+            <div className="zfc-booking__pane">
+              <h3 className="zfc-booking__pane-title">Payment</h3>
+              <p className="zfc-booking__pane-sub">
+                Send your consultation fee by Interac e-Transfer, then upload your payment receipt below.
+              </p>
+
+              <form className="zfc-booking__form" onSubmit={handlePaymentSubmit}>
+                <div className="zfc-booking__etransfer">
+                  <div className="zfc-booking__etransfer-header">
+                    <span className="zfc-booking__etransfer-badge">Interac e-Transfer</span>
+                    <span className="zfc-booking__etransfer-amount">${booking.service?.price.toFixed(2)} CAD</span>
+                  </div>
+                  <div className="zfc-booking__etransfer-row">
+                    <span className="zfc-booking__etransfer-label">Recipient</span>
+                    <span className="zfc-booking__etransfer-value">{ETRANSFER.recipientName}</span>
+                  </div>
+                  <div className="zfc-booking__etransfer-row">
+                    <span className="zfc-booking__etransfer-label">E-Transfer Email</span>
+                    <span className="zfc-booking__etransfer-value zfc-booking__etransfer-value--email">{ETRANSFER.email}</span>
+                  </div>
+                  <div className="zfc-booking__etransfer-row">
+                    <span className="zfc-booking__etransfer-label">Amount</span>
+                    <span className="zfc-booking__etransfer-value">${booking.service?.price.toFixed(2)} CAD</span>
+                  </div>
+                  <p className="zfc-booking__etransfer-note">{ETRANSFER.note}</p>
+                </div>
+
+                <div className="zfc-booking__form-field">
+                  <label className="zfc-booking__form-label" htmlFor="receipt-upload">
+                    Upload Payment Receipt
+                  </label>
+                  <label
+                    htmlFor="receipt-upload"
+                    className={`zfc-booking__upload${receiptFile ? " zfc-booking__upload--filled" : ""}`}
+                  >
+                    <input
+                      id="receipt-upload"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,application/pdf"
+                      className="zfc-booking__upload-input"
+                      onChange={(e) => setReceiptFile(e.target.files?.[0] ?? null)}
+                    />
+                    {receiptFile ? (
+                      <>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span className="zfc-booking__upload-name">{receiptFile.name}</span>
+                        <span className="zfc-booking__upload-change">Change</span>
+                      </>
+                    ) : (
+                      <>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                          <polyline points="17 8 12 3 7 8"/>
+                          <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <span className="zfc-booking__upload-text">Click to upload a screenshot or PDF of your receipt</span>
+                        <span className="zfc-booking__upload-hint">JPEG, PNG, WebP or PDF · max 4 MB</span>
+                      </>
+                    )}
+                  </label>
+                </div>
+
+                <div className="zfc-booking__summary">
+                  <div className="zfc-booking__summary-row">
+                    <span className="zfc-booking__summary-label">Service</span>
+                    <span className="zfc-booking__summary-value">{booking.service?.name}</span>
+                  </div>
+                  <div className="zfc-booking__summary-row">
+                    <span className="zfc-booking__summary-label">Date &amp; Time</span>
+                    <span className="zfc-booking__summary-value">
+                      {booking.date ? formatDate(booking.date) : ""}, {booking.time}
+                    </span>
+                  </div>
+                  <div className="zfc-booking__summary-row zfc-booking__summary-row--total">
+                    <span className="zfc-booking__summary-label">Total to Pay</span>
+                    <span className="zfc-booking__summary-price">${booking.service?.price.toFixed(2)}</span>
+                  </div>
+                </div>
+
+                {submitState === "error" && (
+                  <p className="zfc-booking__error">{submitError || "Something went wrong. Please try again."}</p>
+                )}
+
+                <div className="zfc-booking__nav">
+                  <button type="button" className="zfc-booking__btn-back" onClick={() => setStep(3)}>← Back</button>
+                  <button
+                    type="submit"
+                    className="zfc-booking__btn-next"
+                    disabled={!receiptFile || submitState === "loading"}
+                  >
+                    {submitState === "loading" ? "Submitting…" : "Submit Receipt & Book"}
+                  </button>
+                </div>
+              </form>
+            </div>
+          )}
+
+          {/* ── Step 5: Confirmation ── */}
+          {step === 5 && (
             <div className="zfc-booking__pane zfc-booking__pane--confirm">
-              <div className="zfc-booking__confirm-icon" aria-hidden="true">
-                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                  <polyline points="22 4 12 14.01 9 11.01"/>
+              <div className="zfc-booking__confirm-icon zfc-booking__confirm-icon--pending" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b45309" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
                 </svg>
               </div>
-              <h3 className="zfc-booking__confirm-title">Booking Confirmed!</h3>
+              <h3 className="zfc-booking__confirm-title">Booking Received!</h3>
               <p className="zfc-booking__confirm-sub">
-                Thank you, {booking.firstName}. Your consultation has been booked.
-                We&apos;ll reach out to {booking.email} to confirm your appointment.
+                Thank you, {booking.firstName}. Your booking and payment receipt have been submitted.
+                Our team will verify your payment, and you&apos;ll receive a confirmation email
+                at {booking.email} once it&apos;s approved.
               </p>
+
+              <div className="zfc-booking__verify-banner">
+                <span className="zfc-booking__verify-dot" aria-hidden="true" />
+                Payment Verification: <strong>Under&nbsp;Verification</strong>
+              </div>
 
               <div className="zfc-booking__confirm-details">
                 <div className="zfc-booking__confirm-row">
@@ -513,6 +646,10 @@ export default function BookingWizard() {
                 <div className="zfc-booking__confirm-row">
                   <span className="zfc-booking__confirm-label">Location</span>
                   <span className="zfc-booking__confirm-value">214-808 Britannia Rd W, Mississauga, ON L5V 0A7</span>
+                </div>
+                <div className="zfc-booking__confirm-row">
+                  <span className="zfc-booking__confirm-label">Payment</span>
+                  <span className="zfc-booking__confirm-value zfc-booking__confirm-value--pending">Under Verification</span>
                 </div>
               </div>
 

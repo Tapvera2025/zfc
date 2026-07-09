@@ -57,6 +57,21 @@ export async function updateSubmissionStatus(
   return (result ?? null) as FormSubmission | null;
 }
 
+export type PaymentStatus = "pending" | "approved" | "declined";
+
+export async function updatePaymentStatus(
+  id: string,
+  paymentStatus: PaymentStatus
+): Promise<FormSubmission | null> {
+  const c = await col();
+  const result = await c.findOneAndUpdate(
+    { id },
+    { $set: { "data.paymentStatus": paymentStatus, "data.paymentReviewedAt": new Date().toISOString() } },
+    { returnDocument: "after", projection: { _id: 0 } }
+  );
+  return (result ?? null) as FormSubmission | null;
+}
+
 export async function deleteSubmission(id: string): Promise<boolean> {
   const c = await col();
   const result = await c.deleteOne({ id });
