@@ -1814,12 +1814,25 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
     width: calc(100% - 40px);
   }
 
+  .zfc-temporary-process__help h2 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
   .zfc-temporary-process__help h2 br {
     display: none;
   }
 
+  .zfc-temporary-process__help h2 strong {
+    display: inline;
+    max-width: 100%;
+  }
+
   .zfc-temporary-process__help a {
     font-size: 36px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -2501,10 +2514,13 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   .zfc-permanent-residency-process__timeline {
     margin: 0 auto;
     padding: 0;
+    overflow-x: hidden;
   }
 
   .zfc-permanent-residency-process__wave {
-    min-width: 760px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .zfc-permanent-residency-process__content {
@@ -2523,7 +2539,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   }
 
   .zfc-permanent-residency-process__wave {
-    min-width: 680px;
+    min-width: 0;
   }
 
   .zfc-permanent-residency-process__content {
@@ -4339,7 +4355,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   z-index: 1;
   padding: 80px clamp(24px, 5vw, 72px) 0;
   display: grid;
-  grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 48px;
 }
 .zfc-footer__logo-wrap { width: 140px; margin-bottom: 20px; }
@@ -12206,6 +12222,150 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   }
 }
 
+/* Refused Applications: compact the reasons cards so the section reads cleanly. */
+.zfc-services-page.zfc-refused-page .zfc-refused-reasons {
+  margin-top: clamp(42px, 4.4vw, 64px);
+  padding: clamp(30px, 3.4vw, 48px) clamp(18px, 3.2vw, 42px);
+  border-radius: 10px;
+  background: #f6f7fa;
+}
+
+.zfc-services-page.zfc-refused-page .zfc-refused-reasons__body {
+  max-width: 1160px;
+  font-size: clamp(15px, 0.95vw, 18px) !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  color: #374151;
+}
+
+.zfc-services-page.zfc-refused-page .zfc-refused-reasons__body + .zfc-refused-reasons__body {
+  margin-top: clamp(18px, 1.8vw, 24px);
+  font-size: clamp(15px, 0.95vw, 17px) !important;
+  font-weight: 600 !important;
+  color: #1f2937;
+}
+
+.zfc-services-page.zfc-refused-page .zfc-refused-reasons__list {
+  gap: clamp(12px, 1.25vw, 18px);
+  margin-top: clamp(18px, 2vw, 26px);
+}
+
+.zfc-services-page.zfc-refused-page .zfc-refused-reasons__item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 4px;
+  min-height: 0;
+  padding: clamp(16px, 1.5vw, 20px);
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.045);
+}
+
+.zfc-services-page.zfc-refused-page .zfc-refused-reasons__item::before {
+  position: static;
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+}
+
+.zfc-services-page.zfc-refused-page .zfc-refused-reasons__item strong {
+  grid-column: 2;
+  margin: 0;
+  font-size: clamp(17px, 1.05vw, 21px);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+.zfc-services-page.zfc-refused-page .zfc-refused-reasons__item span {
+  grid-column: 2;
+  font-size: clamp(14.5px, 0.9vw, 17px);
+  line-height: 1.45;
+  color: #4b5563;
+}
+
+.zfc-services-page.zfc-refused-page .zfc-refused-reasons__body--closing {
+  margin-top: clamp(18px, 2vw, 28px);
+  padding: clamp(14px, 1.4vw, 18px) clamp(16px, 1.8vw, 22px);
+  border-left-width: 4px;
+}
+
+/* Humanitarian & Compassionate: use the same compact card rhythm. */
+.zfc-services-page.zfc-humanitarian-page .zfc-hc-intro__list {
+  gap: clamp(12px, 1.25vw, 18px);
+  margin: clamp(18px, 2vw, 26px) 0 clamp(18px, 2vw, 28px);
+}
+
+.zfc-services-page.zfc-humanitarian-page .zfc-hc-intro__item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 4px;
+  min-height: 0;
+  padding: clamp(16px, 1.5vw, 20px);
+  border-color: rgba(15, 23, 42, 0.08);
+  border-radius: 10px;
+  background: #f8f9fc;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.045);
+}
+
+.zfc-services-page.zfc-humanitarian-page .zfc-hc-intro__item::before {
+  position: static;
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+}
+
+.zfc-services-page.zfc-humanitarian-page .zfc-hc-intro__item strong {
+  grid-column: 2;
+  margin: 0;
+  font-size: clamp(17px, 1.05vw, 21px);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+.zfc-services-page.zfc-humanitarian-page .zfc-hc-intro__item span {
+  grid-column: 2;
+  display: block;
+  font-size: clamp(14.5px, 0.9vw, 17px);
+  font-weight: 400;
+  line-height: 1.45;
+  color: #4b5563;
+}
+
+@media (max-width: 600px) {
+  .zfc-services-page.zfc-refused-page .zfc-refused-reasons {
+    padding: 28px 16px;
+  }
+
+  .zfc-services-page.zfc-refused-page .zfc-refused-reasons__item {
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 15px;
+  }
+
+  .zfc-services-page.zfc-refused-page .zfc-refused-reasons__item::before {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+
+  .zfc-services-page.zfc-humanitarian-page .zfc-hc-intro__item {
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 15px;
+  }
+
+  .zfc-services-page.zfc-humanitarian-page .zfc-hc-intro__item::before {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+}
+
 @media (max-width: 760px) {
   .zfc-pr-card-citizenship-checklist__list {
     grid-auto-rows: auto;
@@ -12233,6 +12393,26 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 
 /* Humanitarian eligibility lists: these are criteria, so show them as true bullets. */
+.zfc-services-page.zfc-humanitarian-page .zfc-hc-eligibility__inner {
+  max-width: min(100%, 1120px);
+  margin-inline: auto;
+}
+
+.zfc-services-page.zfc-humanitarian-page .zfc-hc-eligibility__heading {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.zfc-services-page.zfc-humanitarian-page .zfc-hc-eligibility__text,
+.zfc-services-page.zfc-humanitarian-page .zfc-hc-eligibility__list {
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .zfc-hc-eligibility__list {
   display: grid;
   gap: 12px;
@@ -12263,6 +12443,10 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 
 @media (max-width: 600px) {
+  .zfc-services-page.zfc-humanitarian-page .zfc-hc-eligibility__heading {
+    text-align: left;
+  }
+
   .zfc-hc-eligibility__list {
     gap: 10px;
     margin: 18px 0 26px;

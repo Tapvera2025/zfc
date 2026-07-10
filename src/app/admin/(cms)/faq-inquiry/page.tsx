@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { TrashIcon } from "@/components/admin/icons";
+import { useToast } from "@/components/admin/toast";
 
 type Inquiry = {
   id: string;
@@ -23,6 +24,7 @@ const STATUS_COLORS: Record<Inquiry["status"], string> = {
 };
 
 export default function FaqInquiryPage() {
+  const toast = useToast();
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<Inquiry["status"] | "all">("all");
@@ -49,13 +51,20 @@ export default function FaqInquiryPage() {
   }
 
   async function remove(id: string) {
-    if (!confirm("Delete this inquiry?")) return;
+    const ok = await toast.confirm({
+      message: "Delete this inquiry? This cannot be undone.",
+      confirmLabel: "Delete",
+      danger: true,
+    });
+    if (!ok) return;
+
     await fetch("/api/faq-inquiry", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id }),
     });
     setInquiries((prev) => prev.filter((i) => i.id !== id));
+    toast.success("Inquiry deleted.");
   }
 
   const filtered =

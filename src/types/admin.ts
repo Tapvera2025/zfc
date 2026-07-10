@@ -34,6 +34,46 @@ export interface BlogPost {
   publishedAt: string | null;
 }
 
+// ─── Locations ────────────────────────────────────────────────────────────────
+
+export type LocationStatus = "draft" | "published" | "archived";
+
+export interface LocationSEO {
+  metaTitle: string;
+  metaDescription: string;
+  canonicalUrl: string;
+  keywords: string[];
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: string | null;
+  noindex: boolean;
+  nofollow: boolean;
+}
+
+export interface LocationFAQ {
+  question: string;
+  answer: string;
+}
+
+export interface Location {
+  id: string;
+  slug: string;
+  city: string;
+  regionLabel: string;
+  status: LocationStatus;
+  heroHeading: string;
+  introBody: string;
+  mapQuery: string;
+  faqHeading: string;
+  faqs: LocationFAQ[];
+  relatedServiceSlugs: string[];
+  seoScore: number;
+  seo: LocationSEO;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string | null;
+}
+
 // ─── Form Submissions ─────────────────────────────────────────────────────────
 
 export type SubmissionStatus = "new" | "read" | "archived";
@@ -61,7 +101,7 @@ export interface FormSubmission {
 
 // ─── SEO ─────────────────────────────────────────────────────────────────────
 
-export type SEOItemType = "blog" | "page";
+export type SEOItemType = "blog" | "page" | "location";
 
 export interface SEOIssue {
   type: string;

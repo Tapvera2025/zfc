@@ -9,7 +9,7 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 import MixedHeadingText from "@/components/common/MixedHeadingText";
 
-const FALLBACK_IMG = "/assets/blog-featured.png";
+const FALLBACK_IMG = "/assets/blog-featured.webp";
 
 type BlogPost = {
   id: string;

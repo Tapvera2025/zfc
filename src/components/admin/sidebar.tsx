@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import {
   DashboardIcon,
   BlogIcon,
+  LocationPinIcon,
   SubmissionsIcon,
   MailIcon,
   BellIcon,
@@ -14,6 +15,7 @@ import {
 const navItems = [
   { label: "Dashboard",           href: "/admin",              icon: DashboardIcon,   exact: true  },
   { label: "Blog",                href: "/admin/blog",         icon: BlogIcon,        exact: false },
+  { label: "Locations",           href: "/admin/locations",    icon: LocationPinIcon, exact: false },
   { label: "Form Submissions",    href: "/admin/submissions",  icon: SubmissionsIcon, exact: false },
   { label: "FAQ Inquiries",       href: "/admin/faq-inquiry",  icon: MailIcon,        exact: false },
   { label: "Newsletter",          href: "/admin/newsletter",   icon: BellIcon,        exact: false },

@@ -11,19 +11,6 @@ const companyLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-const serviceLinks = [
-  { label: "Refused Applications", href: "/services/refused-applications" },
-  { label: "Humanitarian & Compassionate", href: "/services/humanitarian-compassionate" },
-  { label: "Inadmissibility", href: "/services/inadmissibility" },
-  { label: "Misrepresentation", href: "/services/misrepresentation" },
-  { label: "Sponsorship", href: "/services/sponsorship" },
-  { label: "Refugee Claim", href: "/services/refugee-claim" },
-  { label: "IRB Hearings & Appeals", href: "/services/irb-hearings" },
-  { label: "Temporary Residence", href: "/services/temporary-residence" },
-  { label: "PR Card / Citizenship", href: "/services/pr-card-citizenship" },
-  { label: "Permanent Residency", href: "/services/permanent-residency" },
-];
-
 const footerActionLinks = [
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Free Assessment", href: "/free-assessment" },
@@ -37,7 +24,7 @@ export default function Footer() {
       {/* Map background texture */}
       <div className="zfc-footer__map-bg" aria-hidden="true">
         <Image
-          src="/assets/footer-map.png"
+          src="/assets/footer-map.webp"
           alt=""
           fill
           sizes="100vw"
@@ -51,7 +38,7 @@ export default function Footer() {
           {/* Mailbox illustration — inside card, flush to bottom */}
           <div className="zfc-footer__mailbox">
             <Image
-              src="/assets/mailbox.png"
+              src="/assets/mailbox.webp"
               alt="Newsletter mailbox"
               width={273}
               height={273}
@@ -78,12 +65,12 @@ export default function Footer() {
         <div>
           <Link href="/" className="zfc-footer__logo-wrap" aria-label="ZF Canada home" style={{ display: "block" }}>
             <Image
-              src="/assets/zfc-logo-final-01-1-1_2.png"
+              src="/assets/zfc-logo-final-01-1-1_2.webp"
               alt="ZF Canada"
-              width={140}
-              height={60}
+              width={193}
+              height={149}
               className="object-contain"
-              style={{ height: "auto" }}
+              style={{ width: "100%", height: "auto" }}
             />
           </Link>
           <p className="zfc-footer__tagline">
@@ -99,16 +86,6 @@ export default function Footer() {
           <h4 className="zfc-footer__col-heading">Company</h4>
           <ul className="zfc-footer__nav">
             {companyLinks.map((item) => (
-              <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Services */}
-        <div>
-          <h4 className="zfc-footer__col-heading">Services</h4>
-          <ul className="zfc-footer__nav">
-            {serviceLinks.map((item) => (
               <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
             ))}
           </ul>

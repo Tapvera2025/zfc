@@ -17,11 +17,21 @@ const DEFAULT_QUESTIONS = [
 interface FAQSectionProps {
   heading?: string;
   questions?: string[];
+  /** Parallel array to `questions` — a real answer per question. Falls back to
+   *  the generic line below for any index that doesn't have one. */
+  answers?: string[];
 }
 
-export default function FAQSection({ heading, questions }: FAQSectionProps) {
+const GENERIC_ANSWER =
+  "Our team of licensed immigration consultants will provide you with personalized guidance tailored to your specific situation and goals.";
+
+export default function FAQSection({ heading, questions, answers }: FAQSectionProps) {
   const resolvedHeading = heading ?? "Frequently Ask Questions";
-  const faqs = (questions ?? DEFAULT_QUESTIONS).map((q, i) => ({ id: i + 1, question: q }));
+  const faqs = (questions ?? DEFAULT_QUESTIONS).map((q, i) => ({
+    id: i + 1,
+    question: q,
+    answer: answers?.[i]?.trim() || GENERIC_ANSWER,
+  }));
   const [open, setOpen] = useState<number | null>(null);
   const [question, setQuestion] = useState("");
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
@@ -95,10 +105,7 @@ export default function FAQSection({ heading, questions }: FAQSectionProps) {
                   </span>
                 </button>
                 {open === faq.id && (
-                  <p className="zfc-faq__answer">
-                    Our team of licensed immigration consultants will provide you with
-                    personalized guidance tailored to your specific situation and goals.
-                  </p>
+                  <p className="zfc-faq__answer">{faq.answer}</p>
                 )}
               </li>
             ))}

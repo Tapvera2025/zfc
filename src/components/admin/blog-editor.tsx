@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { BlogPost, BlogStatus } from "@/types/admin";
 import { ImageUpload } from "@/components/admin/image-upload";
 import { RichTextEditor } from "@/components/admin/rich-text-editor";
+import { useToast } from "@/components/admin/toast";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -222,12 +223,7 @@ export function BlogEditor({ postId }: { postId?: string }) {
   const [lastSaved, setLastSaved]   = useState<Date | null>(null);
   const [error, setError]           = useState("");
   const [slugManual, setSlugManual] = useState(false);
-  const [toast, setToast]           = useState<{ message: string; type: "success" | "error" } | null>(null);
-
-  function showToast(message: string, type: "success" | "error" = "success") {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 4000);
-  }
+  const toast = useToast();
 
   const hasUnsaved      = useRef(false);
   const autoSaveRef     = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -317,7 +313,7 @@ export function BlogEditor({ postId }: { postId?: string }) {
           setForm((f) => ({ ...f, status: statusOverride }));
         }
         if (statusOverride === "published") {
-          showToast("Blog post published successfully!");
+          toast.success("Blog post published successfully!");
           setTimeout(() => router.push("/admin/blog"), 1500);
         } else if (notify && !isEdit) {
           router.push(`/admin/blog/${json.data.post.id}/edit`);
@@ -332,7 +328,7 @@ export function BlogEditor({ postId }: { postId?: string }) {
     } finally {
       setSaving(false);
     }
-  }, [form, isEdit, postId, router]);
+  }, [form, isEdit, postId, router, toast]);
 
   // ── Auto-save in edit mode ──────────────────────────────────────────────────
 
@@ -416,21 +412,9 @@ export function BlogEditor({ postId }: { postId?: string }) {
 
   return (
     <div className="px-8 py-8">
-      {/* Toast */}
-      {toast && (
-        <div className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl px-5 py-3.5 text-sm font-medium text-white shadow-lg transition-all ${toast.type === "success" ? "bg-green-600" : "bg-red-600"}`}>
-          {toast.type === "success" ? (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-          ) : (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-            </svg>
-          )}
-          {toast.message}
-        </div>
-      )}
+      {/* Toast rendering now lives in the shared <ToastProvider> (see
+          src/app/admin/(cms)/layout.tsx) — toast.success()/error() above
+          push into that global stack instead of local state here. */}
 
       {/* Header */}
       <div className="mb-6 flex items-start justify-between gap-4">

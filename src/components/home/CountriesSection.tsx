@@ -3,16 +3,16 @@ import Link from "next/link";
 import MixedHeadingText from "@/components/common/MixedHeadingText";
 
 const topCountries = [
-  { name: "India",      flag: "/assets/flag-india.png" },
-  { name: "Bangladesh", flag: "/assets/flag-bangladesh.png" },
-  { name: "Sri Lanka",  flag: "/assets/flag-srilanka.png" },
-  { name: "Pakistan",   flag: "/assets/flag-pakistan.png" },
+  { name: "India",      flag: "/assets/flag-india.webp" },
+  { name: "Bangladesh", flag: "/assets/flag-bangladesh.webp" },
+  { name: "Sri Lanka",  flag: "/assets/flag-srilanka.webp" },
+  { name: "Pakistan",   flag: "/assets/flag-pakistan.webp" },
 ];
 
 const bottomCountries = [
-  { name: "Saudi Arabia", flag: "/assets/flag-saudi.png" },
-  { name: "Kuwait",       flag: "/assets/flag-kuwait.png" },
-  { name: "Oman",         flag: "/assets/flag-oman.png" },
+  { name: "Saudi Arabia", flag: "/assets/flag-saudi.webp" },
+  { name: "Kuwait",       flag: "/assets/flag-kuwait.webp" },
+  { name: "Oman",         flag: "/assets/flag-oman.webp" },
 ];
 
 interface CountriesSectionProps {

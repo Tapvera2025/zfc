@@ -153,7 +153,7 @@ export default function SponsorshipPage() {
 
             <div className="zfc-sponsorship-intro__media">
               <Image
-                src="/assets/sponsorship-family.png"
+                src="/assets/sponsorship-family.webp"
                 alt="Family smiling together while preparing for sponsorship in Canada"
                 width={496}
                 height={610}
@@ -176,7 +176,7 @@ export default function SponsorshipPage() {
           <div className="zfc-sponsorship-qualifies__layout">
             <div className="zfc-sponsorship-qualifies__media">
               <Image
-                src="/assets/sponsorship-qualifies-family.png"
+                src="/assets/sponsorship-qualifies-family.webp"
                 alt="Family sitting by a lake while learning about sponsorship eligibility"
                 width={484}
                 height={910}
@@ -244,7 +244,7 @@ export default function SponsorshipPage() {
 
           <div className="zfc-sponsorship-programs__media">
             <Image
-              src="/assets/sponsorship-programs-family.png"
+              src="/assets/sponsorship-programs-family.webp"
               alt="Family holding a Canadian flag outside their home"
               width={1233}
               height={650}

@@ -36,7 +36,7 @@ export default function AboutSection({
         {/* ── Left: media ── */}
         <div className="zfc-about__photo-wrap">
           <Image
-            src="/assets/home-about-passport-skyline.png"
+            src="/assets/home-about-passport-skyline.webp"
             alt="Canadian immigration travel documents with Toronto skyline at sunset"
             fill
             sizes="(max-width: 1024px) min(100vw - 40px, 500px), 30vw"

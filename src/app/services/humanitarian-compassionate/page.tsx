@@ -141,7 +141,8 @@ export default function HumanitarianCompassionatePage() {
           <ul className="zfc-hc-intro__list">
             {humanitarianKeyPoints.map((point) => (
               <li key={point.title} className="zfc-hc-intro__item">
-                <strong>{point.title}</strong> - {point.text}
+                <strong>{point.title}</strong>
+                <span>{point.text}</span>
               </li>
             ))}
           </ul>

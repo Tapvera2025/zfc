@@ -105,7 +105,7 @@ export default function IrbHearingsPage() {
 
             <div className="zfc-irb-intro__image-wrap">
               <Image
-                src="/assets/irb-hearings-consultation.png"
+                src="/assets/irb-hearings-consultation.webp"
                 alt="Immigration consultants reviewing an IRB case together"
                 width={522}
                 height={654}
@@ -128,7 +128,7 @@ export default function IrbHearingsPage() {
           <div className="zfc-irb-board__layout">
             <div className="zfc-irb-board__image-wrap">
               <Image
-                src="/assets/irb-board-hearing.png"
+                src="/assets/irb-board-hearing.webp"
                 alt="A Canadian flag displayed during an immigration hearing"
                 width={498}
                 height={285}
@@ -153,7 +153,7 @@ export default function IrbHearingsPage() {
 
           <div className="zfc-irb-services__image-wrap">
             <Image
-              src="/assets/irb-consultation-services.png"
+              src="/assets/irb-consultation-services.webp"
               alt="People receiving immigration consultation support"
               width={1144}
               height={613}
@@ -210,7 +210,7 @@ export default function IrbHearingsPage() {
 
             <div className="zfc-irb-hearing__image-wrap">
               <Image
-                src="/assets/irb-hearing-approval.png"
+                src="/assets/irb-hearing-approval.webp"
                 alt="Approved visa application documents and stamp"
                 width={522}
                 height={520}
@@ -231,7 +231,7 @@ export default function IrbHearingsPage() {
           <div className="zfc-irb-closing__mistakes-layout">
             <div className="zfc-irb-closing__image-wrap zfc-irb-closing__image-wrap--mistakes">
               <Image
-                src="/assets/irb-common-mistakes.png"
+                src="/assets/irb-common-mistakes.webp"
                 alt="Canadian flag pinned on a map of Canada"
                 width={522}
                 height={520}
@@ -269,7 +269,7 @@ export default function IrbHearingsPage() {
 
             <div className="zfc-irb-closing__image-wrap zfc-irb-closing__image-wrap--consultation">
               <Image
-                src="/assets/irb-book-consultation.png"
+                src="/assets/irb-book-consultation.webp"
                 alt="Canadian visa application and passport on a Canadian flag"
                 width={448}
                 height={462}

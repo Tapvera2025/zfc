@@ -11,7 +11,7 @@ export default function AboutServicesSection() {
           {/* World map decorative background */}
           <div className="zfc-about-services__map" aria-hidden="true">
             <Image
-              src="/assets/faq-world-map.png"
+              src="/assets/faq-world-map.webp"
               alt=""
               fill
               sizes="(max-width: 800px) 90vw, 45vw"
@@ -22,7 +22,7 @@ export default function AboutServicesSection() {
           {/* Back photo — tilted slightly counter-clockwise */}
           <div className="zfc-about-services__photo zfc-about-services__photo--back">
             <Image
-              src="/assets/about-photo.png"
+              src="/assets/about-photo.webp"
               alt="ZF Canada immigration consultation office"
               fill
               sizes="(max-width: 800px) 80vw, 36vw"
@@ -33,7 +33,7 @@ export default function AboutServicesSection() {
           {/* Front photo — tilted slightly clockwise, offset to the right/bottom */}
           <div className="zfc-about-services__photo zfc-about-services__photo--front">
             <Image
-              src="/assets/services-photo.png"
+              src="/assets/services-photo.webp"
               alt="Client receiving immigration guidance"
               fill
               sizes="(max-width: 800px) 70vw, 32vw"

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { TrashIcon } from "@/components/admin/icons";
+import { useToast } from "@/components/admin/toast";
 
 type Subscriber = {
   id: string;
@@ -10,6 +11,7 @@ type Subscriber = {
 };
 
 export default function NewsletterPage() {
+  const toast = useToast();
   const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -38,17 +40,24 @@ export default function NewsletterPage() {
   useEffect(() => { load(); }, []);
 
   async function remove(id: string) {
-    if (!confirm("Remove this subscriber?")) return;
+    const ok = await toast.confirm({
+      message: "Remove this subscriber?",
+      confirmLabel: "Remove",
+      danger: true,
+    });
+    if (!ok) return;
+
     const res = await fetch("/api/newsletter", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id }),
     });
     if (!res.ok) {
-      alert("Could not remove this subscriber. Please refresh and try again.");
+      toast.error("Could not remove this subscriber. Please refresh and try again.");
       return;
     }
     setSubscribers((prev) => prev.filter((s) => s.id !== id));
+    toast.success("Subscriber removed.");
   }
 
   return (

@@ -146,7 +146,7 @@ export default function PermanentResidencyPage() {
 
             <div className="zfc-permanent-residency-intro__media">
               <Image
-                src="/assets/permanent-residency-intro.png"
+                src="/assets/permanent-residency-intro.webp"
                 alt="Permanent residency applicant handing over a passport and travel documents"
                 width={522}
                 height={444}
@@ -172,7 +172,7 @@ export default function PermanentResidencyPage() {
 
           <div className="zfc-permanent-residency-benefits__media">
             <Image
-              src="/assets/permanent-residency-benefits.png"
+              src="/assets/permanent-residency-benefits.webp"
               alt="Approved Canadian permanent residency application with Canadian flag"
               width={1144}
               height={613}
@@ -210,7 +210,7 @@ export default function PermanentResidencyPage() {
 
           <div className="zfc-permanent-residency-eligibility__media">
             <Image
-              src="/assets/permanent-residency-eligibility.png"
+              src="/assets/permanent-residency-eligibility.webp"
               alt="Canadian ballot box with Canadian flags"
               width={1262}
               height={520}
@@ -252,7 +252,7 @@ export default function PermanentResidencyPage() {
 
           <div className="zfc-permanent-residency-basic__media">
             <Image
-              src="/assets/permanent-residency-basic-eligibility.png"
+              src="/assets/permanent-residency-basic-eligibility.webp"
               alt="Person holding a large Canadian flag against the sky"
               width={1262}
               height={643}
@@ -292,7 +292,7 @@ export default function PermanentResidencyPage() {
 
           <div className="zfc-permanent-residency-refusals__media">
             <Image
-              src="/assets/permanent-residency-refusal-reasons.png"
+              src="/assets/permanent-residency-refusal-reasons.webp"
               alt="People holding Canadian flags at an outdoor gathering"
               width={1168}
               height={520}
@@ -337,7 +337,7 @@ export default function PermanentResidencyPage() {
         <div className="zfc-permanent-residency-process__top">
           <div className="zfc-permanent-residency-process__timeline" aria-label="Permanent residency application process">
             <Image
-              src="/assets/permanent-residency-process-wave.png"
+              src="/assets/permanent-residency-process-wave.webp"
               alt="How we help you apply for Permanent Residency in Canada: Initial Consultation, Eligibility Assessment, Program Selection, Document Collection, Application Preparation, Application Submission, Application Monitoring, and Ongoing Support"
               width={1440}
               height={288}

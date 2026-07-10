@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback, Fragment } from "react";
 import { TrashIcon } from "@/components/admin/icons";
+import { useToast } from "@/components/admin/toast";
 
 type SubmissionStatus = "new" | "read" | "archived";
 
@@ -97,6 +98,7 @@ function ReceiptPreview({ url, onClick }: { url: string; onClick: (e: React.Mous
 }
 
 export default function SubmissionsPage() {
+  const toast = useToast();
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [types, setTypes] = useState<string[]>([]);
   const [formType, setFormType] = useState<string>("all");
@@ -129,7 +131,13 @@ export default function SubmissionsPage() {
   }
 
   async function decidePayment(id: string, decision: "approved" | "declined") {
-    if (!confirm(`${decision === "approved" ? "Approve" : "Decline"} this payment? The user will be notified by email.`)) return;
+    const ok = await toast.confirm({
+      message: `${decision === "approved" ? "Approve" : "Decline"} this payment? The user will be notified by email.`,
+      confirmLabel: decision === "approved" ? "Approve" : "Decline",
+      danger: decision === "declined",
+    });
+    if (!ok) return;
+
     setDeciding(id);
     try {
       const res = await fetch("/api/form-submission/payment", {
@@ -144,24 +152,32 @@ export default function SubmissionsPage() {
             s.id === id ? { ...s, data: { ...s.data, paymentStatus: decision } } : s
           )
         );
+        toast.success(decision === "approved" ? "Payment approved." : "Payment declined.");
       } else {
-        alert(json.message || "Failed to update payment status.");
+        toast.error(json.message || "Failed to update payment status.");
       }
     } catch {
-      alert("Failed to update payment status.");
+      toast.error("Failed to update payment status.");
     } finally {
       setDeciding(null);
     }
   }
 
   async function remove(id: string) {
-    if (!confirm("Delete this submission?")) return;
+    const ok = await toast.confirm({
+      message: "Delete this submission? This cannot be undone.",
+      confirmLabel: "Delete",
+      danger: true,
+    });
+    if (!ok) return;
+
     await fetch("/api/form-submission", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id }),
     });
     setSubmissions((prev) => prev.filter((s) => s.id !== id));
+    toast.success("Submission deleted.");
   }
 
   const filtered = submissions.filter((s) =>

@@ -112,7 +112,7 @@ export default function InadmissibilityPage() {
 
           <div className="zfc-inadmissibility-intro__image-wrap">
             <Image
-              src="/assets/inadmissibility-consultation-review.png"
+              src="/assets/inadmissibility-consultation-review.webp"
               alt="Immigration consultant and client reviewing admissibility documents in Canada"
               width={1774}
               height={887}

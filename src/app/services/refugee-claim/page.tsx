@@ -95,7 +95,7 @@ export default function RefugeeClaimPage() {
 
             <div className="zfc-refugee-claim-intro__media">
               <Image
-                src="/assets/refugee-claim-intro.png"
+                src="/assets/refugee-claim-intro.webp"
                 alt="Immigration professionals reviewing a refugee claim application"
                 width={496}
                 height={310}
@@ -118,7 +118,7 @@ export default function RefugeeClaimPage() {
           <div className="zfc-refugee-claim-eligibility__layout">
             <div className="zfc-refugee-claim-eligibility__media">
               <Image
-                src="/assets/refugee-claim-eligibility.png"
+                src="/assets/refugee-claim-eligibility.webp"
                 alt="Person holding a passport beside a Canadian flag"
                 width={486}
                 height={285}
@@ -190,7 +190,7 @@ export default function RefugeeClaimPage() {
 
             <div className="zfc-refugee-claim-refusals__media">
               <Image
-                src="/assets/refugee-claim-refusals.png"
+                src="/assets/refugee-claim-refusals.webp"
                 alt="People waiting for refugee claim decisions in front of the Toronto skyline"
                 width={682}
                 height={360}
@@ -220,7 +220,7 @@ export default function RefugeeClaimPage() {
 
             <div className="zfc-refugee-claim-strengthen__media">
               <Image
-                src="/assets/refugee-claim-strengthen.png"
+                src="/assets/refugee-claim-strengthen.webp"
                 alt="Family standing in front of a Canadian flag"
                 width={574}
                 height={449}

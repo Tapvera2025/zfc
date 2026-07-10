@@ -72,7 +72,7 @@ export default function ServicesPageHeader({ activePage = "Services" }: { active
           {/* Logo */}
           <Link href="/" className="zfc-about-nav__logo">
             <Image
-              src="/assets/zfc-logo-final-01-1-1_1.png"
+              src="/assets/zfc-logo-final-01-1-1_1.webp"
               alt="ZF Canada — We Speak for you, We make the law work for you"
               width={220}
               height={150}
@@ -142,7 +142,7 @@ export default function ServicesPageHeader({ activePage = "Services" }: { active
 
             <div className="zfc-about-nav__rcic">
               <Image
-                src="/assets/rcic-badge.png"
+                src="/assets/rcic-badge.webp"
                 alt="RCIC-IRB Regulated Canadian Immigration Consultant"
                 width={110}
                 height={42}

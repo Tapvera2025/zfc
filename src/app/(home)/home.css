@@ -972,13 +972,15 @@ button {
   align-items: center;
   gap: 4px;
   font-family: var(--zfc-font-heading);
-  font-size: clamp(24px, 2.25vw, 42px);
+  font-size: clamp(24px, 2.05vw, 38px);
   font-weight: 700;
   color: #080808;
   line-height: 1.15;
   margin: 0;
-  max-width: min(100%, 1180px);
-  text-wrap: balance;
+  width: min(100%, 1500px);
+  max-width: calc(100vw - clamp(40px, 10vw, 160px));
+  text-wrap: normal;
+  white-space: nowrap;
 }
 
 .zfc-assess__timeline {
@@ -1111,6 +1113,8 @@ button {
 
   .zfc-assess__heading {
     font-size: clamp(24px, 3.3vw, 40px);
+    white-space: normal;
+    text-wrap: balance;
   }
 
   .zfc-assess__timeline {
@@ -1713,6 +1717,9 @@ button {
 }
 
 .zfc-home-who__group-img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center;
 }
@@ -1792,11 +1799,11 @@ button {
 }
 
 .zfc-stats__flag--left {
-  left: -5px;
+  left: 0;
 }
 
 .zfc-stats__flag--right {
-  right: -5px;
+  right: 0;
 }
 
 /* ── Stats row ─────────────────────────────────────────────────── */
@@ -2805,7 +2812,7 @@ button {
   margin: 0 auto;
   padding: clamp(90px, 7vw, 130px) clamp(24px, 6.25vw, 8rem) 0;
   display: grid;
-  grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: clamp(56px, 5vw, 96px);
 }
 
@@ -4076,5 +4083,112 @@ button {
     font-size: 0.8rem;
     text-align: center;
     white-space: normal;
+  }
+}
+
+/* ── Service Areas (published location pages, homepage-only) ────────────── */
+.zfc-service-areas {
+  background: #ffffff;
+  padding: clamp(56px, 6vw, 96px) clamp(24px, 6.25vw, 8rem);
+}
+
+.zfc-service-areas__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.zfc-service-areas__badge-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.zfc-service-areas__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--zfc-red);
+  color: #ffffff;
+  font-size: clamp(0.78rem, 0.78vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: clamp(0.58rem, 0.7vw, 0.72rem) clamp(0.85rem, 1vw, 1.1rem);
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.zfc-service-areas__badge svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.zfc-service-areas__heading {
+  font-family: var(--zfc-font-heading);
+  font-size: clamp(1.7rem, 2.4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--zfc-navy);
+  margin: 0 0 14px;
+}
+
+.zfc-service-areas__intro {
+  max-width: 620px;
+  margin: 0 auto clamp(32px, 3.2vw, 48px);
+  color: #555555;
+  font-size: clamp(0.95rem, 1vw, 1.1rem);
+  line-height: 1.6;
+}
+
+.zfc-service-areas__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  row-gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zfc-service-areas__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.zfc-service-areas__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1a1a2e;
+  font-size: clamp(0.95rem, 1.05vw, 1.15rem);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 4px 14px;
+  border-radius: 8px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.zfc-service-areas__link:hover {
+  color: var(--zfc-red);
+  background: rgba(204, 31, 31, 0.06);
+}
+
+.zfc-service-areas__link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--zfc-red);
+}
+
+.zfc-service-areas__sep {
+  color: #cccccc;
+  font-weight: 300;
+}
+
+@media (max-width: 640px) {
+  .zfc-service-areas__link {
+    padding: 4px 8px;
+    font-size: 0.95rem;
   }
 }

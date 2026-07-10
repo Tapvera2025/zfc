@@ -846,7 +846,7 @@ a.zfc-office__info-value:hover { color: var(--zfc-red); }
   z-index: 1;
   padding: 80px clamp(24px, 5vw, 72px) 0;
   display: grid;
-  grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 48px;
 }
 .zfc-footer__logo-wrap { width: 140px; margin-bottom: 20px; }

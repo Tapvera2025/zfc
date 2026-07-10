@@ -72,7 +72,7 @@ export default function PrCardCitizenshipPage() {
           <div className="zfc-pr-card-intro__layout">
             <div className="zfc-pr-card-intro__image-wrap">
               <Image
-                src="/assets/pr-card-citizenship-intro.png"
+                src="/assets/pr-card-citizenship-intro.webp"
                 alt="Passport, boarding passes, and Canadian visa application form"
                 width={499}
                 height={370}
@@ -108,7 +108,7 @@ export default function PrCardCitizenshipPage() {
 
           <div className="zfc-pr-card-benefits__image-wrap">
             <Image
-              src="/assets/pr-card-permanent-resident-benefits.png"
+              src="/assets/pr-card-permanent-resident-benefits.webp"
               alt="Canadian passport held in front of a Canadian flag"
               width={1143}
               height={613}
@@ -142,7 +142,7 @@ export default function PrCardCitizenshipPage() {
 
           <div className="zfc-pr-card-citizenship__image-wrap">
             <Image
-              src="/assets/pr-card-citizenship-eligibility.png"
+              src="/assets/pr-card-citizenship-eligibility.webp"
               alt="Canadian passport and citizenship application paperwork"
               width={1262}
               height={520}
@@ -201,7 +201,7 @@ export default function PrCardCitizenshipPage() {
 
         <div className="zfc-pr-card-help__timeline" aria-label="PR card and citizenship application support process">
           <Image
-            src="/assets/pr-card-citizenship-help-wave.png"
+            src="/assets/pr-card-citizenship-help-wave.webp"
             alt="How we help with PR Card and Citizenship applications: Initial Consultation, Eligibility Assessment, Document Checklist Preparation, Application Review, Application Submission, Follow-Up Support, Responding to Additional Requests, and Decision Guidance"
             width={1440}
             height={101}

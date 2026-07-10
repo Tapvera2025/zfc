@@ -1,9 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
-
-const REGION  = process.env.AWS_REGION;
-const BUCKET  = process.env.AWS_S3_BUCKET_NAME;
-const CDN     = process.env.AWS_S3_CUSTOM_DOMAIN;
+import { v2 as cloudinary } from "cloudinary";
 
 const ALLOWED_TYPES = [
   "image/jpeg",
@@ -14,20 +10,20 @@ const ALLOWED_TYPES = [
 ];
 const MAX_BYTES = 4 * 1024 * 1024; // 4 MB — stays under Next.js default body limit
 
-function s3Client() {
-  return new S3Client({
-    region: REGION!,
-    credentials: {
-      accessKeyId:     process.env.AWS_ACCESS_KEY_ID!,
-      secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
-    },
-  });
-}
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key:    process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 export async function POST(req: NextRequest) {
-  if (!REGION || !BUCKET || !process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY) {
+  if (
+    !process.env.CLOUDINARY_CLOUD_NAME ||
+    !process.env.CLOUDINARY_API_KEY ||
+    !process.env.CLOUDINARY_API_SECRET
+  ) {
     return NextResponse.json(
-      { success: false, message: "S3 is not configured. Set AWS_* environment variables." },
+      { success: false, message: "Cloudinary is not configured. Set CLOUDINARY_* environment variables." },
       { status: 503 },
     );
   }
@@ -60,28 +56,25 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const ext = file.name.split(".").pop()?.toLowerCase() ?? "bin";
-  const key = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  // Cloudinary folders can't contain "..", so a stray folder value can't escape zfc/.
+  const safeFolder = folder.replace(/\.\./g, "").replace(/^\/+|\/+$/g, "") || "uploads";
 
   try {
-    const buffer = Buffer.from(await file.arrayBuffer());
+    const buffer  = Buffer.from(await file.arrayBuffer());
+    const dataUri = `data:${file.type};base64,${buffer.toString("base64")}`;
 
-    await s3Client().send(
-      new PutObjectCommand({
-        Bucket:      BUCKET,
-        Key:         key,
-        Body:        buffer,
-        ContentType: file.type,
-      }),
+    const result = await cloudinary.uploader.upload(dataUri, {
+      folder:        `zfc/${safeFolder}`,
+      resource_type: "image",
+      public_id:     `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    });
+
+    return NextResponse.json(
+      { success: true, data: { url: result.secure_url, key: result.public_id } },
+      { status: 201 },
     );
   } catch (err) {
-    console.error("[upload] S3 error:", err);
-    return NextResponse.json({ success: false, message: "Upload to S3 failed." }, { status: 500 });
+    console.error("[upload] Cloudinary error:", err);
+    return NextResponse.json({ success: false, message: "Upload failed. Please try again." }, { status: 500 });
   }
-
-  const url = CDN
-    ? `https://${CDN}/${key}`
-    : `https://${BUCKET}.s3.${REGION}.amazonaws.com/${key}`;
-
-  return NextResponse.json({ success: true, data: { url, key } }, { status: 201 });
 }

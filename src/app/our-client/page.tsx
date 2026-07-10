@@ -56,7 +56,7 @@ export default function OurClientPage() {
           </div>
           <div className="zfc-oc-intro__img-col">
             <Image
-              src="/assets/our-client-intro.png"
+              src="/assets/our-client-intro.webp"
               alt="Happy client consulting with ZF Canada"
               fill
               sizes="(max-width: 900px) 100vw, 34vw"

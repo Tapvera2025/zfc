@@ -65,7 +65,7 @@ export default function PageHeader({ activePage = "" }: { activePage?: string })
           {/* Logo */}
           <Link href="/" className="zfc-page-nav__logo">
             <Image
-              src="/assets/zfc-logo-final-01-1-1_1.png"
+              src="/assets/zfc-logo-final-01-1-1_1.webp"
               alt="ZF Canada"
               width={80}
               height={80}
@@ -116,7 +116,7 @@ export default function PageHeader({ activePage = "" }: { activePage?: string })
           {/* Right: RCIC + CTA */}
           <div className="zfc-page-nav__right">
             <Image
-              src="/assets/rcic-badge.png"
+              src="/assets/rcic-badge.webp"
               alt="RCIC-IRB Regulated Canadian Immigration Consultant"
               width={120}
               height={46}

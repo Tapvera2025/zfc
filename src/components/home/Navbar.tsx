@@ -79,7 +79,7 @@ export default function Navbar() {
           {/* LOGO */}
           <Link href="/" className="relative z-10 shrink-0 translate-y-6" style={{ width: 'clamp(188px, 13vw, 252px)' }}>
             <Image 
-              src="/assets/zfc-logo-final-01-1-1_1.png" 
+              src="/assets/zfc-logo-final-01-1-1_1.webp" 
               alt="ZFC Logo" 
               width={180} 
               height={100} 
@@ -154,7 +154,7 @@ export default function Navbar() {
             {/* RCIC LOGO */}
             <div className="relative shrink-0" style={{ width: 'clamp(118px, 8vw, 158px)', height: 'clamp(40px, 3vw, 54px)' }}>
               <Image
-                src="/assets/rcic-badge.png"
+                src="/assets/rcic-badge.webp"
                 alt="RCIC-IRB"
                 fill
                 className="object-contain"
@@ -228,7 +228,7 @@ export default function Navbar() {
               
               <div className="mt-6 flex flex-col gap-5">
                 <div className="relative w-[150px] h-[45px] mx-auto">
-                  <Image src="/assets/rcic-badge.png" alt="RCIC-IRB" fill className="object-contain" />
+                  <Image src="/assets/rcic-badge.webp" alt="RCIC-IRB" fill className="object-contain" />
                 </div>
                 <Link href="/book-consultation" className="bg-[#cc1f1f] text-white text-[20px] font-semibold px-8 py-4 rounded-xl flex items-center justify-center gap-2 text-center w-full">
                   Get Consultation <span>›</span>

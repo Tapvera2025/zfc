@@ -12,6 +12,7 @@ import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
 import { Extension } from "@tiptap/core";
 import { useEffect, useRef } from "react";
+import { useToast } from "@/components/admin/toast";
 
 // ─── Custom FontSize extension ────────────────────────────────────────────────
 
@@ -145,6 +146,7 @@ const FONTS = [
 const SIZES = ["10","11","12","13","14","16","18","20","24","28","32","36","48","64","72"];
 
 function Toolbar({ editor }: { editor: Editor }) {
+  const toast = useToast();
   const colorInputRef = useRef<HTMLInputElement>(null);
   const hlInputRef    = useRef<HTMLInputElement>(null);
 
@@ -170,10 +172,15 @@ function Toolbar({ editor }: { editor: Editor }) {
   const currentFont   = (textStyleAttrs.fontFamily as string | undefined) ?? "";
   const currentColor  = (textStyleAttrs.color as string | undefined) ?? "#000000";
 
-  function handleLink() {
+  async function handleLink() {
     if (editor.isActive("link")) { editor.chain().focus().unsetLink().run(); return; }
     const existing = editor.getAttributes("link").href as string ?? "";
-    const url = window.prompt("Enter URL:", existing);
+    const url = await toast.prompt({
+      title: "Add link",
+      placeholder: "https://example.com",
+      defaultValue: existing,
+      confirmLabel: "Add",
+    });
     if (url === null) return;
     if (!url.trim()) { editor.chain().focus().unsetLink().run(); return; }
     editor.chain().focus().setLink({ href: url.trim(), target: "_blank" }).run();

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../../location/location.css";
 import "../../services/services.css";
 import "../../(home)/home.css";
+import "../../contact/contact.css";
 
 export const metadata: Metadata = {
   title: "Location - ZF Canada Immigration Consultants",

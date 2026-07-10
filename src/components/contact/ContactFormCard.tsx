@@ -4,11 +4,18 @@ import { useState } from "react";
 
 type SubmitState = "idle" | "loading" | "success" | "error";
 
-export default function ContactFormCard() {
+interface ContactFormCardProps {
+  /** Tags submissions with the page they came from, e.g. "/toronto". */
+  sourcePage?: string;
+  /** Pre-fills the City field — handy on a location page. */
+  prefillCity?: string;
+}
+
+export default function ContactFormCard({ sourcePage, prefillCity }: ContactFormCardProps = {}) {
   const [form, setForm] = useState({
     contactName: "",
     street: "",
-    city: "",
+    city: prefillCity ?? "",
     postcode: "",
     phone: "",
     email: "",
@@ -33,12 +40,15 @@ export default function ContactFormCard() {
       const res = await fetch("/api/form-submission", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formType: "contact", data: form }),
+        body: JSON.stringify({
+          formType: "contact",
+          data: sourcePage ? { ...form, sourcePage } : form,
+        }),
       });
       const json = await res.json();
       if (json.success) {
         setSubmitState("success");
-        setForm({ contactName: "", street: "", city: "", postcode: "", phone: "", email: "", message: "", nda: false });
+        setForm({ contactName: "", street: "", city: prefillCity ?? "", postcode: "", phone: "", email: "", message: "", nda: false });
         setTimeout(() => setSubmitState("idle"), 4000);
       } else {
         setSubmitState("error");
@@ -52,14 +62,6 @@ export default function ContactFormCard() {
 
   return (
     <div className="zfc-cf-card">
-      <h3 className="zfc-cf-card__heading">
-        Get in <span className="zfc-cf-card__heading-red">touch</span>
-      </h3>
-      <p className="zfc-cf-card__sub">
-        Enim tempor eget pharetra facilisis sed maecenas adipiscing. Eu leo
-        molestie vel, ornare non id blandit netus.
-      </p>
-
       <form className="zfc-cf-card__form" onSubmit={handleSubmit}>
 
         <div className="zfc-cf-card__field">

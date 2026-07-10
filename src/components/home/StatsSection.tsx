@@ -35,7 +35,7 @@ export default function StatsSection({ stats }: StatsSectionProps) {
       {/* Background image */}
       <div className="zfc-stats__bg" aria-hidden="true">
         <Image
-          src="/assets/stats-bg.png"
+          src="/assets/stats-bg.webp"
           alt=""
           fill
           sizes="100vw"
@@ -46,7 +46,7 @@ export default function StatsSection({ stats }: StatsSectionProps) {
       {/* Canada flag — top left (uses right image) */}
       <div className="zfc-stats__flag zfc-stats__flag--left" aria-hidden="true">
         <Image
-          src="/assets/canada-flag-right.png"
+          src="/assets/canada-flag-right.webp"
           alt=""
           width={180}
           height={119}
@@ -58,7 +58,7 @@ export default function StatsSection({ stats }: StatsSectionProps) {
       {/* Canada flag — top right (uses left image) */}
       <div className="zfc-stats__flag zfc-stats__flag--right" aria-hidden="true">
         <Image
-          src="/assets/canada-flag-left.png"
+          src="/assets/canada-flag-left.webp"
           alt=""
           width={180}
           height={119}
@@ -80,6 +80,7 @@ export default function StatsSection({ stats }: StatsSectionProps) {
                   width={52}
                   height={52}
                   className="object-contain"
+                  style={{ width: "clamp(38px, 3vw, 52px)", height: "auto" }}
                 />
               </div>
               <div className="zfc-stats__text">

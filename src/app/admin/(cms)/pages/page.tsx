@@ -37,14 +37,6 @@ const PAGES = [
     iconBg: "bg-orange-100",
   },
   {
-    slug: "toronto",
-    label: "Toronto Immigration Page",
-    description: "Toronto service text, location map, and contact information.",
-    href: "/toronto",
-    color: "bg-red-50 text-red-600 border-red-100",
-    iconBg: "bg-red-100",
-  },
-  {
     slug: "free-assessment",
     label: "Free Assessment",
     description: "Hero title, form intro text, and submit button label.",
@@ -139,6 +131,17 @@ export default function PagesListPage() {
         <p className="text-sm text-blue-700">
           <strong>Tip:</strong> Content changes are saved to JSON files and applied immediately.
           Images and structural layout changes require a developer.
+        </p>
+      </div>
+
+      <div className="mt-3 rounded-lg border border-zinc-200 bg-zinc-50 px-5 py-4">
+        <p className="text-sm text-zinc-600">
+          <strong>Looking for Toronto, Mississauga, or another city page?</strong> Location pages
+          now have their own section — see{" "}
+          <Link href="/admin/locations" className="font-medium text-red-600 hover:underline">
+            Locations
+          </Link>{" "}
+          in the sidebar. You can add as many as you like from there.
         </p>
       </div>
     </div>

@@ -97,9 +97,9 @@ export default async function ServiceDetailPage(
 
       {/* Extra section with photo, FAQ, CTA */}
       <ServiceDetailExtra
-        photo="/assets/about-photo.png"
+        photo="/assets/about-photo.webp"
         photoAlt={`ZF Canada – ${svc.title} consultants`}
-        images={["/assets/services-hero-bg.png", "/assets/services-hero-main.png"]}
+        images={["/assets/services-hero-bg.webp", "/assets/services-hero-main.webp"]}
         paragraphs={svc.extraParagraphs}
       />
 

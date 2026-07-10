@@ -71,7 +71,7 @@ function HeadingLines({ heading }: { heading: string }) {
   if (heading === DEFAULT_HEADING) {
     return (
       <MixedHeadingText
-        text={"Why Choose ZF Canada\nfor All Immigration Services?"}
+        text="Why Choose ZF Canada for All Immigration Services?"
         boldPhrases={["ZF Canada"]}
       />
     );
@@ -124,7 +124,7 @@ export default function AssessmentBannerSection({ heading, cards }: AssessmentBa
 
         <div className="zfc-assess__timeline">
           <Image
-            src="/assets/why-choose-vector.png"
+            src="/assets/why-choose-vector.webp"
             alt=""
             fill
             sizes="100vw"

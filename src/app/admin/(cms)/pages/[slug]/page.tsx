@@ -11,7 +11,6 @@ const PAGE_META: Record<string, { label: string; href: string }> = {
   about:            { label: "About Us",                     href: "/about" },
   services:         { label: "Services",                     href: "/services" },
   "our-client":     { label: "Our Client",                   href: "/our-client" },
-  toronto:          { label: "Toronto Immigration Page",     href: "/toronto" },
   "free-assessment":{ label: "Free Assessment",              href: "/free-assessment" },
   "svc-permanent-residency":        { label: "Service: Permanent Residency",         href: "/services/permanent-residency" },
   "svc-sponsorship":                { label: "Service: Sponsorship",                 href: "/services/sponsorship" },
@@ -90,17 +89,6 @@ const PAGE_FIELDS: Record<string, FieldDef[]> = {
     { type: "section",  label: "Intro Section" },
     { type: "text",     path: "intro.heading",   label: "Heading" },
     { type: "array",    path: "intro.paragraphs", label: "Body Paragraphs", fieldLabel: "Paragraph" },
-  ],
-  toronto: [
-    { type: "section",  label: "Hero" },
-    { type: "text",     path: "hero.title",      label: "Hero Title" },
-    { type: "section",  label: "Main Content" },
-    { type: "text",     path: "content.title",   label: "Page Title (red heading)" },
-    { type: "array",    path: "content.paragraphs", label: "Body Paragraphs", fieldLabel: "Paragraph" },
-    { type: "section",  label: "Contact Info" },
-    { type: "text",     path: "contact.phone",   label: "Phone Number" },
-    { type: "text",     path: "contact.email",   label: "Email Address" },
-    { type: "textarea", path: "contact.address", label: "Address (use \\n for line break)", rows: 2 },
   ],
   "free-assessment": [
     { type: "section",  label: "Hero" },
@@ -322,7 +310,7 @@ function CardsEditor({
             />
             <input
               className="block w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-500 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-100"
-              placeholder="Image path (e.g. /assets/svc-1.png)"
+              placeholder="Image path (e.g. /assets/svc-1.webp)"
               value={card.image ?? ""}
               onChange={(e) => update(i, "image", e.target.value)}
             />
@@ -422,7 +410,7 @@ function TestimonialsEditor({
             </div>
             <input
               className="block w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-500 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-100"
-              placeholder="Photo path (e.g. /assets/testimonial-1.png)"
+              placeholder="Photo path (e.g. /assets/testimonial-1.webp)"
               value={card.photo}
               onChange={(e) => update(i, "photo", e.target.value)}
             />

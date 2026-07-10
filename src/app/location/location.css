@@ -16,6 +16,21 @@
   overflow: hidden;
 }
 
+/* Services-cards heading (shared .zfc-svc-list component from
+   ServicesListSection, also used on /services and the homepage). Those
+   pages scale this heading up to 60px at wide viewports, which is too
+   large here and makes the first line wrap on itself — 3 visual lines
+   instead of the intended 2. Also force each heading line (span) onto
+   its own row, since that's normally done by a rule scoped to the
+   /services page only. */
+.zfc-location-page .zfc-svc-list__heading {
+  font-size: clamp(20px, 2.1vw, 32px);
+}
+
+.zfc-location-page .zfc-heading-line {
+  display: block;
+}
+
 .zfc-location-intro {
   position: relative;
   padding: clamp(58px, 5.5vw, 100px) clamp(24px, 6.25vw, 8rem) clamp(52px, 5vw, 92px);
@@ -70,19 +85,145 @@
   margin: 0 0 clamp(42px, 4.2vw, 78px);
 }
 
+/* Rich-text content styles — mirrors .blog-single-content in blog.css so
+   admin-authored headings/lists/links render properly instead of collapsing
+   to the same tiny size as body text. */
 .zfc-location-intro__body {
-  font-size: clamp(0.84rem, 0.885vw, 1.087rem);
-  line-height: 1.28;
-  font-weight: 700;
+  font-family: var(--tor-font-b);
+  font-size: clamp(1rem, 1.05vw, 1.15rem);
+  line-height: 1.75;
+  font-weight: 400;
+  color: #262626;
   text-align: left;
 }
 
+/* Tailwind's preflight resets list-style to none site-wide, so bulleted /
+   numbered lists from the rich-text editor need it restored explicitly or
+   they render with no markers at all. Longhand properties used deliberately
+   (instead of the `list-style` shorthand) so the marker type can't get
+   collapsed away by CSS minification. */
+.zfc-location-intro__body ul {
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.zfc-location-intro__body ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+}
+
+.zfc-location-intro__body ul ul {
+  list-style-type: circle;
+}
+
+.zfc-location-intro__body ul ul ul {
+  list-style-type: square;
+}
+
+/* Content pasted from Word/Google Docs/other sites often carries an inline
+   font-family on wrapper spans (e.g. Arial), which clashes with the site's
+   typeface. Neutralize that everywhere in the body — nobody intentionally
+   wants a random pasted font mid-paragraph. Color and font-size are left
+   alone here since the editor's own colour/size toolbar controls rely on
+   the same kind of inline span to work. */
+.zfc-location-intro__body span,
+.zfc-location-intro__body font,
+.zfc-location-intro__body div {
+  font-family: inherit !important;
+}
+
+/* Headings are different: any inline style leaking into a heading (pasted
+   or otherwise) must never be allowed to make it stop looking like a
+   heading, so every descendant is fully neutralized there. */
+.zfc-location-intro__body h1 *,
+.zfc-location-intro__body h2 *,
+.zfc-location-intro__body h3 *,
+.zfc-location-intro__body h4 *,
+.zfc-location-intro__body h5 *,
+.zfc-location-intro__body h6 * {
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+.zfc-location-intro__body h1,
+.zfc-location-intro__body h2,
+.zfc-location-intro__body h3,
+.zfc-location-intro__body h4,
+.zfc-location-intro__body h5,
+.zfc-location-intro__body h6 {
+  font-family: var(--tor-font-h);
+  color: var(--tor-navy);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 1.4em 0 0.6em;
+}
+
+.zfc-location-intro__body h1:first-child,
+.zfc-location-intro__body h2:first-child,
+.zfc-location-intro__body h3:first-child {
+  margin-top: 0;
+}
+
+.zfc-location-intro__body h1 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+.zfc-location-intro__body h2 { font-size: clamp(1.4rem, 2vw, 1.9rem); }
+.zfc-location-intro__body h3 { font-size: clamp(1.2rem, 1.6vw, 1.55rem); }
+.zfc-location-intro__body h4 { font-size: clamp(1.05rem, 1.3vw, 1.3rem); }
+.zfc-location-intro__body h5,
+.zfc-location-intro__body h6 { font-size: 1rem; }
+
 .zfc-location-intro__body p {
+  margin: 0 0 1.1em;
+}
+
+.zfc-location-intro__body p:last-child {
+  margin-bottom: 0;
+}
+
+.zfc-location-intro__body strong,
+.zfc-location-intro__body b {
+  font-weight: 700;
+  color: #111111;
+}
+
+.zfc-location-intro__body a {
+  color: var(--tor-red);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.zfc-location-intro__body ul,
+.zfc-location-intro__body ol {
+  margin: 0 0 1.1em;
+  padding-left: 1.5em;
+}
+
+.zfc-location-intro__body li {
+  margin-bottom: 0.4em;
+}
+
+/* The editor wraps list-item text in <p> — without this it'd pick up the
+   1.1em paragraph spacing above and list items would look far apart. */
+.zfc-location-intro__body li p {
   margin: 0;
 }
 
-.zfc-location-intro__body p + p {
-  margin-top: 12px;
+.zfc-location-intro__body blockquote {
+  border-left: 4px solid var(--tor-red);
+  padding: 14px 20px;
+  margin: 1.4em 0;
+  background: #fff5f5;
+  border-radius: 0 8px 8px 0;
+  color: #555555;
+  font-style: italic;
+}
+
+.zfc-location-intro__body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1em 0;
 }
 
 .zfc-location-charts {
@@ -123,7 +264,10 @@
 
 .zfc-location-map {
   position: relative;
-  padding: clamp(32px, 3.5vw, 64px) clamp(24px, 6.25vw, 8rem) clamp(86px, 7vw, 140px);
+  /* Full-bleed section — no horizontal padding, unlike the other sections on
+     this page, so the map frame can stretch to the viewport edges instead of
+     being boxed into the ~1180px reading-width column. */
+  padding: clamp(32px, 3.5vw, 64px) 0 clamp(86px, 7vw, 140px);
   background: #ffffff;
 }
 
@@ -133,8 +277,7 @@
 }
 
 .zfc-location-map__inner {
-  width: min(100%, 1180px);
-  margin: 0 auto;
+  width: 100%;
   position: relative;
   z-index: 1;
 }
@@ -144,8 +287,16 @@
   aspect-ratio: 1184 / 344;
   min-height: 250px;
   border: 4px solid var(--tor-red);
-  border-radius: 26px;
+  border-radius: 0;
   overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .zfc-location-map__frame {
+    border-radius: 26px;
+    margin: 0 clamp(16px, 2vw, 32px);
+    width: auto;
+  }
 }
 
 .zfc-location-map__frame iframe {
@@ -211,7 +362,7 @@
   right: 0;
   top: calc((var(--zfc-footer-card-pop) * -1) - clamp(62px, 5.8vw, 112px));
   height: clamp(190px, 15vw, 266px);
-  background-image: url("/assets/our-client-footer-skyline.png");
+  background-image: url("/assets/our-client-footer-skyline.webp");
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: 100% auto;
@@ -244,15 +395,24 @@
   .zfc-location-contact__item {
     max-width: 520px;
   }
+
+  .zfc-locations-index__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
   .zfc-location-intro,
   .zfc-location-charts,
   .zfc-location-map,
-  .zfc-location-contact {
+  .zfc-location-contact,
+  .zfc-locations-index {
     padding-left: 20px;
     padding-right: 20px;
+  }
+
+  .zfc-locations-index__grid {
+    grid-template-columns: 1fr;
   }
 
   .zfc-location-intro::before,

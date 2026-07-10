@@ -110,7 +110,7 @@ export default function TemporaryResidencePage() {
 
             <div className="zfc-temporary-intro__image-wrap">
               <Image
-                src="/assets/temporary-residence-intro.png"
+                src="/assets/temporary-residence-intro.webp"
                 alt="Travellers holding passports and travel documents"
                 width={522}
                 height={314}
@@ -135,7 +135,7 @@ export default function TemporaryResidencePage() {
 
           <div className="zfc-temporary-services__image-wrap">
             <Image
-              src="/assets/temporary-residence-services.png"
+              src="/assets/temporary-residence-services.webp"
               alt="People holding Canadian flags"
               width={1144}
               height={613}
@@ -166,7 +166,7 @@ export default function TemporaryResidencePage() {
 
           <div className="zfc-temporary-refusals__image-wrap">
             <Image
-              src="/assets/temporary-residence-refusals.png"
+              src="/assets/temporary-residence-refusals.webp"
               alt="Smiling visitor with Canadian flag face paint"
               width={1262}
               height={520}
@@ -230,7 +230,7 @@ export default function TemporaryResidencePage() {
 
           <div className="zfc-temporary-documents__image-wrap">
             <Image
-              src="/assets/temporary-residence-documents.png"
+              src="/assets/temporary-residence-documents.webp"
               alt="Visa application form and stamped passport"
               width={1168}
               height={520}
@@ -257,7 +257,7 @@ export default function TemporaryResidencePage() {
 
         <div className="zfc-temporary-process__graphic" aria-label="Temporary residence application process steps">
           <Image
-            src="/assets/temporary-residence-process.png"
+            src="/assets/temporary-residence-process.webp"
             alt=""
             width={1440}
             height={155}

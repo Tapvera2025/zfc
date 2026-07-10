@@ -15,9 +15,11 @@ import VideoTestimonialsSection from "@/components/home/VideoTestimonialsSection
 import BlogsSection from "@/components/home/BlogsSection";
 import ContactSection from "@/components/home/ContactSection";
 import FAQSection from "@/components/home/FAQSection";
+import ServiceAreasSection from "@/components/home/ServiceAreasSection";
 import Footer from "@/components/home/Footer";
 import { HOME_ABOUT_BODY, HOME_ABOUT_HEADING } from "@/lib/home-about-content";
 import { getPageContent } from "@/lib/page-content-store";
+import { listLocations } from "@/lib/location-store";
 
 type HomeContent = {
   hero?: { title?: string; subtitle?: string; description?: string; ctaText?: string; ctaHref?: string };
@@ -128,7 +130,11 @@ function resolveHomeCountriesHeading(heading: string | undefined) {
 }
 
 export default async function HomePage() {
-  const cms = await getPageContent("home") as HomeContent;
+  const [cmsRaw, { locations: serviceAreaLocations }] = await Promise.all([
+    getPageContent("home"),
+    listLocations({ status: "published", limit: 500, sort: "city" }),
+  ]);
+  const cms = cmsRaw as HomeContent;
   const hero = resolveHomeHero(cms?.hero);
   const about = resolveHomeAbout(cms?.about);
   const servicesHeading = resolveHomeServicesHeading(cms?.servicesSection?.heading);
@@ -190,11 +196,12 @@ export default async function HomePage() {
       <ContactSection
         visual={{
           type: "image",
-          src: "/assets/home-contact-form-laptop.png",
+          src: "/assets/home-contact-form-laptop.webp",
           alt: "Client completing the ZF Canada contact form on a laptop",
         }}
       />
       <FAQSection />
+      <ServiceAreasSection locations={serviceAreaLocations} />
       <Footer />
     </main>
   );

@@ -11,6 +11,7 @@ import {
   ArchiveIcon,
   CopyIcon,
 } from "@/components/admin/icons";
+import { useToast } from "@/components/admin/toast";
 import type { BlogPost, BlogStatus } from "@/types/admin";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -149,6 +150,7 @@ function ActionMenu({
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function BlogListPage() {
+  const toast = useToast();
   const [posts, setPosts]           = useState<BlogPost[]>([]);
   const [total, setTotal]           = useState(0);
   const [totalPages, setTotalPages] = useState(1);
@@ -258,8 +260,16 @@ export default function BlogListPage() {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm("Delete this post? This cannot be undone.")) return;
+    const ok = await toast.confirm({
+      title: "Delete blog post?",
+      message: "This cannot be undone.",
+      confirmLabel: "Delete",
+      danger: true,
+    });
+    if (!ok) return;
+
     await fetch(`/api/blog/${id}`, { method: "DELETE" });
+    toast.success("Post deleted.");
     // Step back if we deleted the last item on a page > 1
     if (posts.length === 1 && page > 1) {
       setPage((p) => p - 1);

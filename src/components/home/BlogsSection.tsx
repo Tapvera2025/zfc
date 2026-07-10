@@ -5,19 +5,19 @@ import MixedHeadingText from "@/components/common/MixedHeadingText";
 const smallPosts = [
   {
     id: 2,
-    thumb: "/assets/blog-thumb-1.png",
+    thumb: "/assets/blog-thumb-1.webp",
     title: "Your Complete Guide To Temporary Residence Canada",
     date: "27 AUGUST, 2026",
   },
   {
     id: 3,
-    thumb: "/assets/blog-thumb-2.png",
+    thumb: "/assets/blog-thumb-2.webp",
     title: "8 Common Mistakes That Lead To Misrepresentation In Canada",
     date: "27 AUGUST, 2026",
   },
   {
     id: 4,
-    thumb: "/assets/blog-thumb-3.png",
+    thumb: "/assets/blog-thumb-3.webp",
     title: "8 Mistakes That Lead To Application Refusals In Canada",
     date: "27 AUGUST, 2026",
   },
@@ -66,7 +66,7 @@ export default function BlogsSection() {
         <article className="zfc-blogs__featured">
           <div className="zfc-blogs__featured-img">
             <Image
-              src="/assets/blog-featured.png"
+              src="/assets/blog-featured.webp"
               alt="Latest Canada Immigration Rules 2026: What Has Changed?"
               fill
               sizes="(max-width: 900px) 100vw, 50vw"

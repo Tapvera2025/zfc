@@ -33,7 +33,7 @@ type ApiResult = {
 
 const LIMIT = 6;
 
-const FALLBACK_IMG = "/assets/blog-featured.png";
+const FALLBACK_IMG = "/assets/blog-featured.webp";
 
 function CalendarIcon() {
   return (

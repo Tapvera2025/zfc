@@ -169,7 +169,7 @@ export default function RefusedApplicationsPage() {
           <div className="zfc-refused-approach__layout">
             <div className="zfc-refused-approach__image-frame">
               <Image
-                src="/assets/refused-approach-canada-flag-crowd.png"
+                src="/assets/refused-approach-canada-flag-crowd.webp"
                 alt="Canadian flag raised above a crowd with city buildings in the background"
                 width={1008}
                 height={1561}

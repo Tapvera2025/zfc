@@ -766,8 +766,8 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   pointer-events: none;
   width: 260px;
 }
-.zfc-stats__flag--left  { left: -5px; }
-.zfc-stats__flag--right { right: -5px; }
+.zfc-stats__flag--left  { left: 0; }
+.zfc-stats__flag--right { right: 0; }
 
 .zfc-stats__inner {
   position: relative;
@@ -2069,7 +2069,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   z-index: 1;
   padding: 80px clamp(24px, 5vw, 72px) 0;
   display: grid;
-  grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 48px;
 }
 .zfc-footer__logo-wrap { width: 140px; margin-bottom: 20px; }
