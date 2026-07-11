@@ -21,7 +21,7 @@ export default function LocationCityPage({ location }: { location: Location }) {
       <div className="zfc-about-hero-wrap">
         <ServiceDetailHero
           title={location.city}
-          image="/assets/zfc-inner-page-banner.webp"
+          image="/assets/zfc-passport-flight-banner.webp"
           breadcrumb={location.city}
         />
       </div>

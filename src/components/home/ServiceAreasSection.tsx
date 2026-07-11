@@ -48,15 +48,12 @@ export default function ServiceAreasSection({ locations }: ServiceAreasSectionPr
         </p>
 
         <ul className="zfc-service-areas__list">
-          {locations.map((loc, i) => (
+          {locations.map((loc) => (
             <li key={loc.id} className="zfc-service-areas__item">
               <Link href={`/${loc.slug}`} className="zfc-service-areas__link">
                 <PinIcon />
                 {loc.city}
               </Link>
-              {i < locations.length - 1 && (
-                <span className="zfc-service-areas__sep" aria-hidden="true">|</span>
-              )}
             </li>
           ))}
         </ul>

@@ -8,7 +8,7 @@ type CityRouteParams = { city: string };
 
 // Same fixed banner every location page (and every other inner page) uses —
 // there's no per-location override, see LocationCityPage.
-const BANNER_IMAGE = "/assets/zfc-inner-page-banner.webp";
+const BANNER_IMAGE = "/assets/zfc-passport-flight-banner.webp";
 
 // ISR safety net — the admin editor also calls revalidatePath() on save/delete,
 // so edits go out immediately; this just re-checks periodically as a backstop.

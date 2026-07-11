@@ -78,7 +78,7 @@ export default function RefusedApplicationsPage() {
     <div className="zfc-services-page zfc-refused-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title="Refused Applications" image="/assets/zfc-inner-page-banner.webp" breadcrumb="Refused Applications" />
+        <ServiceDetailHero title="Refused Applications" image="/assets/zfc-passport-flight-banner.webp" breadcrumb="Refused Applications" />
       </div>
 
       <main className="zfc-refused-main" aria-labelledby="refused-applications-heading">

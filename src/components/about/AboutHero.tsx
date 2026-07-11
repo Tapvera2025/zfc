@@ -12,7 +12,7 @@ export default function AboutHero({ title = "About" }: AboutHeroProps) {
       {/* Background image */}
       <div className="zfc-about-hero__bg" aria-hidden="true">
         <Image
-          src="/assets/zfc-inner-page-banner.webp"
+          src="/assets/zfc-passport-flight-banner.webp"
           alt=""
           fill
           sizes="100vw"

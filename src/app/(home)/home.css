@@ -4151,18 +4151,35 @@ button {
   list-style: none;
 }
 
+/* Each item is its own flex row (icon + city) so every item's content is
+   centered the same way. The "|" divider between items is a fixed-height
+   bar drawn with a pseudo-element rather than a text character — a real "|"
+   glyph's box height comes from line-height/font metrics, which don't
+   reliably match the icon+text row next to it and made items look
+   staggered up/down instead of level. A fixed-px bar has no such ambiguity. */
 .zfc-service-areas__item {
-  display: inline-flex;
+  display: flex;
   align-items: center;
 }
 
+.zfc-service-areas__item:not(:last-child)::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 14px;
+  margin-left: 14px;
+  background: #cccccc;
+  flex-shrink: 0;
+}
+
 .zfc-service-areas__link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 6px;
   color: #1a1a2e;
   font-size: clamp(0.95rem, 1.05vw, 1.15rem);
   font-weight: 500;
+  line-height: 1;
   text-decoration: none;
   padding: 4px 14px;
   border-radius: 8px;
@@ -4179,11 +4196,6 @@ button {
   height: 15px;
   flex-shrink: 0;
   color: var(--zfc-red);
-}
-
-.zfc-service-areas__sep {
-  color: #cccccc;
-  font-weight: 300;
 }
 
 @media (max-width: 640px) {

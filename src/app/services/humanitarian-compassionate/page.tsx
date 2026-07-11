@@ -116,7 +116,7 @@ export default function HumanitarianCompassionatePage() {
     <div className="zfc-services-page zfc-humanitarian-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title="Humanitarian & Compassionate" image="/assets/zfc-inner-page-banner.webp" breadcrumb="Humanitarian & Compassionate" />
+        <ServiceDetailHero title="Humanitarian & Compassionate" image="/assets/zfc-passport-flight-banner.webp" breadcrumb="Humanitarian & Compassionate" />
       </div>
 
       <main className="zfc-hc-intro" aria-labelledby="humanitarian-intro-heading">
