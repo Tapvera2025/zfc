@@ -182,9 +182,7 @@ export default function IrbHearingsPage() {
         excludeSlug="irb-hearings"
         heading={(
           <>
-            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
-            <br />
-            Offer Services Tailored to Your Needs
+            ZF Canada <strong>Immigration Consultants</strong> Offer Services Tailored to Your Needs
           </>
         )}
       />
@@ -260,7 +258,7 @@ export default function IrbHearingsPage() {
                 Facing an IRB hearing or appeal can be stressful, but you do not have to navigate the process alone. Whether you are preparing for a refugee hearing, responding to an admissibility concern, appealing a sponsorship refusal, or challenging a removal order, ZF Canada is here to help. Our experienced team can assess your case, explain your options, help prepare supporting documentation, and guide you through every stage of the process.
               </p>
               <a href="tel:+19058585589" className="zfc-irb-closing__call">
-                Call +1 (905) 858-5589 today
+                Call +1 (905) 858-5589
               </a>
               <p className="zfc-irb-closing__call-note">
                 to schedule your consultation and take the next step with confidence.

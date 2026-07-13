@@ -86,9 +86,8 @@ function DefaultServicesListHeading() {
   return (
     <>
       <span className="zfc-heading-line zfc-svc-list__heading-line">
-        ZF Canada <strong className="zfc-heading-bold">Immigration Solutions &amp; Immigration Consultants</strong>{" "}
+        ZF Canada <strong className="zfc-heading-bold">Immigration Consultants</strong> Offer Services Tailored to Your Needs
       </span>
-      <span className="zfc-heading-line zfc-svc-list__heading-line">Offer Services Tailored to Your Needs</span>
     </>
   );
 }

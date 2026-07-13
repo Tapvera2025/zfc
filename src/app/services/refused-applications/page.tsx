@@ -152,9 +152,7 @@ export default function RefusedApplicationsPage() {
         excludeSlug="refused-applications"
         heading={(
           <>
-            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
-            <br />
-            Offer Services Tailored to Your Needs
+            ZF Canada <strong>Immigration Consultants</strong> Offer Services Tailored to Your Needs
           </>
         )}
       />

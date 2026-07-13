@@ -63,9 +63,10 @@ const STALE_HOME_ABOUT_BODY_MARKERS = [
 ];
 
 const REQUESTED_HOME_SERVICES_HEADING =
-  "ZF Canada Immigration Solutions & Immigration Consultants Offer Services Tailored to Your Needs";
+  "ZF Canada Immigration Consultants Offer Services Tailored to Your Needs";
 
 const STALE_HOME_SERVICES_HEADINGS = new Set([
+  "ZF Canada Immigration Solutions & Immigration Consultants Offer Services Tailored to Your Needs",
   "ZF Immigration Solutions & Immigration Consultants offer services tailored to your needs",
 ]);
 

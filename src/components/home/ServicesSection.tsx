@@ -5,7 +5,7 @@ import MixedHeadingText from "@/components/common/MixedHeadingText";
 type ServiceCard = { title: string; description: string; href: string; image?: string };
 
 const SERVICES_HEADING =
-  "ZF Canada Immigration Solutions & Immigration Consultants Offer Services Tailored to Your Needs";
+  "ZF Canada Immigration Consultants Offer Services Tailored to Your Needs";
 
 interface ServicesSectionProps {
   heading?: string;
@@ -72,8 +72,8 @@ function renderServicesHeading(heading: string) {
 
   return (
     <MixedHeadingText
-      text={"ZF Canada Immigration Solutions & Immigration Consultants\nOffer Services Tailored to Your Needs"}
-      boldPhrases={["Immigration Solutions & Immigration Consultants"]}
+      text={"ZF Canada Immigration Consultants Offer Services Tailored to Your Needs"}
+      boldPhrases={["Immigration Consultants"]}
     />
   );
 }

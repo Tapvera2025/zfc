@@ -166,9 +166,7 @@ export default function RefugeeClaimPage() {
         excludeSlug="refugee-claim"
         heading={(
           <>
-            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
-            <br />
-            Offer Services Tailored to Your Needs
+            ZF Canada <strong>Immigration Consultants</strong> Offer Services Tailored to Your Needs
           </>
         )}
       />
@@ -244,7 +242,7 @@ export default function RefugeeClaimPage() {
           </p>
 
           <a href="tel:+19058585589" className="zfc-refugee-claim-start__call">
-            Call +1 (905) 858-5589 today
+            Call +1 (905) 858-5589
           </a>
           <p className="zfc-refugee-claim-start__closing">
             to schedule a confidential consultation and discuss your case.

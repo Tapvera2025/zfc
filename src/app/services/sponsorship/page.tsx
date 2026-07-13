@@ -260,9 +260,7 @@ export default function SponsorshipPage() {
         excludeSlug="sponsorship"
         heading={(
           <>
-            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
-            <br />
-            Offer Services Tailored to Your Needs
+            ZF Canada <strong>Immigration Consultants</strong> Offer Services Tailored to Your Needs
           </>
         )}
       />
@@ -301,7 +299,7 @@ export default function SponsorshipPage() {
             </p>
 
             <p className="zfc-sponsorship-trust__call">
-              Call +1(905)858-5589 today
+              Call +1(905)858-5589
             </p>
 
             <p className="zfc-sponsorship-trust__text zfc-sponsorship-trust__text--closing">

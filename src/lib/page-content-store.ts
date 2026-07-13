@@ -44,7 +44,7 @@ export const PAGE_DEFAULTS: Record<string, unknown> = {
       otherCount: "50+",
     },
     servicesSection: {
-      heading: "ZF Canada Immigration Solutions & Immigration Consultants Offer Services Tailored to Your Needs",
+      heading: "ZF Canada Immigration Consultants Offer Services Tailored to Your Needs",
       intro: "",
       cards: [
         { title: "Refused Applications",         description: "We assist in reapplying and appealing refused immigration applications.", href: "/services/refused-applications",        image: "/assets/svc-refused-applications-home.webp" },

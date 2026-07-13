@@ -194,9 +194,7 @@ export default function MisrepresentationPage() {
         excludeSlug="misrepresentation"
         heading={(
           <>
-            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
-            <br />
-            Offer Services Tailored to Your Needs
+            ZF Canada <strong>Immigration Consultants</strong> Offer Services Tailored to Your Needs
           </>
         )}
       />
@@ -219,7 +217,7 @@ export default function MisrepresentationPage() {
               <span><strong>Speak With Our Team Today</strong></span>
             </h2>
             <p className="zfc-misrepresentation-trust__text">
-              Facing a misrepresentation allegation can put your immigration future at risk, but timely action can make a significant difference. Whether you have received a Procedural Fairness Letter, a visa refusal, or concerns about information submitted in your application, ZF Canada is here to help. To discuss your situation and understand your available options, contact our team today at +1 (905) 858-5589 and schedule a confidential consultation.
+              Facing a misrepresentation allegation can put your immigration future at risk, but timely action can make a significant difference. Whether you have received a Procedural Fairness Letter, a visa refusal, or concerns about information submitted in your application, ZF Canada is here to help. To discuss your situation and understand your available options, contact our team at +1 (905) 858-5589 and schedule a confidential consultation.
             </p>
           </div>
         </div>

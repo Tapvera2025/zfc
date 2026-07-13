@@ -214,9 +214,7 @@ export default function TemporaryResidencePage() {
         excludeSlug="temporary-residence"
         heading={(
           <>
-            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
-            <br />
-            Offer Services Tailored to Your Needs
+            ZF Canada <strong>Immigration Consultants</strong> Offer Services Tailored to Your Needs
           </>
         )}
       />
@@ -271,7 +269,7 @@ export default function TemporaryResidencePage() {
           <p>
             Temporary residence applications can be refused if the purpose, documents, or eligibility are not presented clearly. ZF Canada can review your situation, prepare your application, and guide you through the right pathway.
           </p>
-          <a href="tel:+19058585589">Call +1 (905) 858-5589 today</a>
+          <a href="tel:+19058585589">Call +1 (905) 858-5589</a>
         </div>
       </section>
 

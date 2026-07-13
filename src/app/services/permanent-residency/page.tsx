@@ -326,9 +326,7 @@ export default function PermanentResidencyPage() {
         excludeSlug="permanent-residency"
         heading={(
           <>
-            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
-            <br />
-            Offer Services Tailored to Your Needs
+            ZF Canada <strong>Immigration Consultants</strong> Offer Services Tailored to Your Needs
           </>
         )}
       />
@@ -358,7 +356,7 @@ export default function PermanentResidencyPage() {
           </p>
 
           <p className="zfc-permanent-residency-process__contact">
-            <a href="tel:+19058585589">contact us today at +1 (905) 858-5589</a>
+            <a href="tel:+19058585589">contact us at +1 (905) 858-5589</a>
           </p>
 
           <p className="zfc-permanent-residency-process__note">

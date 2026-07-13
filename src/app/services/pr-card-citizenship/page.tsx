@@ -184,9 +184,7 @@ export default function PrCardCitizenshipPage() {
         excludeSlug="pr-card-citizenship"
         heading={(
           <>
-            ZF Canada <strong>Immigration Solutions &amp; Immigration Consultants</strong>
-            <br />
-            Offer Services Tailored to Your Needs
+            ZF Canada <strong>Immigration Consultants</strong> Offer Services Tailored to Your Needs
           </>
         )}
       />
@@ -219,7 +217,7 @@ export default function PrCardCitizenshipPage() {
             Ready to renew your PR card, replace a lost card, apply for a Permanent Resident Travel Document, or pursue Canadian citizenship? ZF Canada is here to help. Our experienced team can assess your eligibility, prepare your application, and guide you through every step of the process.
           </p>
           <p className="zfc-pr-card-help__call">
-            Call +1 (905) 858-5589 today
+            Call +1 (905) 858-5589
           </p>
           <p className="zfc-pr-card-help__cta-text zfc-pr-card-help__cta-text--closing">
             to get started with trusted immigration support.
