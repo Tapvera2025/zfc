@@ -106,7 +106,7 @@ export default function MisrepresentationPage() {
 
             <div className="zfc-misrepresentation-intro__media">
               <Image
-                src="/assets/inadmissibility-consultation-hd.webp"
+                src="/assets/misrepresentation-intro.webp"
                 alt="Applicants holding passports while discussing a Canadian immigration case"
                 fill
                 sizes="(max-width: 900px) calc(100vw - 40px), 34vw"

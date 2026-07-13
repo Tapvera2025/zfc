@@ -31,7 +31,7 @@ export default function ServiceAreasSection({ locations }: ServiceAreasSectionPr
   if (!locations.length) return null;
 
   return (
-    <section className="zfc-service-areas" aria-label="Cities we serve across Ontario">
+    <section className="zfc-service-areas" aria-label="Places we serve">
       <div className="zfc-service-areas__inner">
         <div className="zfc-service-areas__badge-row">
           <span className="zfc-service-areas__badge">
@@ -40,7 +40,7 @@ export default function ServiceAreasSection({ locations }: ServiceAreasSectionPr
           </span>
         </div>
 
-        <h2 className="zfc-service-areas__heading">Cities We Serve Across Ontario</h2>
+        <h2 className="zfc-service-areas__heading">Places We Serve</h2>
 
         <p className="zfc-service-areas__intro">
           ZF Canada supports clients in the following communities — select a city to learn

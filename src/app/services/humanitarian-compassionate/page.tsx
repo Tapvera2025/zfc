@@ -158,8 +158,8 @@ export default function HumanitarianCompassionatePage() {
           <Image
             src="/assets/humanitarian-compassionate-team-hd.webp"
             alt="Students reviewing a Humanitarian and Compassionate application with an advisor"
-            width={2480}
-            height={1246}
+            width={1770}
+            height={888}
             className="zfc-hc-feature-image__photo"
             priority={false}
           />
