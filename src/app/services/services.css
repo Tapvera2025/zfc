@@ -387,7 +387,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 .zfc-svc-list {
   width: 100%;
   background: #ffffff;
-  padding: clamp(56px, 6vw, 96px) clamp(24px, 4vw, 72px) clamp(64px, 7vw, 112px);
+  padding: clamp(36px, 4vw, 68px) clamp(24px, 4vw, 72px) clamp(64px, 7vw, 112px);
 }
 
 /* Centred header */
@@ -4492,7 +4492,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   }
 
   .zfc-svc-list {
-    padding-top: clamp(80px, 7vw, 130px);
+    padding-top: clamp(44px, 4.5vw, 78px);
     padding-bottom: clamp(90px, 7.5vw, 150px);
   }
 
@@ -5985,12 +5985,12 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 
 .zfc-refused-page .zfc-svc-list--related,
 .zfc-humanitarian-page .zfc-svc-list--related {
-  padding-top: 82px;
+  padding-top: 52px;
   padding-bottom: 104px;
 }
 
 .zfc-humanitarian-page .zfc-svc-list--related {
-  padding-top: 96px;
+  padding-top: 58px;
 }
 
 .zfc-refused-page .zfc-svc-list--related .zfc-svc-list__header,

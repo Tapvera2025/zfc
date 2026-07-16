@@ -86,7 +86,7 @@ export default async function CityLocationPage({ params }: { params: Promise<Cit
           "@type": "PostalAddress",
           streetAddress: "214-808 Britannia Rd W",
           addressLocality: "Mississauga",
-          addressRegion: "ON",
+          addressRegion: "Ontario",
           postalCode: "L5V 0A7",
           addressCountry: "CA",
         },

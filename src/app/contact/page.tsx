@@ -73,7 +73,7 @@ export default function ContactPage() {
                 <span className="zfc-office__info-label">Location</span>
                 <span className="zfc-office__info-value">
                   214-808 Britannia Rd W,<br />
-                  Mississauga, ON L5V 0A7,<br />
+                  Mississauga, Ontario L5V 0A7,<br />
                   Canada
                 </span>
               </div>
@@ -85,7 +85,7 @@ export default function ContactPage() {
           <div className="zfc-office__map-wrap">
             <iframe
               className="zfc-office__map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2893.2!2d-79.6854!3d43.6002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b47a3b3e2b4e5%3A0x7e1e6a4e2c0a4e2b!2s808%20Britannia%20Rd%20W%20%23214%2C%20Mississauga%2C%20ON%20L5V%200A7%2C%20Canada!5e0!3m2!1sen!2sca!4v1699999999999!5m2!1sen!2sca"
+              src="https://www.google.com/maps?q=214-808+Britannia+Rd+W,+Mississauga,+Ontario+L5V+0A7,+Canada&output=embed"
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

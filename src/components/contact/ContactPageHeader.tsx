@@ -42,7 +42,7 @@ export default function ContactPageHeader() {
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
               <circle cx="12" cy="10" r="3"/>
             </svg>
-            <span>214-808 Britannia Rd W, Mississauga, ON L5V 0A7, Canada</span>
+            <span>214-808 Britannia Rd W, Mississauga, Ontario L5V 0A7, Canada</span>
           </div>
           <div className="zfc-about-topbar__right">
             <a href="mailto:info@zfcanada.com" className="zfc-about-topbar__contact-pill">

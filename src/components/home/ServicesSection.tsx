@@ -47,15 +47,23 @@ const CARD_DESCRIPTIONS_BY_TITLE: Record<string, string> = {
 // rendered) point at current files.
 const LEGACY_IMAGE_MAP: Record<string, string> = {
   "/assets/svc-refused-applications.svg": "/assets/svc-refused-applications-home.webp",
+  "/assets/svc-refused-applications-home.png": "/assets/svc-refused-applications-home.webp",
   "/assets/svc-humanitarian-compassionate.svg": "/assets/svc-humanitarian-compassionate.webp",
+  "/assets/svc-humanitarian-compassionate.png": "/assets/svc-humanitarian-compassionate.webp",
   "/assets/svc-inadmissibility.svg": "/assets/svc-inadmissibility-home.webp",
+  "/assets/svc-inadmissibility-home.png": "/assets/svc-inadmissibility-home.webp",
   "/assets/svc-misrepresentation.svg": "/assets/svc-misrepresentation-home.webp",
+  "/assets/svc-misrepresentation-home.png": "/assets/svc-misrepresentation-home.webp",
   "/assets/svc-sponsorship.svg": "/assets/svc-sponsorship-documents-home.webp",
   "/assets/svc-sponsorship-home.png": "/assets/svc-sponsorship-documents-home.webp",
+  "/assets/svc-sponsorship-documents-home.png": "/assets/svc-sponsorship-documents-home.webp",
   "/assets/svc-6.png": "/assets/svc-refugee-claim-home.webp",
+  "/assets/svc-refugee-claim-home.png": "/assets/svc-refugee-claim-home.webp",
   "/assets/svc-temporary-residence.svg": "/assets/svc-temporary-residence-home.webp",
+  "/assets/svc-temporary-residence-home.png": "/assets/svc-temporary-residence-home.webp",
   "/assets/svc-permanent-residency.svg": "/assets/svc-permanent-residency-home.webp",
   "/assets/svc-permanent-residency.png": "/assets/svc-permanent-residency-home.webp",
+  "/assets/svc-permanent-residency-home.png": "/assets/svc-permanent-residency-home.webp",
 };
 
 function resolveServiceImage(image?: string) {

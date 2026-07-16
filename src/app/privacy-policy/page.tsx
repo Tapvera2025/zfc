@@ -8,7 +8,7 @@ const sections = [
   {
     title: "Contact Information",
     paragraphs: [
-      "214-808 Britannia Rd W, Mississauga, ON L5V 0A7, Canada\nPhone: +1 (905) 858-5589\nEmail: info@zfcanada.com",
+      "214-808 Britannia Rd W, Mississauga, Ontario L5V 0A7, Canada\nPhone: +1 (905) 858-5589\nEmail: info@zfcanada.com",
     ],
   },
   {
@@ -104,7 +104,7 @@ const sections = [
     title: "Your Rights",
     accent: true,
     paragraphs: [
-      "You may request details about personal data we hold about you, including how it's used, disclosed, or to request modifications or deletion. Please contact our Privacy Officer:\n\n214-808 Britannia Rd W, Mississauga, ON L5V 0A7, Canada\nPhone: +1 (905) 858-5589\nEmail: info@zfcanada.com",
+      "You may request details about personal data we hold about you, including how it's used, disclosed, or to request modifications or deletion. Please contact our Privacy Officer:\n\n214-808 Britannia Rd W, Mississauga, Ontario L5V 0A7, Canada\nPhone: +1 (905) 858-5589\nEmail: info@zfcanada.com",
     ],
   },
   {

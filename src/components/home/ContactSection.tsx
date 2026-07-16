@@ -237,7 +237,7 @@ export default function ContactSection({
               />
             ) : (
               <iframe
-                src="https://www.google.com/maps?q=214-808+Britannia+Rd+W,+Mississauga,+ON+L5V+0A7,+Canada&output=embed"
+                src="https://www.google.com/maps?q=214-808+Britannia+Rd+W,+Mississauga,+Ontario+L5V+0A7,+Canada&output=embed"
                 className="zfc-contact__map"
                 allowFullScreen
                 loading="lazy"

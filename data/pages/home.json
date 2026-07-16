@@ -50,37 +50,37 @@
         "title": "Refused Applications",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/refused-applications",
-        "image": "/assets/svc-refused-applications-home.png"
+        "image": "/assets/svc-refused-applications-home.webp"
       },
       {
         "title": "Humanitarian & Compassionate",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/humanitarian-compassionate",
-        "image": "/assets/svc-humanitarian-compassionate.png"
+        "image": "/assets/svc-humanitarian-compassionate.webp"
       },
       {
         "title": "Inadmissibility",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/inadmissibility",
-        "image": "/assets/svc-inadmissibility-home.png"
+        "image": "/assets/svc-inadmissibility-home.webp"
       },
       {
         "title": "Misrepresentation",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/misrepresentation",
-        "image": "/assets/svc-misrepresentation-home.png"
+        "image": "/assets/svc-misrepresentation-home.webp"
       },
       {
         "title": "Sponsorship",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/sponsorship",
-        "image": "/assets/svc-sponsorship-documents-home.png"
+        "image": "/assets/svc-sponsorship-documents-home.webp"
       },
       {
         "title": "Refugee Claim Application",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/refugee-claim",
-        "image": "/assets/svc-refugee-claim-home.png"
+        "image": "/assets/svc-refugee-claim-home.webp"
       },
       {
         "title": "IRB – Hearing & Appeals",
@@ -92,7 +92,7 @@
         "title": "Temporary Residence",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/temporary-residence",
-        "image": "/assets/svc-temporary-residence-home.png"
+        "image": "/assets/svc-temporary-residence-home.webp"
       },
       {
         "title": "PR Card / Citizenship",
@@ -104,7 +104,7 @@
         "title": "Permanent Residency",
         "description": "We assist in reapplying and appealing refused immigration applications.",
         "href": "/services/permanent-residency",
-        "image": "/assets/svc-permanent-residency-home.png"
+        "image": "/assets/svc-permanent-residency-home.webp"
       }
     ]
   },
@@ -180,6 +180,6 @@
     ]
   },
   "mapSection": {
-    "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2892.4!2d-79.6924!3d43.5999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b47e2a1a3d5a7%3A0x9f5c3e1d4e6f8a2b!2s808%20Britannia%20Rd%20W%20%23214%2C%20Mississauga%2C%20ON%20L5V%200A6%2C%20Canada!5e0!3m2!1sen!2sca!4v1700000000000!5m2!1sen!2sca"
+    "embedUrl": "https://www.google.com/maps?q=214-808+Britannia+Rd+W,+Mississauga,+Ontario+L5V+0A7,+Canada&output=embed"
   }
 }

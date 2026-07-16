@@ -226,7 +226,7 @@ export async function sendPaymentDecisionEmail(
         </tr>
         <tr>
           <td style="padding:16px 32px 28px;border-top:1px solid #f0f0f0">
-            <p style="margin:0;font-size:12px;color:#999">ZF Canada Immigration Consultants · 214-808 Britannia Rd W, Mississauga, ON L5V 0A7</p>
+            <p style="margin:0;font-size:12px;color:#999">ZF Canada Immigration Consultants · 214-808 Britannia Rd W, Mississauga, Ontario L5V 0A7, Canada</p>
           </td>
         </tr>
       </table>

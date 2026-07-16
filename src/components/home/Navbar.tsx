@@ -56,7 +56,7 @@ export default function Navbar() {
                <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z" />
                <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span className="truncate max-w-[280px] xl:max-w-none">214-808 Britannia Rd W, Mississauga, ON L5V 0A7, Canada</span>
+            <span className="truncate max-w-[280px] xl:max-w-none">214-808 Britannia Rd W, Mississauga, Ontario L5V 0A7, Canada</span>
           </div>
           <div className="flex items-center text-white font-semibold gap-7 shrink-0" style={{ fontSize: 'clamp(15px, 1vw, 20px)' }}>
             <div className="flex items-center gap-2">

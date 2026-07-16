@@ -107,7 +107,7 @@ export default function BookingWizard() {
     const s = combineDateAndTime(booking.date, booking.time);
     const e = new Date(s.getTime() + 45 * 60 * 1000);
     const title = encodeURIComponent(`Consultation: ${booking.service.name} – ZF Canada`);
-    const loc   = encodeURIComponent("214-808 Britannia Rd W, Mississauga, ON L5V 0A7, Canada");
+    const loc   = encodeURIComponent("214-808 Britannia Rd W, Mississauga, Ontario L5V 0A7, Canada");
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${fmtUTC(s)}/${fmtUTC(e)}&location=${loc}`;
   }
 
@@ -137,7 +137,7 @@ export default function BookingWizard() {
       `DTSTART:${fmtUTC(s)}`,
       `DTEND:${fmtUTC(e)}`,
       `SUMMARY:Consultation: ${booking.service.name} – ZF Canada`,
-      "LOCATION:214-808 Britannia Rd W\\, Mississauga\\, ON L5V 0A7\\, Canada",
+      "LOCATION:214-808 Britannia Rd W\\, Mississauga\\, Ontario L5V 0A7\\, Canada",
       "DESCRIPTION:Consultation with ZF Canada Immigration Consultants",
       "END:VEVENT", "END:VCALENDAR",
     ].join("\r\n");
@@ -313,7 +313,7 @@ export default function BookingWizard() {
                       <span className="zfc-booking__service-preview-name">{booking.service.name}</span>
                       <span className="zfc-booking__service-preview-price">${booking.service.price.toFixed(2)}</span>
                     </div>
-                    <p className="zfc-booking__service-preview-note">45-minute consultation · Mississauga, ON</p>
+                    <p className="zfc-booking__service-preview-note">45-minute consultation · Mississauga, Ontario</p>
                   </div>
                 )}
               </div>
@@ -645,7 +645,7 @@ export default function BookingWizard() {
                 </div>
                 <div className="zfc-booking__confirm-row">
                   <span className="zfc-booking__confirm-label">Location</span>
-                  <span className="zfc-booking__confirm-value">214-808 Britannia Rd W, Mississauga, ON L5V 0A7</span>
+                  <span className="zfc-booking__confirm-value">214-808 Britannia Rd W, Mississauga, Ontario L5V 0A7, Canada</span>
                 </div>
                 <div className="zfc-booking__confirm-row">
                   <span className="zfc-booking__confirm-label">Payment</span>
