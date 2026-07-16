@@ -26,10 +26,42 @@ const MONTHS = [
 ];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 
+type PaymentMethodId = "etransfer" | "card" | "paypal" | "wire";
+
+const PAYMENT_METHODS: { id: PaymentMethodId; label: string; blurb: string }[] = [
+  { id: "etransfer", label: "Interac e-Transfer",  blurb: "Canadian bank transfer" },
+  { id: "card",      label: "Credit / Debit Card", blurb: "Visa, Mastercard, Amex" },
+  { id: "paypal",    label: "PayPal",              blurb: "Pay from anywhere" },
+  { id: "wire",      label: "Wire Transfer",       blurb: "International bank wire" },
+];
+
+// NOTE: these are all placeholders — replace every "TODO" value below with the
+// real account details before this goes live, or customers will send payment
+// to the wrong place.
 const ETRANSFER = {
   recipientName: "ZFC Canada",
   email: "payments@zfcanada.com", // TODO: replace with the real Interac e-transfer email
   note: "Please include your full name in the transfer message.",
+};
+
+const CARD_INFO = {
+  phone: "+1 (905) 858-5589", // TODO: confirm this is the right number for card payments
+  note: "Call our office to pay securely by credit or debit card, then upload your payment confirmation below.",
+};
+
+const PAYPAL_INFO = {
+  email: "TODO-add-paypal-email@example.com", // TODO: replace with the real PayPal email or PayPal.me link
+  note: "Send as “Friends & Family” where possible to avoid fees, and include your full name in the note.",
+};
+
+const WIRE_INFO = {
+  bankName:      "TODO — bank name",
+  accountName:   "TODO — account holder name",
+  accountNumber: "TODO — account number",
+  transitNumber: "TODO — transit / routing number",
+  swift:         "TODO — SWIFT / BIC code",
+  bankAddress:   "TODO — bank address",
+  note: "International wire fees are the sender's responsibility. Please include your full name as the payment reference.",
 };
 
 interface ServiceType { name: string; price: number }
@@ -59,6 +91,7 @@ export default function BookingWizard() {
   const [submitState, setSubmitState] = useState<"idle" | "loading" | "error">("idle");
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
   const [submitError, setSubmitError] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId | null>(null);
 
   const today = useMemo(() => {
     const d = new Date(); d.setHours(0, 0, 0, 0); return d;
@@ -150,7 +183,7 @@ export default function BookingWizard() {
 
   async function handlePaymentSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!receiptFile) return;
+    if (!receiptFile || !paymentMethod) return;
     setSubmitState("loading");
     setSubmitError("");
     try {
@@ -181,6 +214,7 @@ export default function BookingWizard() {
             lastName:      booking.lastName,
             email:         booking.email,
             phone:         booking.phone,
+            paymentMethod: PAYMENT_METHODS.find((m) => m.id === paymentMethod)?.label ?? paymentMethod,
             receiptUrl:    upJson.data.url,
             paymentStatus: "pending",
           },
@@ -245,7 +279,11 @@ export default function BookingWizard() {
                       {s.num === 1 && booking.service?.name}
                       {s.num === 2 && booking.date && `${formatDate(booking.date)}, ${booking.time}`}
                       {s.num === 3 && booking.firstName && `${booking.firstName} ${booking.lastName}`}
-                      {s.num === 4 && "Receipt uploaded"}
+                      {s.num === 4 && (
+                        paymentMethod
+                          ? `${PAYMENT_METHODS.find((m) => m.id === paymentMethod)?.label} · Receipt uploaded`
+                          : "Receipt uploaded"
+                      )}
                     </span>
                   )}
                 </div>
@@ -509,83 +547,156 @@ export default function BookingWizard() {
             <div className="zfc-booking__pane">
               <h3 className="zfc-booking__pane-title">Payment</h3>
               <p className="zfc-booking__pane-sub">
-                Send your consultation fee by Interac e-Transfer, then upload your payment receipt below.
+                Choose how you&apos;d like to pay, then upload your payment confirmation below.
               </p>
 
               <form className="zfc-booking__form" onSubmit={handlePaymentSubmit}>
-                <div className="zfc-booking__etransfer">
-                  <div className="zfc-booking__etransfer-header">
-                    <span className="zfc-booking__etransfer-badge">Interac e-Transfer</span>
-                    <span className="zfc-booking__etransfer-amount">${booking.service?.price.toFixed(2)} CAD</span>
-                  </div>
-                  <div className="zfc-booking__etransfer-row">
-                    <span className="zfc-booking__etransfer-label">Recipient</span>
-                    <span className="zfc-booking__etransfer-value">{ETRANSFER.recipientName}</span>
-                  </div>
-                  <div className="zfc-booking__etransfer-row">
-                    <span className="zfc-booking__etransfer-label">E-Transfer Email</span>
-                    <span className="zfc-booking__etransfer-value zfc-booking__etransfer-value--email">{ETRANSFER.email}</span>
-                  </div>
-                  <div className="zfc-booking__etransfer-row">
-                    <span className="zfc-booking__etransfer-label">Amount</span>
-                    <span className="zfc-booking__etransfer-value">${booking.service?.price.toFixed(2)} CAD</span>
-                  </div>
-                  <p className="zfc-booking__etransfer-note">{ETRANSFER.note}</p>
+                <div className="zfc-booking__method-grid">
+                  {PAYMENT_METHODS.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      className={`zfc-booking__method-btn${paymentMethod === m.id ? " zfc-booking__method-btn--selected" : ""}`}
+                      onClick={() => setPaymentMethod(m.id)}
+                    >
+                      <span className="zfc-booking__method-btn-label">{m.label}</span>
+                      <span className="zfc-booking__method-btn-blurb">{m.blurb}</span>
+                    </button>
+                  ))}
                 </div>
 
-                <div className="zfc-booking__form-field">
-                  <label className="zfc-booking__form-label" htmlFor="receipt-upload">
-                    Upload Payment Receipt
-                  </label>
-                  <label
-                    htmlFor="receipt-upload"
-                    className={`zfc-booking__upload${receiptFile ? " zfc-booking__upload--filled" : ""}`}
-                  >
-                    <input
-                      id="receipt-upload"
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp,application/pdf"
-                      className="zfc-booking__upload-input"
-                      onChange={(e) => setReceiptFile(e.target.files?.[0] ?? null)}
-                    />
-                    {receiptFile ? (
+                {paymentMethod && (
+                  <div className="zfc-booking__pay-detail">
+                    <div className="zfc-booking__pay-detail-header">
+                      <span className="zfc-booking__pay-detail-badge">
+                        {PAYMENT_METHODS.find((m) => m.id === paymentMethod)?.label}
+                      </span>
+                      <span className="zfc-booking__pay-detail-amount">${booking.service?.price.toFixed(2)} CAD</span>
+                    </div>
+
+                    {paymentMethod === "etransfer" && (
                       <>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="20 6 9 17 4 12"/>
-                        </svg>
-                        <span className="zfc-booking__upload-name">{receiptFile.name}</span>
-                        <span className="zfc-booking__upload-change">Change</span>
-                      </>
-                    ) : (
-                      <>
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                          <polyline points="17 8 12 3 7 8"/>
-                          <line x1="12" y1="3" x2="12" y2="15"/>
-                        </svg>
-                        <span className="zfc-booking__upload-text">Click to upload a screenshot or PDF of your receipt</span>
-                        <span className="zfc-booking__upload-hint">JPEG, PNG, WebP or PDF · max 4 MB</span>
+                        <div className="zfc-booking__pay-detail-row">
+                          <span className="zfc-booking__pay-detail-label">Recipient</span>
+                          <span className="zfc-booking__pay-detail-value">{ETRANSFER.recipientName}</span>
+                        </div>
+                        <div className="zfc-booking__pay-detail-row">
+                          <span className="zfc-booking__pay-detail-label">E-Transfer Email</span>
+                          <span className="zfc-booking__pay-detail-value zfc-booking__pay-detail-value--mono">{ETRANSFER.email}</span>
+                        </div>
+                        <p className="zfc-booking__pay-detail-note">{ETRANSFER.note}</p>
                       </>
                     )}
-                  </label>
-                </div>
 
-                <div className="zfc-booking__summary">
-                  <div className="zfc-booking__summary-row">
-                    <span className="zfc-booking__summary-label">Service</span>
-                    <span className="zfc-booking__summary-value">{booking.service?.name}</span>
+                    {paymentMethod === "card" && (
+                      <>
+                        <div className="zfc-booking__pay-detail-row">
+                          <span className="zfc-booking__pay-detail-label">Call to Pay</span>
+                          <span className="zfc-booking__pay-detail-value zfc-booking__pay-detail-value--mono">{CARD_INFO.phone}</span>
+                        </div>
+                        <p className="zfc-booking__pay-detail-note">{CARD_INFO.note}</p>
+                      </>
+                    )}
+
+                    {paymentMethod === "paypal" && (
+                      <>
+                        <div className="zfc-booking__pay-detail-row">
+                          <span className="zfc-booking__pay-detail-label">PayPal Email</span>
+                          <span className="zfc-booking__pay-detail-value zfc-booking__pay-detail-value--mono">{PAYPAL_INFO.email}</span>
+                        </div>
+                        <p className="zfc-booking__pay-detail-note">{PAYPAL_INFO.note}</p>
+                      </>
+                    )}
+
+                    {paymentMethod === "wire" && (
+                      <>
+                        <div className="zfc-booking__pay-detail-row">
+                          <span className="zfc-booking__pay-detail-label">Bank Name</span>
+                          <span className="zfc-booking__pay-detail-value">{WIRE_INFO.bankName}</span>
+                        </div>
+                        <div className="zfc-booking__pay-detail-row">
+                          <span className="zfc-booking__pay-detail-label">Account Holder</span>
+                          <span className="zfc-booking__pay-detail-value">{WIRE_INFO.accountName}</span>
+                        </div>
+                        <div className="zfc-booking__pay-detail-row">
+                          <span className="zfc-booking__pay-detail-label">Account Number</span>
+                          <span className="zfc-booking__pay-detail-value zfc-booking__pay-detail-value--mono">{WIRE_INFO.accountNumber}</span>
+                        </div>
+                        <div className="zfc-booking__pay-detail-row">
+                          <span className="zfc-booking__pay-detail-label">Transit / Routing No.</span>
+                          <span className="zfc-booking__pay-detail-value zfc-booking__pay-detail-value--mono">{WIRE_INFO.transitNumber}</span>
+                        </div>
+                        <div className="zfc-booking__pay-detail-row">
+                          <span className="zfc-booking__pay-detail-label">SWIFT / BIC</span>
+                          <span className="zfc-booking__pay-detail-value zfc-booking__pay-detail-value--mono">{WIRE_INFO.swift}</span>
+                        </div>
+                        <div className="zfc-booking__pay-detail-row">
+                          <span className="zfc-booking__pay-detail-label">Bank Address</span>
+                          <span className="zfc-booking__pay-detail-value">{WIRE_INFO.bankAddress}</span>
+                        </div>
+                        <p className="zfc-booking__pay-detail-note">{WIRE_INFO.note}</p>
+                      </>
+                    )}
                   </div>
-                  <div className="zfc-booking__summary-row">
-                    <span className="zfc-booking__summary-label">Date &amp; Time</span>
-                    <span className="zfc-booking__summary-value">
-                      {booking.date ? formatDate(booking.date) : ""}, {booking.time}
-                    </span>
-                  </div>
-                  <div className="zfc-booking__summary-row zfc-booking__summary-row--total">
-                    <span className="zfc-booking__summary-label">Total to Pay</span>
-                    <span className="zfc-booking__summary-price">${booking.service?.price.toFixed(2)}</span>
-                  </div>
-                </div>
+                )}
+
+                {paymentMethod && (
+                  <>
+                    <div className="zfc-booking__form-field">
+                      <label className="zfc-booking__form-label" htmlFor="receipt-upload">
+                        Upload Payment Confirmation
+                      </label>
+                      <label
+                        htmlFor="receipt-upload"
+                        className={`zfc-booking__upload${receiptFile ? " zfc-booking__upload--filled" : ""}`}
+                      >
+                        <input
+                          id="receipt-upload"
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,application/pdf"
+                          className="zfc-booking__upload-input"
+                          onChange={(e) => setReceiptFile(e.target.files?.[0] ?? null)}
+                        />
+                        {receiptFile ? (
+                          <>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                              <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span className="zfc-booking__upload-name">{receiptFile.name}</span>
+                            <span className="zfc-booking__upload-change">Change</span>
+                          </>
+                        ) : (
+                          <>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                              <polyline points="17 8 12 3 7 8"/>
+                              <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            <span className="zfc-booking__upload-text">Click to upload a screenshot or PDF of your payment confirmation</span>
+                            <span className="zfc-booking__upload-hint">JPEG, PNG, WebP or PDF · max 4 MB</span>
+                          </>
+                        )}
+                      </label>
+                    </div>
+
+                    <div className="zfc-booking__summary">
+                      <div className="zfc-booking__summary-row">
+                        <span className="zfc-booking__summary-label">Service</span>
+                        <span className="zfc-booking__summary-value">{booking.service?.name}</span>
+                      </div>
+                      <div className="zfc-booking__summary-row">
+                        <span className="zfc-booking__summary-label">Date &amp; Time</span>
+                        <span className="zfc-booking__summary-value">
+                          {booking.date ? formatDate(booking.date) : ""}, {booking.time}
+                        </span>
+                      </div>
+                      <div className="zfc-booking__summary-row zfc-booking__summary-row--total">
+                        <span className="zfc-booking__summary-label">Total to Pay</span>
+                        <span className="zfc-booking__summary-price">${booking.service?.price.toFixed(2)}</span>
+                      </div>
+                    </div>
+                  </>
+                )}
 
                 {submitState === "error" && (
                   <p className="zfc-booking__error">{submitError || "Something went wrong. Please try again."}</p>
@@ -596,9 +707,9 @@ export default function BookingWizard() {
                   <button
                     type="submit"
                     className="zfc-booking__btn-next"
-                    disabled={!receiptFile || submitState === "loading"}
+                    disabled={!paymentMethod || !receiptFile || submitState === "loading"}
                   >
-                    {submitState === "loading" ? "Submitting…" : "Submit Receipt & Book"}
+                    {submitState === "loading" ? "Submitting…" : "Submit Payment & Book"}
                   </button>
                 </div>
               </form>

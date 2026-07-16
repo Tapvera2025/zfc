@@ -26,6 +26,7 @@ const FORM_LABELS: Record<string, string> = {
   time: "Time",
   firstName: "First Name",
   lastName: "Last Name",
+  paymentMethod: "Payment Method",
   receiptUrl: "Payment Receipt",
   paymentStatus: "Payment Status",
   paymentReviewedAt: "Payment Reviewed At",
@@ -220,6 +221,7 @@ export async function sendPaymentDecisionEmail(
               ${detailRow("Date", data.date)}
               ${detailRow("Time", data.time)}
               ${detailRow("Fee", data.servicePrice != null ? `$${Number(data.servicePrice).toFixed(2)}` : "")}
+              ${detailRow("Payment Method", data.paymentMethod)}
               ${detailRow("Payment Status", approved ? "Approved" : "Declined")}
             </table>
           </td>

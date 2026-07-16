@@ -329,9 +329,16 @@ export default function SubmissionsPage() {
                             <div className="flex flex-wrap items-center gap-3 px-4 py-3 border-b border-zinc-100">
                               <div className="flex flex-col">
                                 <p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">Payment Verification</p>
-                                <span className={`mt-1 w-fit rounded-full px-2.5 py-0.5 text-xs font-semibold ${PAYMENT_COLORS[(sub.data.paymentStatus as PaymentStatus) ?? "pending"] ?? "bg-zinc-100 text-zinc-600"}`}>
-                                  {PAYMENT_LABELS[(sub.data.paymentStatus as PaymentStatus) ?? "pending"] ?? "Unknown"}
-                                </span>
+                                <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                                  <span className={`w-fit rounded-full px-2.5 py-0.5 text-xs font-semibold ${PAYMENT_COLORS[(sub.data.paymentStatus as PaymentStatus) ?? "pending"] ?? "bg-zinc-100 text-zinc-600"}`}>
+                                    {PAYMENT_LABELS[(sub.data.paymentStatus as PaymentStatus) ?? "pending"] ?? "Unknown"}
+                                  </span>
+                                  {typeof sub.data.paymentMethod === "string" && sub.data.paymentMethod && (
+                                    <span className="w-fit rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-semibold text-zinc-600">
+                                      via {sub.data.paymentMethod}
+                                    </span>
+                                  )}
+                                </div>
                               </div>
                               <a
                                 href={String(sub.data.receiptUrl)}
