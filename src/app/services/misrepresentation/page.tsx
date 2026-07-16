@@ -10,9 +10,9 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 
 export const metadata: Metadata = {
-  title: "Misrepresentation – ZF Canada Immigration Consultants",
+  title: "Misrepresentation in Canada | Immigration Help | ZF Canada",
   description:
-    "Facing a misrepresentation finding in Canada? ZF Canada's RCIC-IRB consultants can help you understand your options, respond to allegations, and rebuild your case.",
+    "Facing a misrepresentation issue in Canada? Get trusted legal guidance to protect your immigration status and explore your options.",
 };
 
 

@@ -10,9 +10,9 @@ import Footer from "@/components/home/Footer";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Temporary Residence – ZF Canada Immigration Consultants",
+  title: "Temporary Residence Canada | Visa & Permit Support",
   description:
-    "ZF Canada assists with all temporary residence applications including visitor visas, study permits, and work permits. Expert RCIC-IRB guidance for a smooth process.",
+    "Apply for temporary residence in Canada with expert guidance for visitor visas, work permits, and study permits.",
 };
 
 

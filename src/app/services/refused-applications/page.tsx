@@ -10,9 +10,9 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 
 export const metadata: Metadata = {
-  title: "Refused Applications – ZF Canada Immigration Consultants",
+  title: "Refused & Denied Applications Canada | Reapply Now | ZF Canada",
   description:
-    "ZF Canada helps clients reapply and appeal refused immigration applications. Expert guidance from a Regulated Canadian Immigration Consultant (RCIC-IRB).",
+    "Visa refused in Canada? ZF Canada provides professional guidance for refused applications, reconsideration, appeals, and stronger reapplications.",
 };
 
 const refusedApplicationCopy = [

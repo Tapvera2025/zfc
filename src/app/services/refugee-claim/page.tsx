@@ -10,9 +10,9 @@ import Footer from "@/components/home/Footer";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Refugee Claim Application – ZF Canada Immigration Consultants",
+  title: "Refugee Claim Applications – Legal Help | ZF Canada",
   description:
-    "ZF Canada provides expert assistance with refugee claim applications in Canada. Our RCIC-IRB consultants help you navigate the refugee determination process with confidence.",
+    "Get trusted legal support for your refugee claim or appeal in Canada. Receive professional guidance throughout the immigration process.",
 };
 
 

@@ -2,8 +2,8 @@ import "./blog.css";
 import "../services/services.css";
 
 export const metadata = {
-  title: "Blog | ZF Canada",
-  description: "Immigration insights, tips and guides from ZF Canada.",
+  title: "ZF Canada Blog | Immigration News & Tips",
+  description: "Read the ZF Canada Blog for the latest immigration news, visa updates, expert tips, and practical guidance for moving to Canada.",
 };
 
 export default function BlogLayout({ children }: { children: React.ReactNode }) {

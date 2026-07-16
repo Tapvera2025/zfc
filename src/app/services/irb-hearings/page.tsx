@@ -9,9 +9,9 @@ import Footer from "@/components/home/Footer";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "IRB – Hearing & Appeals – ZF Canada Immigration Consultants",
+  title: "IRB Hearings & Appeals Canada | Legal Support | ZF Canada",
   description:
-    "ZF Canada's RCIC-IRB consultants are authorized to represent clients at Immigration and Refugee Board hearings and appeals, including the IAD, RPD, RAD, and ID.",
+    "Get trusted legal support for IRB hearings and appeals in Canada. Receive professional guidance throughout your immigration case.",
 };
 
 

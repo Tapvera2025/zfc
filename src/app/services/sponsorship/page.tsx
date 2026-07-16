@@ -10,9 +10,9 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 
 export const metadata: Metadata = {
-  title: "Sponsorship – ZF Canada Immigration Consultants",
+  title: "Family Sponsorship Canada | Sponsoring Spouse to Canada",
   description:
-    "ZF Canada assists Canadian citizens and permanent residents in sponsoring their family members for permanent residence. Expert sponsorship guidance from RCIC-IRB consultants.",
+    "Reunite with your loved ones through Family Sponsorship Canada. Get expert guidance for a smooth and successful sponsorship application.",
 };
 
 

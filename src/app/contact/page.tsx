@@ -6,9 +6,9 @@ import Footer from "@/components/home/Footer";
 import ScrollToHash from "@/components/ScrollToHash";
 
 export const metadata: Metadata = {
-  title: "Contact Us – ZF Canada Immigration Consultants",
+  title: "Contact Us - ZFCanada",
   description:
-    "Get in touch with ZF Canada's Regulated Canadian Immigration Consultants. Book a consultation or reach us by phone, email, or visit our Mississauga office.",
+    "Contact ZF Canada for trusted immigration advice. Speak with our experienced consultants for personalized guidance and immigration support.",
 };
 
 export default function ContactPage() {

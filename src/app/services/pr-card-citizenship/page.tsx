@@ -10,9 +10,9 @@ import Footer from "@/components/home/Footer";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "PR Card / Citizenship – ZF Canada Immigration Consultants",
+  title: "PR Card Renewal & Canadian Citizenship Support | ZF Canada",
   description:
-    "ZF Canada assists permanent residents with PR card renewals, residency obligation appeals, and citizenship applications. Expert help from RCIC-IRB consultants.",
+    "Receive expert guidance for PR card renewal and Canadian citizenship applications, from eligibility checks to document preparation and submission.",
 };
 
 

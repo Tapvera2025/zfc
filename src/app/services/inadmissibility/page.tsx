@@ -10,9 +10,9 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 
 export const metadata: Metadata = {
-  title: "Inadmissibility – ZF Canada Immigration Consultants",
+  title: "Inadmissibility - Immigration Made Easy | ZF Canada",
   description:
-    "ZF Canada helps clients overcome inadmissibility to Canada caused by criminality, health issues, or misrepresentation. Expert RCIC-IRB guidance for complex cases.",
+    "Professional Inadmissibility Consultation in Canada. Overcome immigration issues with expert legal support and solutions.",
 };
 
 

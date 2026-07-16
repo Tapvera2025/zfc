@@ -9,9 +9,9 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 
 export const metadata: Metadata = {
-  title: "Humanitarian & Compassionate – ZF Canada Immigration Consultants",
+  title: "Humanitarian and Compassionate (H&C) Applications Canada",
   description:
-    "ZF Canada guides clients through Humanitarian & Compassionate applications, helping those with exceptional circumstances obtain permanent residence in Canada.",
+    "Get professional help with Humanitarian and Compassionate applications in Canada. ZF Canada supports strong, well-prepared H&C submissions.",
 };
 
 const humanitarianKeyPoints = [

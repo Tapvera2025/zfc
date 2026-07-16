@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./about.css";
 
 export const metadata: Metadata = {
-  title: "About Us – ZF Canada Immigration Consultants",
+  title: "About Us | ZF Canada",
   description:
-    "Learn about ZF Canada — a Regulated Canadian Immigration Consultant (RCIC-IRB) serving clients since 1992 from Mississauga, Ontario.",
+    "Learn about ZF Canada’s licensed immigration consultants, trusted guidance, and professional services for visas, permits, permanent residence, and appeals.",
 };
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {

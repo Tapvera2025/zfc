@@ -7,9 +7,9 @@ import Footer from "@/components/home/Footer";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Permanent Residency – ZF Canada Immigration Consultants",
+  title: "Permanent Residency Canada | PR Consultant Canada",
   description:
-    "ZF Canada guides clients through Express Entry, PNP, and other permanent residency pathways. Expert RCIC-IRB consultants helping you make Canada your permanent home.",
+    "Get professional help from a trusted PR consultant in Canada for your permanent residency application and immigration pathway.",
 };
 
 
