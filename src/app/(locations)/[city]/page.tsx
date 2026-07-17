@@ -42,10 +42,11 @@ export async function generateMetadata(
     title,
     description,
     alternates: { canonical },
-    robots: {
-      index: !location.seo.noindex,
-      follow: !location.seo.nofollow,
-    },
+    // TEMP: sitewide noindex,nofollow while the site is still being finished
+    // — overrides the per-location admin toggle below. Revert to the
+    // commented-out line once ready to go live and be indexed.
+    robots: { index: false, follow: false },
+    // robots: { index: !location.seo.noindex, follow: !location.seo.nofollow },
     openGraph: {
       title: location.seo.ogTitle || title,
       description: location.seo.ogDescription || description,

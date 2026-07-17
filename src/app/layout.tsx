@@ -26,6 +26,13 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  // TEMP: sitewide noindex,nofollow while the site is still being finished.
+  // Any page/layout below that doesn't set its own `robots` field inherits
+  // this. Remove once ready to go live and be indexed.
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export const viewport: Viewport = {
