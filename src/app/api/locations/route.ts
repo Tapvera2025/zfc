@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     const location = await createLocation({
       city:                 city.trim(),
       regionLabel:          regionLabel?.trim() || `${city.trim()}, Ontario`,
-      heroHeading:          heroHeading?.trim() || `Immigration Consultants Serving ${city.trim()}`,
+      heroHeading:          heroHeading?.trim() || `Immigration Consultant ${city.trim()}`,
       introBody,
       mapQuery:             mapQuery?.trim() || `${regionLabel?.trim() || `${city.trim()}, Ontario`}, Canada`,
       faqHeading:           faqHeading?.trim() || "Frequently Asked Questions",

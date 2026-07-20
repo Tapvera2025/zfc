@@ -288,7 +288,7 @@ export function LocationEditor({ locationId }: { locationId?: string }) {
       ...f,
       city: val,
       regionLabel: regionLocked.current ? f.regionLabel : (val ? `${val}, Ontario` : ""),
-      heroHeading: heroHeadingLocked.current ? f.heroHeading : (val ? `Immigration Consultants Serving ${val}` : ""),
+      heroHeading: heroHeadingLocked.current ? f.heroHeading : (val ? `Immigration Consultant ${val}` : ""),
       mapQuery:    mapQueryLocked.current    ? f.mapQuery    : (val ? `${val}, Ontario, Canada` : ""),
       seo: {
         ...f.seo,
@@ -531,7 +531,7 @@ export function LocationEditor({ locationId }: { locationId?: string }) {
                       heroHeadingLocked.current = true;
                       setField("heroHeading", e.target.value);
                     }}
-                    placeholder="Immigration Consultants Serving Toronto"
+                    placeholder="Immigration Consultant Toronto"
                     className={inputClass}
                   />
                 </Field>
