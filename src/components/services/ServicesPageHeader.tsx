@@ -25,6 +25,7 @@ const navLinks = [
       { label: "Permanent Residency",         href: "/services/permanent-residency" },
     ],
   },
+  { label: "Locations",       href: "/locations" },
   { label: "Blog",            href: "/blog" },
   { label: "Our Client",      href: "/our-client" },
   { label: "Free Assessment", href: "/free-assessment" },

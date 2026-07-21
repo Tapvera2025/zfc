@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Permanent Residency Canada | PR Consultant Canada",
   description:
     "Get professional help from a trusted PR consultant in Canada for your permanent residency application and immigration pathway.",
+  alternates: { canonical: "/services/permanent-residency" },
 };
 
 

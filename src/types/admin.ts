@@ -7,11 +7,28 @@ export interface BlogSEO {
   metaDescription: string;
   canonicalUrl: string;
   keywords: string[];
+  // Secondary/supporting keywords — the field above (`keywords`) doubles as
+  // this list. `focusKeyword` is the single primary keyword the post targets,
+  // used by the Keyword Optimization SEO check (placement in title/H1/first
+  // & last paragraph/one H2/meta description/URL).
+  focusKeyword: string;
   ogTitle: string;
   ogDescription: string;
   ogImage: string | null;
   noindex: boolean;
   nofollow: boolean;
+}
+
+// Real (not simulated) Core Web Vitals lab data from Google PageSpeed
+// Insights, fetched on-demand for published posts (see src/lib/pagespeed.ts
+// and POST /api/blog/[id]/pagespeed) — null until the publisher runs the
+// check at least once.
+export interface CoreWebVitalsData {
+  lcp: number | null;              // Largest Contentful Paint, seconds
+  cls: number | null;              // Cumulative Layout Shift, unitless
+  inp: number | null;              // Interaction to Next Paint (or TBT fallback), ms
+  performanceScore: number | null; // Lighthouse performance score, 0-100
+  checkedAt: string;
 }
 
 export interface BlogPost {
@@ -29,6 +46,7 @@ export interface BlogPost {
   views: number;
   seoScore: number;
   seo: BlogSEO;
+  coreWebVitals: CoreWebVitalsData | null;
   createdAt: string;
   updatedAt: string;
   publishedAt: string | null;
@@ -72,6 +90,32 @@ export interface Location {
   createdAt: string;
   updatedAt: string;
   publishedAt: string | null;
+}
+
+// ─── Redirects ────────────────────────────────────────────────────────────────
+// Replaces the WordPress "Redirection" plugin: old URLs from the previous
+// WordPress site (e.g. /misrepresentation/) get mapped to their equivalent
+// page on this site (e.g. /services/refused-applications) so search engines
+// don't keep sending traffic — and their existing rankings/link equity — to
+// a 404. See src/proxy.ts for where these actually get applied.
+
+export type RedirectType = "301" | "302";
+export type RedirectStatus = "active" | "inactive";
+
+export interface RedirectRule {
+  id: string;
+  /** Normalized incoming path, e.g. "/misrepresentation" — see normalizePath() in redirect-store.ts */
+  fromPath: string;
+  /** Destination — an internal path ("/services/refused-applications") or a full external URL */
+  toPath: string;
+  /** 301 = permanent (default, matches the old WP plugin's behavior — search engines transfer ranking to the new URL). 302 = temporary. */
+  type: RedirectType;
+  status: RedirectStatus;
+  notes: string;
+  hitCount: number;
+  lastHitAt: string | null;
+  createdAt: string;
+  updatedAt: string;
 }
 
 // ─── Form Submissions ─────────────────────────────────────────────────────────

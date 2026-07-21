@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy - ZF Canada Immigration Consultants",
   description:
     "Read the ZF Canada privacy policy, including how personal data is collected, used, shared, retained, and protected.",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyLayout({

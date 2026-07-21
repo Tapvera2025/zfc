@@ -1,40 +1,76 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import { useParams } from "next/navigation";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ServicesPageHeader from "@/components/services/ServicesPageHeader";
 import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 import MixedHeadingText from "@/components/common/MixedHeadingText";
+import { siteConfig } from "@/config/site";
+import { estimateReadingTimeFromHtml } from "@/lib/seo-score";
+import { getPostBySlug, listPosts } from "@/lib/blog-store";
+import type { BlogPost } from "@/types/admin";
 
 const FALLBACK_IMG = "/assets/blog-featured.webp";
 
-type BlogPost = {
-  id: string;
-  title: string;
-  slug: string;
-  author: string;
-  excerpt: string;
-  content: string;
-  featuredImage: string | null;
-  featuredImageAlt: string;
-  category: string;
-  tags: string[];
-  views: number;
-  publishedAt: string | null;
-  createdAt: string;
-};
+// Always render fresh from the database. The blog admin doesn't call
+// revalidatePath() on save/publish/delete (unlike the locations editor), so
+// any ISR/route caching here would mean edits silently not showing up on
+// the live site until the cache expires. This matches the previous
+// client-fetched behavior exactly (fresh on every request) while finally
+// giving this route real server-rendered metadata — see generateMetadata
+// below, which is the whole reason this page moved from a client component
+// to a server component: a client component can't export generateMetadata,
+// which meant per-post title/description/canonical/robots (including the
+// noindex/nofollow admin toggle) never actually reached the page's <head>.
+export const dynamic = "force-dynamic";
 
-type SidebarPost = {
-  id: string;
-  title: string;
-  slug: string;
-  featuredImage: string | null;
-  publishedAt: string | null;
-  createdAt: string;
-};
+type Params = { slug: string };
+
+async function loadPost(slug: string): Promise<BlogPost | null> {
+  const post = await getPostBySlug(slug);
+  if (!post || post.status !== "published") return null;
+  return post;
+}
+
+export async function generateMetadata(
+  { params }: { params: Promise<Params> }
+): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await loadPost(slug);
+  if (!post) return {};
+
+  const title = post.seo.metaTitle || post.title;
+  const description = post.seo.metaDescription || post.excerpt;
+  const canonical = post.seo.canonicalUrl || `${siteConfig.siteUrl}/blog/${post.slug}`;
+  const ogImage = post.seo.ogImage || post.featuredImage || undefined;
+
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    // TEMP: sitewide noindex,nofollow while the site is still being
+    // finished — same override the location pages use, overriding the
+    // per-post admin toggle below. Revert to the commented-out line (which
+    // makes the noindex/nofollow checkboxes in the blog editor take real
+    // effect) once ready to go live and be indexed.
+    robots: { index: false, follow: false },
+    // robots: { index: !post.seo.noindex, follow: !post.seo.nofollow },
+    openGraph: {
+      title: post.seo.ogTitle || title,
+      description: post.seo.ogDescription || description,
+      url: canonical,
+      siteName: "ZF Canada Immigration Consultants",
+      type: "article",
+      ...(ogImage ? { images: [{ url: ogImage }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.seo.ogTitle || title,
+      description: post.seo.ogDescription || description,
+      ...(ogImage ? { images: [ogImage] } : {}),
+    },
+  };
+}
 
 function formatDate(iso: string | null) {
   if (!iso) return "";
@@ -65,53 +101,60 @@ function PersonIcon() {
   );
 }
 
-export default function BlogPostPage() {
-  const params = useParams();
-  const slug = params.slug as string;
+function ClockIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </svg>
+  );
+}
 
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [recentPosts, setRecentPosts] = useState<SidebarPost[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
+// Article + Breadcrumb structured data, now built and inlined server-side
+// (previously injected client-side after the post loaded — this is the
+// correct, crawler-independent version of the same script tag). No
+// FAQPage schema — blog posts don't have structured Q&A pairs the way
+// location pages do, and fabricating one from freeform content risks
+// invalid structured data.
+function buildJsonLd(post: BlogPost) {
+  const canonical = post.seo.canonicalUrl || `${siteConfig.siteUrl}/blog/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: post.title,
+        description: post.excerpt || undefined,
+        image: post.featuredImage ? [post.featuredImage] : undefined,
+        author: { "@type": "Person", name: post.author },
+        publisher: { "@type": "Organization", name: "ZF Canada Immigration Consultants" },
+        datePublished: post.publishedAt ?? post.createdAt,
+        dateModified: post.updatedAt || post.publishedAt || post.createdAt,
+        mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+        articleSection: post.category || undefined,
+        keywords: post.tags.length ? post.tags.join(", ") : undefined,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${siteConfig.siteUrl}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: canonical },
+        ],
+      },
+    ],
+  };
+}
 
-  useEffect(() => {
-    if (!slug) return;
+export default async function BlogPostPage({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
+  const post = await loadPost(slug);
 
-    async function load() {
-      setLoading(true);
-      try {
-        const res = await fetch(`/api/blog/slug/${slug}`);
-        if (!res.ok) {
-          setNotFound(true);
-          setLoading(false);
-          return;
-        }
-        const json = await res.json();
-        if (!json.success) {
-          setNotFound(true);
-          setLoading(false);
-          return;
-        }
-        setPost(json.data.post);
-      } catch {
-        setNotFound(true);
-      }
-      setLoading(false);
-    }
-
-    load();
-
-    fetch("/api/blog?status=published&limit=4")
-      .then((r) => r.json())
-      .then((j) => {
-        if (j.success) {
-          setRecentPosts(
-            j.data.posts.filter((p: SidebarPost) => p.slug !== slug).slice(0, 4)
-          );
-        }
-      })
-      .catch(() => {});
-  }, [slug]);
+  const recentPosts = post
+    ? (await listPosts({ status: "published", limit: 5, sort: "newest" })).posts
+        .filter((p) => p.slug !== slug)
+        .slice(0, 4)
+    : [];
 
   return (
     <div className="zfc-services-page">
@@ -144,9 +187,7 @@ export default function BlogPostPage() {
         </section>
       </div>
 
-      {loading ? (
-        <div className="blog-single-loading">Loading article…</div>
-      ) : notFound ? (
+      {!post ? (
         <div className="blog-single-notfound">
           <p style={{ fontSize: "3rem" }}>📄</p>
           <p style={{ marginTop: "12px", fontWeight: 600, color: "#555" }}>Article not found</p>
@@ -154,8 +195,14 @@ export default function BlogPostPage() {
             ← Back to Blog
           </Link>
         </div>
-      ) : post ? (
+      ) : (
         <div className="blog-single-layout">
+          {/* eslint-disable-next-line @next/next/no-script-in-document -- structured data must be inline */}
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(post)) }}
+          />
+
           <article className="blog-single-article">
             {post.featuredImage && (
               <div className="blog-single-featured-img">
@@ -175,6 +222,9 @@ export default function BlogPostPage() {
               </span>
               <span className="blog-single-meta-item">
                 <CalendarIcon /> {formatDate(post.publishedAt ?? post.createdAt)}
+              </span>
+              <span className="blog-single-meta-item">
+                <ClockIcon /> {estimateReadingTimeFromHtml(post.content)} min read
               </span>
             </div>
 
@@ -240,7 +290,7 @@ export default function BlogPostPage() {
             )}
           </aside>
         </div>
-      ) : null}
+      )}
 
       <FAQSection />
       <Footer />

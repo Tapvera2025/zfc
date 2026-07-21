@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Temporary Residence Canada | Visa & Permit Support",
   description:
     "Apply for temporary residence in Canada with expert guidance for visitor visas, work permits, and study permits.",
+  alternates: { canonical: "/services/temporary-residence" },
 };
 
 

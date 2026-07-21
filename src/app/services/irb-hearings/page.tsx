@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "IRB Hearings & Appeals Canada | Legal Support | ZF Canada",
   description:
     "Get trusted legal support for IRB hearings and appeals in Canada. Receive professional guidance throughout your immigration case.",
+  alternates: { canonical: "/services/irb-hearings" },
 };
 
 

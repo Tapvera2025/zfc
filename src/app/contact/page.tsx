@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Contact Us - ZFCanada",
   description:
     "Contact ZF Canada for trusted immigration advice. Speak with our experienced consultants for personalized guidance and immigration support.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

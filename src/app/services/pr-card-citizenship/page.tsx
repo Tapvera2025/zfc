@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "PR Card Renewal & Canadian Citizenship Support | ZF Canada",
   description:
     "Receive expert guidance for PR card renewal and Canadian citizenship applications, from eligibility checks to document preparation and submission.",
+  alternates: { canonical: "/services/pr-card-citizenship" },
 };
 
 

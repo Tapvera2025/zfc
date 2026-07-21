@@ -38,7 +38,7 @@ export default function LocationCityPage({ location }: { location: Location }) {
               className="zfc-location-intro__leaf"
               priority
             />
-            <h1 className="zfc-location-intro__title">{location.heroHeading}</h1>
+            <h2 className="zfc-location-intro__title">{location.heroHeading}</h2>
             <div
               className="zfc-location-intro__body"
               // Content authored via the admin rich-text editor (src/components/admin/rich-text-editor.tsx).

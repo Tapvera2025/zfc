@@ -15,11 +15,9 @@ import VideoTestimonialsSection from "@/components/home/VideoTestimonialsSection
 import BlogsSection from "@/components/home/BlogsSection";
 import ContactSection from "@/components/home/ContactSection";
 import FAQSection from "@/components/home/FAQSection";
-import ServiceAreasSection from "@/components/home/ServiceAreasSection";
 import Footer from "@/components/home/Footer";
 import { HOME_ABOUT_BODY, HOME_ABOUT_HEADING } from "@/lib/home-about-content";
 import { getPageContent } from "@/lib/page-content-store";
-import { listLocations } from "@/lib/location-store";
 
 type HomeContent = {
   hero?: { title?: string; subtitle?: string; description?: string; ctaText?: string; ctaHref?: string };
@@ -131,10 +129,7 @@ function resolveHomeCountriesHeading(heading: string | undefined) {
 }
 
 export default async function HomePage() {
-  const [cmsRaw, { locations: serviceAreaLocations }] = await Promise.all([
-    getPageContent("home"),
-    listLocations({ status: "published", limit: 500, sort: "city" }),
-  ]);
+  const cmsRaw = await getPageContent("home");
   const cms = cmsRaw as HomeContent;
   const hero = resolveHomeHero(cms?.hero);
   const about = resolveHomeAbout(cms?.about);
@@ -202,7 +197,6 @@ export default async function HomePage() {
         }}
       />
       <FAQSection />
-      <ServiceAreasSection locations={serviceAreaLocations} />
       <Footer />
     </main>
   );

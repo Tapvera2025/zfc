@@ -1,5 +1,7 @@
 import { getDb } from "./mongodb";
-import type { BlogPost, BlogStatus } from "@/types/admin";
+import type { BlogPost, BlogStatus, CoreWebVitalsData } from "@/types/admin";
+import { scoreBlogPost, type OtherPostRef } from "./seo-score";
+import { siteConfig } from "@/config/site";
 
 async function col() {
   const db = await getDb();
@@ -26,17 +28,54 @@ async function generateSlug(title: string, excludeId?: string): Promise<string> 
   return `${base}-${i}`;
 }
 
-function calcSeoScore(post: Partial<BlogPost>): number {
-  let score = 100;
-  if (!post.seo?.metaTitle)       score -= 20;
-  if (!post.seo?.metaDescription) score -= 20;
-  if (!post.seo?.ogImage)         score -= 15;
-  if (!post.seo?.canonicalUrl)    score -= 10;
-  if (!post.featuredImage)        score -= 10;
-  if (post.seo?.metaTitle && post.seo.metaTitle.length > 60)              score -= 5;
-  if (post.seo?.metaDescription && post.seo.metaDescription.length > 160) score -= 5;
-  if (post.seo?.noindex && post.status === "published")                    score -= 15;
-  return Math.max(0, score);
+// Real, 11-category weighted SEO score (see src/lib/seo-score.ts for the
+// full engine — this just adapts a post doc into its input shape and fetches
+// sibling posts for the uniqueness/orphan checks). Replaces the old flat
+// boolean-penalty formula that only looked at 6 fields.
+async function calcSeoScore(post: Partial<BlogPost>, excludeId?: string): Promise<number> {
+  const c = await col();
+  const filter = excludeId ? { id: { $ne: excludeId } } : {};
+  const others = (await c
+    .find(filter, { projection: { _id: 0, slug: 1, seo: 1, content: 1 } })
+    .limit(500)
+    .toArray()) as unknown as { slug: string; seo: BlogPost["seo"]; content: string }[];
+
+  const otherPosts: OtherPostRef[] = others.map((p) => ({
+    slug: p.slug,
+    metaTitle: p.seo?.metaTitle ?? "",
+    metaDescription: p.seo?.metaDescription ?? "",
+    contentHtml: p.content ?? "",
+  }));
+
+  const result = scoreBlogPost({
+    title: post.title ?? "",
+    slug: post.slug ?? "",
+    author: post.author ?? "",
+    excerpt: post.excerpt ?? "",
+    contentHtml: post.content ?? "",
+    featuredImage: post.featuredImage ?? null,
+    featuredImageAlt: post.featuredImageAlt ?? "",
+    category: post.category ?? "",
+    tags: post.tags ?? [],
+    status: post.status ?? "draft",
+    focusKeyword: post.seo?.focusKeyword ?? "",
+    secondaryKeywords: post.seo?.keywords ?? [],
+    seo: {
+      metaTitle: post.seo?.metaTitle ?? "",
+      metaDescription: post.seo?.metaDescription ?? "",
+      canonicalUrl: post.seo?.canonicalUrl ?? "",
+      ogTitle: post.seo?.ogTitle ?? "",
+      ogDescription: post.seo?.ogDescription ?? "",
+      ogImage: post.seo?.ogImage ?? null,
+      noindex: post.seo?.noindex ?? false,
+      nofollow: post.seo?.nofollow ?? false,
+    },
+    siteUrl: siteConfig.siteUrl,
+    otherPosts,
+    coreWebVitals: post.coreWebVitals ?? null,
+  });
+
+  return result.overall;
 }
 
 export type ListParams = {
@@ -98,22 +137,32 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | undefined>
   return (post ?? undefined) as BlogPost | undefined;
 }
 
-export type CreateInput = Omit<BlogPost, "id" | "slug" | "views" | "seoScore" | "createdAt" | "updatedAt" | "publishedAt">;
+// publishedAt is omitted from the base type then re-added as optional: callers
+// can leave it out entirely (draft) or pass an explicit value (backdating an
+// import, or a custom publish date set in the editor — see createPost/
+// updatePost below for the fallback rules when it's left unset).
+export type CreateInput = Omit<BlogPost, "id" | "slug" | "views" | "seoScore" | "coreWebVitals" | "createdAt" | "updatedAt" | "publishedAt"> & {
+  publishedAt?: string | null;
+};
 
 export async function createPost(input: CreateInput): Promise<BlogPost> {
   const c = await col();
   const now  = new Date().toISOString();
   const slug = await generateSlug(input.title);
+  const { publishedAt: publishedAtInput, ...rest } = input;
 
   const post: BlogPost = {
-    ...input,
-    id:          generateId(),
+    ...rest,
+    id:            generateId(),
     slug,
-    views:       0,
-    seoScore:    calcSeoScore(input),
-    createdAt:   now,
-    updatedAt:   now,
-    publishedAt: input.status === "published" ? now : null,
+    views:         0,
+    seoScore:      await calcSeoScore({ ...input, slug }),
+    coreWebVitals: null,
+    createdAt:     now,
+    updatedAt:     now,
+    // Explicit value (e.g. a backdated publish date set in the editor) wins.
+    // Otherwise: auto-stamp "now" the moment a post is first published.
+    publishedAt: publishedAtInput || (input.status === "published" ? now : null),
   };
 
   await c.insertOne({ ...post });
@@ -132,16 +181,22 @@ export async function updatePost(id: string, input: UpdateInput): Promise<BlogPo
     ? await generateSlug(input.title, id)
     : existing.slug;
 
-  const publishedAt =
-    input.status === "published" && !existing.publishedAt ? now : existing.publishedAt;
+  // Same precedence as createPost: an explicit publishedAt (user edited the
+  // date in the editor) always wins. Otherwise keep the existing value, or
+  // auto-stamp "now" the first time a draft flips to published.
+  const publishedAt = input.publishedAt
+    ? input.publishedAt
+    : input.status === "published" && !existing.publishedAt
+      ? now
+      : existing.publishedAt;
+
+  const merged = { ...existing, ...input, slug };
 
   const updated: BlogPost = {
-    ...existing,
-    ...input,
-    slug,
+    ...merged,
     publishedAt,
     updatedAt: now,
-    seoScore:  calcSeoScore({ ...existing, ...input }),
+    seoScore:  await calcSeoScore(merged, id),
   };
 
   await c.updateOne({ id }, { $set: updated });
@@ -152,6 +207,17 @@ export async function deletePost(id: string): Promise<boolean> {
   const c      = await col();
   const result = await c.deleteOne({ id });
   return result.deletedCount > 0;
+}
+
+/** Persists a fresh Core Web Vitals reading from Google PageSpeed Insights
+ *  (see src/lib/pagespeed.ts + POST /api/blog/[id]/pagespeed). Deliberately
+ *  a narrow $set rather than routing through updatePost() — this shouldn't
+ *  bump updatedAt/slug or trigger a full re-score cascade on its own; the
+ *  new coreWebVitals value simply feeds into the Technical SEO check next
+ *  time the score is computed. */
+export async function updateCoreWebVitals(id: string, data: CoreWebVitalsData): Promise<void> {
+  const c = await col();
+  await c.updateOne({ id }, { $set: { coreWebVitals: data } });
 }
 
 export async function getStats() {

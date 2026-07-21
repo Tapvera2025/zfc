@@ -103,7 +103,7 @@ export function ImageUpload({ value, onChange, folder = "blog", aspectHint }: Pr
           onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
           onDragLeave={() => setDragging(false)}
           onDrop={handleDrop}
-          className={`flex flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed py-8 text-sm transition select-none ${
+          className={`flex flex-col items-center justify-center gap-2.5 rounded-md border-2 border-dashed px-4 py-8 text-center text-sm transition select-none ${
             uploading
               ? "cursor-wait border-zinc-200 bg-zinc-50"
               : dragging
@@ -123,7 +123,7 @@ export function ImageUpload({ value, onChange, folder = "blog", aspectHint }: Pr
                   d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
               <span className="text-zinc-500">Click to upload or drag &amp; drop</span>
-              <span className="text-xs text-zinc-400">
+              <span className="text-xs leading-relaxed text-zinc-400">
                 JPEG, PNG, WebP, GIF · max 4 MB{aspectHint ? ` · ${aspectHint}` : ""}
               </span>
             </>

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Humanitarian and Compassionate (H&C) Applications Canada",
   description:
     "Get professional help with Humanitarian and Compassionate applications in Canada. ZF Canada supports strong, well-prepared H&C submissions.",
+  alternates: { canonical: "/services/humanitarian-compassionate" },
 };
 
 const humanitarianKeyPoints = [

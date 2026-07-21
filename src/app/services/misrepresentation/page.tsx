@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Misrepresentation in Canada | Immigration Help | ZF Canada",
   description:
     "Facing a misrepresentation issue in Canada? Get trusted legal guidance to protect your immigration status and explore your options.",
+  alternates: { canonical: "/services/misrepresentation" },
 };
 
 

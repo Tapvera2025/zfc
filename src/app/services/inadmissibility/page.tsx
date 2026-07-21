@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Inadmissibility - Immigration Made Easy | ZF Canada",
   description:
     "Professional Inadmissibility Consultation in Canada. Overcome immigration issues with expert legal support and solutions.",
+  alternates: { canonical: "/services/inadmissibility" },
 };
 
 

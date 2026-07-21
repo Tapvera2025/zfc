@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
 
     const { title, author, excerpt, content, featuredImage, featuredImageAlt,
-            category, tags, status, seo } = body;
+            category, tags, status, publishedAt, seo } = body;
 
     if (!title?.trim())   return NextResponse.json({ success: false, message: "Title is required" },   { status: 400 });
     if (!author?.trim())  return NextResponse.json({ success: false, message: "Author is required" },  { status: 400 });
@@ -38,11 +38,13 @@ export async function POST(req: NextRequest) {
       category:         category?.trim() || "General",
       tags:             Array.isArray(tags) ? tags : [],
       status:           status ?? "draft",
+      publishedAt:      publishedAt ?? null,
       seo: {
         metaTitle:       seo?.metaTitle       ?? "",
         metaDescription: seo?.metaDescription ?? "",
         canonicalUrl:    seo?.canonicalUrl    ?? "",
         keywords:        Array.isArray(seo?.keywords) ? seo.keywords : [],
+        focusKeyword:    seo?.focusKeyword    ?? "",
         ogTitle:         seo?.ogTitle         ?? "",
         ogDescription:   seo?.ogDescription   ?? "",
         ogImage:         seo?.ogImage         ?? null,

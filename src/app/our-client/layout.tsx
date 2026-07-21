@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Our Client – ZF Canada Immigration Consultants",
   description:
     "ZF Canada serves all types of prospective immigrants to Canada including skilled workers, students, refugees, entrepreneurs and businesses.",
+  alternates: { canonical: "/our-client" },
 };
 
 export default function OurClientLayout({ children }: { children: React.ReactNode }) {

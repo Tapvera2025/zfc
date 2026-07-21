@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Refused & Denied Applications Canada | Reapply Now | ZF Canada",
   description:
     "Visa refused in Canada? ZF Canada provides professional guidance for refused applications, reconsideration, appeals, and stronger reapplications.",
+  alternates: { canonical: "/services/refused-applications" },
 };
 
 const refusedApplicationCopy = [

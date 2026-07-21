@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Refugee Claim Applications – Legal Help | ZF Canada",
   description:
     "Get trusted legal support for your refugee claim or appeal in Canada. Receive professional guidance throughout the immigration process.",
+  alternates: { canonical: "/services/refugee-claim" },
 };
 
 

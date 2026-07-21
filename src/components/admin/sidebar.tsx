@@ -10,12 +10,14 @@ import {
   SubmissionsIcon,
   MailIcon,
   BellIcon,
+  RedirectIcon,
 } from "@/components/admin/icons";
 
 const navItems = [
   { label: "Dashboard",           href: "/admin",              icon: DashboardIcon,   exact: true  },
   { label: "Blog",                href: "/admin/blog",         icon: BlogIcon,        exact: false },
   { label: "Locations",           href: "/admin/locations",    icon: LocationPinIcon, exact: false },
+  { label: "Redirects",           href: "/admin/redirects",    icon: RedirectIcon,    exact: false },
   { label: "Form Submissions",    href: "/admin/submissions",  icon: SubmissionsIcon, exact: false },
   { label: "FAQ Inquiries",       href: "/admin/faq-inquiry",  icon: MailIcon,        exact: false },
   { label: "Newsletter",          href: "/admin/newsletter",   icon: BellIcon,        exact: false },

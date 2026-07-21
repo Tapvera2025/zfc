@@ -8,6 +8,7 @@ import Footer from "@/components/home/Footer";
 export const metadata: Metadata = {
   title: "Our Services – ZF Canada Immigration Consultants",
   description: "Explore ZF Canada immigration services including Refused Applications, Sponsorship, Refugee Claims, IRB Hearings, Permanent Residency, and more.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {

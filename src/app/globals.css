@@ -176,6 +176,42 @@ textarea {
   color: #7f1d1d;
 }
 
+html,
+body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 21, 53, 0.38) transparent;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: rgba(11, 21, 53, 0.34);
+  background-clip: content-box;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: rgba(204, 31, 31, 0.62);
+  background-clip: content-box;
+}
+
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 /* Admin layout helpers */
 .admin-scrollbar::-webkit-scrollbar {
   width: 4px;

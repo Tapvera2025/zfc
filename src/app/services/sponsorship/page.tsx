@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Family Sponsorship Canada | Sponsoring Spouse to Canada",
   description:
     "Reunite with your loved ones through Family Sponsorship Canada. Get expert guidance for a smooth and successful sponsorship application.",
+  alternates: { canonical: "/services/sponsorship" },
 };
 
 
