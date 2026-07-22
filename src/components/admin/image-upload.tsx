@@ -29,6 +29,7 @@ export function ImageUpload({ value, onChange, folder = "blog", aspectHint }: Pr
       const fd = new FormData();
       fd.append("file", file);
       fd.append("folder", folder);
+      fd.append("type", "image");
 
       const res  = await fetch("/api/upload", { method: "POST", body: fd });
       const json = await res.json();

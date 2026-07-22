@@ -3837,123 +3837,6 @@ button {
 }
 .zfc-about-nav__mobile-link--active { color: var(--zfc-red); }
 
-.zfc-home-hero-frame .zfc-about-header {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 50;
-  background: transparent;
-  padding: clamp(22px, 2.6vw, 40px) clamp(44px, 5vw, 92px) 0;
-}
-
-.zfc-home-hero-frame .zfc-about-topbar {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-}
-
-.zfc-home-hero-frame .zfc-about-topbar__inner {
-  padding: clamp(10px, 0.75vw, 14px) clamp(22px, 2.5vw, 44px);
-}
-
-.zfc-home-hero-frame .zfc-about-topbar__location-pill,
-.zfc-home-hero-frame .zfc-about-topbar__contact-pill {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  color: #ffffff;
-  font-size: clamp(0.95rem, 0.9vw, 1.18rem);
-  font-weight: 800;
-}
-
-.zfc-home-hero-frame .zfc-about-topbar__location-pill svg,
-.zfc-home-hero-frame .zfc-about-topbar__contact-pill svg {
-  width: clamp(18px, 1.15vw, 24px);
-  height: clamp(18px, 1.15vw, 24px);
-}
-
-.zfc-home-hero-frame .zfc-about-nav {
-  background: transparent;
-}
-
-.zfc-home-hero-frame .zfc-about-nav__inner {
-  padding: clamp(18px, 2.1vw, 36px) 0 0;
-  align-items: center;
-}
-
-.zfc-home-hero-frame .zfc-about-nav__logo img {
-  height: clamp(92px, 7.8vw, 145px) !important;
-  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.22));
-}
-
-.zfc-home-hero-frame .zfc-about-nav__pill {
-  border-radius: 24px;
-  padding: clamp(13px, 1.05vw, 18px) clamp(18px, 1.55vw, 28px) clamp(13px, 1.05vw, 18px) clamp(26px, 2.2vw, 42px);
-  gap: clamp(12px, 1.1vw, 22px);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
-}
-
-.zfc-home-hero-frame .zfc-about-nav__link {
-  font-size: clamp(1rem, 0.96vw, 1.28rem);
-  font-weight: 600;
-  padding: 8px clamp(7px, 0.65vw, 13px);
-}
-
-.zfc-home-hero-frame .zfc-about-nav__link[href="/our-client"],
-.zfc-home-hero-frame .zfc-about-nav__link[href="/free-assessment"],
-.zfc-home-hero-frame .zfc-about-nav__mobile-link[href="/our-client"],
-.zfc-home-hero-frame .zfc-about-nav__mobile-link[href="/free-assessment"] {
-  display: none;
-}
-
-.zfc-home-hero-frame .zfc-about-nav__rcic img {
-  height: clamp(32px, 2.35vw, 44px) !important;
-}
-
-.zfc-home-hero-frame .zfc-about-nav__cta {
-  font-size: clamp(0.95rem, 0.9vw, 1.16rem);
-  font-weight: 600;
-  padding: clamp(0.65rem, 0.65vw, 0.85rem) clamp(1.1rem, 1.35vw, 1.8rem);
-}
-
-.zfc-home-hero-frame .zfc-about-nav__dropdown {
-  background: rgba(255, 255, 255, 0.94);
-}
-
-@media (max-width: 960px) {
-  .zfc-home-hero-frame .zfc-about-header {
-    padding: 12px 14px 0;
-  }
-
-  .zfc-home-hero-frame .zfc-about-nav__inner {
-    padding: 10px 4px 0;
-  }
-
-  .zfc-home-hero-frame .zfc-about-nav__logo img {
-    height: clamp(76px, 16vw, 116px) !important;
-  }
-
-  .zfc-home-hero-frame .zfc-about-nav__hamburger {
-    background: rgba(255, 255, 255, 0.95);
-  }
-}
-
-@media (max-width: 600px) {
-  .zfc-home-hero-frame .zfc-about-header {
-    padding: 0;
-  }
-
-  .zfc-home-hero-frame .zfc-about-nav__inner {
-    padding: 10px 16px;
-  }
-
-  .zfc-home-hero-frame .zfc-about-nav__logo img {
-    height: clamp(64px, 18vw, 90px) !important;
-  }
-}
-
 @media (min-width: 961px) {
   .zfc-about-nav__pill {
     padding: 12px 12px 12px 24px;
@@ -4006,13 +3889,6 @@ button {
     padding: 0 12px;
   }
 
-  .zfc-home-hero-frame .zfc-about-header {
-    padding: 12px 14px 0;
-  }
-
-  .zfc-home-hero-frame .zfc-about-nav__inner {
-    padding: 10px 4px 0;
-  }
 }
 
 @media (max-width: 768px) {
@@ -4043,14 +3919,6 @@ button {
 
   .zfc-about-nav__mobile-link {
     overflow-wrap: anywhere;
-  }
-
-  .zfc-home-hero-frame .zfc-about-header {
-    padding: 0;
-  }
-
-  .zfc-home-hero-frame .zfc-about-nav__inner {
-    padding: 10px 16px;
   }
 
   .zfc-hero__content {

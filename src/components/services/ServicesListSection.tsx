@@ -80,6 +80,8 @@ interface ServicesListSectionProps {
   className?: string;
   excludeSlug?: string;
   heading?: ReactNode;
+  /** Optional intro paragraph shown under the heading — only used on the main Services index page. */
+  introBody?: string;
 }
 
 function DefaultServicesListHeading() {
@@ -96,6 +98,7 @@ export default function ServicesListSection({
   className,
   excludeSlug,
   heading,
+  introBody,
 }: ServicesListSectionProps) {
   const visibleServices = excludeSlug
     ? services.filter((service) => service.slug !== excludeSlug)
@@ -127,6 +130,7 @@ export default function ServicesListSection({
         <h2 className="zfc-svc-list__heading zfc-heading-balanced" id="svc-list-heading">
           {headingContent}
         </h2>
+        {introBody && <p className="zfc-svc-list__intro">{introBody}</p>}
       </div>
 
       {/* Grid */}

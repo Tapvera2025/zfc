@@ -5,8 +5,17 @@ import TestimonialsSection from "@/components/home/TestimonialsSection";
 import Footer from "@/components/home/Footer";
 import MixedHeadingText from "@/components/common/MixedHeadingText";
 import OurClientAccordion from "./OurClientAccordion";
-const c = {
-  hero:  { title: "Our Client", breadcrumb: "Our Client" },
+import { getPageContent } from "@/lib/page-content-store";
+
+export const dynamic = "force-dynamic";
+
+interface OurClientContent {
+  hero: { title: string; breadcrumb: string };
+  intro: { heading: string; paragraphs: string[] };
+}
+
+const DEFAULTS: OurClientContent = {
+  hero: { title: "Our Client", breadcrumb: "Our Client" },
   intro: {
     heading: "Our Client",
     paragraphs: [
@@ -16,7 +25,11 @@ const c = {
   },
 };
 
-export default function OurClientPage() {
+export default async function OurClientPage() {
+  const cms = (await getPageContent("our-client")) as Partial<OurClientContent>;
+  const hero = { ...DEFAULTS.hero, ...cms.hero };
+  const intro = { ...DEFAULTS.intro, ...cms.intro };
+  const paragraphs = intro.paragraphs?.length ? intro.paragraphs : DEFAULTS.intro.paragraphs;
 
   return (
     <div className="zfc-ourclient-page">
@@ -29,14 +42,14 @@ export default function OurClientPage() {
           </div>
           <div className="zfc-about-hero__content">
             <h1 className="zfc-about-hero__title zfc-heading-balanced">
-              <MixedHeadingText text={c.hero.title} boldPhrases={["Client"]} />
+              <MixedHeadingText text={hero.title} boldPhrases={["Client"]} />
             </h1>
             <nav className="zfc-about-hero__breadcrumb" aria-label="Breadcrumb">
               <Link href="/" className="zfc-about-hero__breadcrumb-link">Home</Link>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
-              <span className="zfc-about-hero__breadcrumb-current">{c.hero.breadcrumb}</span>
+              <span className="zfc-about-hero__breadcrumb-current">{hero.breadcrumb}</span>
             </nav>
           </div>
         </section>
@@ -46,10 +59,10 @@ export default function OurClientPage() {
         <div className="zfc-oc-intro__inner">
           <div className="zfc-oc-intro__text-col">
             <h2 className="zfc-oc-intro__heading zfc-heading-balanced">
-              <MixedHeadingText text={c.intro.heading} boldPhrases={["Client"]} />
+              <MixedHeadingText text={intro.heading} boldPhrases={["Client"]} />
             </h2>
             <div className="zfc-oc-intro__body">
-              {c.intro.paragraphs.map((para, i) => (
+              {paragraphs.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
             </div>

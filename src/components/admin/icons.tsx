@@ -275,6 +275,19 @@ export function RedirectIcon(props: IconProps) {
   );
 }
 
+export function FormIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="4" y="2" width="16" height="20" rx="2" />
+      <line x1="8" y1="7" x2="16" y2="7" />
+      <rect x="7.5" y="10.5" width="2" height="2" rx="0.5" fill="currentColor" stroke="none" />
+      <line x1="12" y1="11.5" x2="16" y2="11.5" />
+      <rect x="7.5" y="14.5" width="2" height="2" rx="0.5" fill="currentColor" stroke="none" />
+      <line x1="12" y1="15.5" x2="16" y2="15.5" />
+    </Icon>
+  );
+}
+
 export function SaveIcon(props: IconProps) {
   return (
     <Icon {...props}>

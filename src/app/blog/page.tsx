@@ -35,6 +35,16 @@ const LIMIT = 6;
 
 const FALLBACK_IMG = "/assets/blog-featured.webp";
 
+interface BlogPageContent {
+  hero: { title: string };
+  main: { heading: string };
+}
+
+const BLOG_CONTENT_DEFAULTS: BlogPageContent = {
+  hero: { title: "Blog & Articles" },
+  main: { heading: "All Articles" },
+};
+
 function CalendarIcon() {
   return (
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -93,6 +103,14 @@ export default function BlogPage() {
   const [activeTag, setActiveTag] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [loading, setLoading] = useState(true);
+  const [pageContent, setPageContent] = useState<BlogPageContent>(BLOG_CONTENT_DEFAULTS);
+
+  useEffect(() => {
+    fetch("/api/content/blog")
+      .then((r) => r.json())
+      .then((j) => { if (j.success) setPageContent(j.data as BlogPageContent); })
+      .catch(() => {});
+  }, []);
 
   const fetchPosts = useCallback(async () => {
     setLoading(true);
@@ -185,7 +203,7 @@ export default function BlogPage() {
           </div>
           <div className="zfc-about-hero__content">
             <h1 className="zfc-about-hero__title zfc-heading-balanced">
-              <MixedHeadingText text="Blog & Articles" boldPhrases={["Articles"]} />
+              <MixedHeadingText text={pageContent.hero.title} boldPhrases={["Articles"]} />
             </h1>
             <nav className="zfc-about-hero__breadcrumb" aria-label="Breadcrumb">
               <Link href="/" className="zfc-about-hero__breadcrumb-link">Home</Link>
@@ -203,7 +221,7 @@ export default function BlogPage() {
         <main>
           <div className="blog-main__header">
             <div className="blog-main__title-wrap">
-              <h2 className="blog-main__title">All Articles</h2>
+              <h2 className="blog-main__title">{pageContent.main.heading}</h2>
               <div className="blog-main__title-bar" />
             </div>
 

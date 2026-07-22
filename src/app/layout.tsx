@@ -30,12 +30,9 @@ export const metadata: Metadata = {
   verification: {
     google: "Ks5cQVV8yKpslUIAVnPiukwMKnHGY0q3O8b1e5ijNIE",
   },
-  // TEMP: sitewide noindex,nofollow while the site is still being finished.
-  // Any page/layout below that doesn't set its own `robots` field inherits
-  // this. Remove once ready to go live and be indexed.
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
   },
 };
 

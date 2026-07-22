@@ -48,13 +48,7 @@ export async function generateMetadata(
     title,
     description,
     alternates: { canonical },
-    // TEMP: sitewide noindex,nofollow while the site is still being
-    // finished — same override the location pages use, overriding the
-    // per-post admin toggle below. Revert to the commented-out line (which
-    // makes the noindex/nofollow checkboxes in the blog editor take real
-    // effect) once ready to go live and be indexed.
-    robots: { index: false, follow: false },
-    // robots: { index: !post.seo.noindex, follow: !post.seo.nofollow },
+    robots: { index: !post.seo.noindex, follow: !post.seo.nofollow },
     openGraph: {
       title: post.seo.ogTitle || title,
       description: post.seo.ogDescription || description,

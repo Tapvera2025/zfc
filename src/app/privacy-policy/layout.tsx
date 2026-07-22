@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "Read the ZF Canada privacy policy, including how personal data is collected, used, shared, retained, and protected.",
   alternates: { canonical: "/privacy-policy" },
+  robots: { index: true, follow: true },
 };
 
 export default function PrivacyPolicyLayout({

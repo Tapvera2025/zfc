@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import NewsletterForm from "@/components/home/NewsletterForm";
+import { useSiteSettings } from "@/lib/useSiteSettings";
+import { renderLines } from "@/lib/renderLines";
 
 const companyLinks = [
   { label: "Home", href: "/" },
@@ -19,6 +23,8 @@ const footerActionLinks = [
 ];
 
 export default function Footer() {
+  const settings = useSiteSettings();
+
   return (
     <footer className="zfc-footer">
       {/* Map background texture */}
@@ -49,11 +55,11 @@ export default function Footer() {
           {/* Newsletter text + form */}
           <div className="zfc-footer__newsletter-content">
             <h3 className="zfc-footer__newsletter-heading">
-              Subscribe to our newsletter for the latest updates and insights.
+              {settings.footer.newsletterHeading}
             </h3>
             <NewsletterForm />
             <p className="zfc-footer__newsletter-sub">
-              Stay ahead with the latest updates, insights, and events from ZF Canada.
+              {settings.footer.newsletterSub}
             </p>
           </div>
         </div>
@@ -65,7 +71,7 @@ export default function Footer() {
         <div>
           <Link href="/" className="zfc-footer__logo-wrap" aria-label="ZF Canada home" style={{ display: "block" }}>
             <Image
-              src="/assets/zfc-logo-final-01-1-1_2.webp"
+              src={settings.logo.footer}
               alt="ZF Canada"
               width={193}
               height={149}
@@ -73,12 +79,8 @@ export default function Footer() {
               style={{ width: "100%", height: "auto" }}
             />
           </Link>
-          <p className="zfc-footer__tagline">
-            We Speak for you, We make the<br />law work for you
-          </p>
-          <p className="zfc-footer__description">
-            ZF Canada is a leading immigration<br />consultancy firm in Canada.
-          </p>
+          <p className="zfc-footer__tagline">{renderLines(settings.footer.tagline)}</p>
+          <p className="zfc-footer__description">{renderLines(settings.footer.description)}</p>
         </div>
 
         {/* Company */}
@@ -101,7 +103,7 @@ export default function Footer() {
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.11 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
               </div>
-              <a href="tel:+19058585589" className="zfc-footer__contact-text">+1 (905) 858-5589</a>
+              <a href={`tel:${settings.contact.phone.replace(/[^\d+]/g, "")}`} className="zfc-footer__contact-text">{settings.contact.phone}</a>
             </li>
             <li className="zfc-footer__contact-item">
               <div className="zfc-footer__contact-icon">
@@ -110,7 +112,7 @@ export default function Footer() {
                   <polyline points="22,6 12,13 2,6"/>
                 </svg>
               </div>
-              <a href="mailto:info@zfcanada.com" className="zfc-footer__contact-text">info@zfcanada.com</a>
+              <a href={`mailto:${settings.contact.email}`} className="zfc-footer__contact-text">{settings.contact.email}</a>
             </li>
           </ul>
         </div>
@@ -119,7 +121,7 @@ export default function Footer() {
       {/* ── Bottom bar ── */}
       <div className="zfc-footer__bottom">
         <p className="zfc-footer__copyright">
-          Copyright 2026 ZF Canada. All Right Reserved By Tapvera Technologies Pvt. Ltd.
+          {settings.footer.copyright}
         </p>
         <div className="zfc-footer__bottom-links">
           {footerActionLinks.map((item) => (

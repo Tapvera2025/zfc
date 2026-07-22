@@ -10,8 +10,8 @@ const SLUG_TO_PATH: Record<string, string> = {
   "home":                           "/",
   "about":                          "/about",
   "services":                       "/services",
+  "contact":                        "/contact",
   "our-client":                     "/our-client",
-  "toronto":                        "/toronto",
   "free-assessment":                "/free-assessment",
   "svc-permanent-residency":        "/services/permanent-residency",
   "svc-sponsorship":                "/services/sponsorship",
@@ -23,6 +23,8 @@ const SLUG_TO_PATH: Record<string, string> = {
   "svc-inadmissibility":            "/services/inadmissibility",
   "svc-misrepresentation":          "/services/misrepresentation",
   "svc-pr-card-citizenship":        "/services/pr-card-citizenship",
+  "book-consultation":              "/book-consultation",
+  "blog":                           "/blog",
 };
 
 export async function GET(_req: NextRequest, { params }: Params) {

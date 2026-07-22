@@ -4,24 +4,63 @@ import ServiceDetailHero from "@/components/services/ServiceDetailHero";
 import ContactFormCard from "@/components/contact/ContactFormCard";
 import Footer from "@/components/home/Footer";
 import ScrollToHash from "@/components/ScrollToHash";
+import { getPageContent } from "@/lib/page-content-store";
+import { renderLines } from "@/lib/renderLines";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact Us - ZFCanada",
   description:
     "Contact ZF Canada for trusted immigration advice. Speak with our experienced consultants for personalized guidance and immigration support.",
   alternates: { canonical: "/contact" },
+  robots: { index: true, follow: true },
 };
 
-export default function ContactPage() {
+interface ContactContent {
+  hero: { title: string; breadcrumb: string };
+  office: { heading: string; sub: string; phone: string; email: string; address: string; mapEmbedUrl: string };
+  formSection: { heading: string; sub: string };
+  cta: { heading: string; text: string; buttonText: string; buttonHref: string };
+}
+
+const DEFAULTS: ContactContent = {
+  hero: { title: "Contact Us", breadcrumb: "Contact us" },
+  office: {
+    heading: "FIND OUR OFFICE",
+    sub: "Explore Our Office Worldwide",
+    phone: "+1 (905) 858-5589",
+    email: "info@zfcanada.com",
+    address: "214-808 Britannia Rd W,\nMississauga, Ontario L5V 0A7,\nCanada",
+    mapEmbedUrl: "https://www.google.com/maps?q=214-808+Britannia+Rd+W,+Mississauga,+Ontario+L5V+0A7,+Canada&output=embed",
+  },
+  formSection: { heading: "LET'S CONNECT", sub: "Don't Hesitate to Contact Us" },
+  cta: {
+    heading: "Choose The Right\nWay to Canada",
+    text: "Navigate your immigration journey with clarity, expert guidance, and the right strategy.",
+    buttonText: "Service More",
+    buttonHref: "/services",
+  },
+};
+
+export default async function ContactPage() {
+  const cms = (await getPageContent("contact")) as Partial<ContactContent>;
+  const hero        = { ...DEFAULTS.hero,        ...cms.hero };
+  const office       = { ...DEFAULTS.office,      ...cms.office };
+  const formSection = { ...DEFAULTS.formSection, ...cms.formSection };
+  const cta          = { ...DEFAULTS.cta,         ...cms.cta };
+
+  const telHref = `tel:${office.phone.replace(/[^\d+]/g, "")}`;
+
   return (
     <div className="zfc-contact-page">
       <ServicesPageHeader activePage="Contact" />
 
       <div className="zfc-about-hero-wrap">
         <ServiceDetailHero
-          title="Contact Us"
+          title={hero.title}
           image="/assets/zfc-passport-flight-banner.webp"
-          breadcrumb="Contact us"
+          breadcrumb={hero.breadcrumb}
         />
       </div>
 
@@ -31,8 +70,8 @@ export default function ContactPage() {
 
           {/* Heading */}
           <div className="zfc-office__header">
-            <h2 className="zfc-office__heading">FIND OUR OFFICE</h2>
-            <p className="zfc-office__sub">Explore Our Office Worldwide</p>
+            <h2 className="zfc-office__heading">{office.heading}</h2>
+            <p className="zfc-office__sub">{office.sub}</p>
           </div>
 
           {/* Three info items */}
@@ -46,7 +85,7 @@ export default function ContactPage() {
               </div>
               <div className="zfc-office__info-body">
                 <span className="zfc-office__info-label">Call</span>
-                <a href="tel:+19058585589" className="zfc-office__info-value">+1 (905) 858-5589</a>
+                <a href={telHref} className="zfc-office__info-value">{office.phone}</a>
               </div>
             </div>
 
@@ -59,7 +98,7 @@ export default function ContactPage() {
               </div>
               <div className="zfc-office__info-body">
                 <span className="zfc-office__info-label">Email</span>
-                <a href="mailto:info@zfcanada.com" className="zfc-office__info-value">info@zfcanada.com</a>
+                <a href={`mailto:${office.email}`} className="zfc-office__info-value">{office.email}</a>
               </div>
             </div>
 
@@ -73,9 +112,7 @@ export default function ContactPage() {
               <div className="zfc-office__info-body">
                 <span className="zfc-office__info-label">Location</span>
                 <span className="zfc-office__info-value">
-                  214-808 Britannia Rd W,<br />
-                  Mississauga, Ontario L5V 0A7,<br />
-                  Canada
+                  {renderLines(office.address)}
                 </span>
               </div>
             </div>
@@ -86,7 +123,7 @@ export default function ContactPage() {
           <div className="zfc-office__map-wrap">
             <iframe
               className="zfc-office__map"
-              src="https://www.google.com/maps?q=214-808+Britannia+Rd+W,+Mississauga,+Ontario+L5V+0A7,+Canada&output=embed"
+              src={office.mapEmbedUrl}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -101,8 +138,8 @@ export default function ContactPage() {
       <ScrollToHash />
       <div id="contact-form" className="zfc-contact-page__form-wrap" style={{ scrollMarginTop: "100px" }}>
         <div className="zfc-contact-page__form-header">
-          <h2 className="zfc-contact-page__form-heading">LET&apos;S CONNECT</h2>
-          <p className="zfc-contact-page__form-sub">Don&apos;t Hesitate to Contact Us</p>
+          <h2 className="zfc-contact-page__form-heading">{formSection.heading}</h2>
+          <p className="zfc-contact-page__form-sub">{formSection.sub}</p>
         </div>
         <ContactFormCard />
       </div>
@@ -111,14 +148,12 @@ export default function ContactPage() {
       <section className="zfc-contact-cta" aria-label="Call to action">
         <div className="zfc-contact-cta__inner">
           <h2 className="zfc-contact-cta__heading">
-            Choose The Right<br />Way to Canada
+            {renderLines(cta.heading)}
           </h2>
           <div className="zfc-contact-cta__right">
-            <p className="zfc-contact-cta__text">
-              Navigate your immigration journey with clarity, expert guidance, and the right strategy.
-            </p>
-            <a href="/services" className="zfc-contact-cta__btn">
-              Service More
+            <p className="zfc-contact-cta__text">{cta.text}</p>
+            <a href={cta.buttonHref} className="zfc-contact-cta__btn">
+              {cta.buttonText}
             </a>
           </div>
         </div>

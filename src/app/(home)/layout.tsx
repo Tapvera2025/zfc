@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     "Looking for an Express Entry Consultant Canada? ZF Canada offers licensed immigration consultants for work permits, study permits, and Canada visas.",
   keywords: "immigration consultant Canada, RCIC, ZF Canada, Canadian immigration, visa consultant Mississauga",
   alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
 };
 
 export default function HomeLayout({ children }: { children: React.ReactNode }) {

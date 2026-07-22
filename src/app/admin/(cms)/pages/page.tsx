@@ -15,7 +15,7 @@ const PAGES = [
   {
     slug: "about",
     label: "About Us",
-    description: "Intro paragraph, mission statement, and vision text.",
+    description: "Hero title, intro text and photo, Our Commitment and We Care sections.",
     href: "/about",
     color: "bg-purple-50 text-purple-600 border-purple-100",
     iconBg: "bg-purple-100",
@@ -27,6 +27,14 @@ const PAGES = [
     href: "/services",
     color: "bg-green-50 text-green-600 border-green-100",
     iconBg: "bg-green-100",
+  },
+  {
+    slug: "contact",
+    label: "Contact Us",
+    description: "Office info, phone/email/address, form section headings, and CTA banner text.",
+    href: "/contact",
+    color: "bg-red-50 text-red-600 border-red-100",
+    iconBg: "bg-red-100",
   },
   {
     slug: "our-client",
@@ -43,6 +51,22 @@ const PAGES = [
     href: "/free-assessment",
     color: "bg-teal-50 text-teal-600 border-teal-100",
     iconBg: "bg-teal-100",
+  },
+  {
+    slug: "book-consultation",
+    label: "Book a Consultation",
+    description: "Hero title shown above the booking wizard.",
+    href: "/book-consultation",
+    color: "bg-cyan-50 text-cyan-600 border-cyan-100",
+    iconBg: "bg-cyan-100",
+  },
+  {
+    slug: "blog",
+    label: "Blog",
+    description: "Hero title and \"All Articles\" section heading.",
+    href: "/blog",
+    color: "bg-amber-50 text-amber-600 border-amber-100",
+    iconBg: "bg-amber-100",
   },
 ];
 
@@ -118,7 +142,7 @@ export default function PagesListPage() {
               key={page.slug}
               slug={page.slug}
               label={page.label}
-              description="Hero title, main heading, body paragraphs, and extra section text."
+              description="Every heading, paragraph, image, and list on this service page."
               href={page.href}
               color="bg-rose-50 text-rose-600 border-rose-100"
               iconBg="bg-rose-100"
@@ -129,8 +153,9 @@ export default function PagesListPage() {
 
       <div className="mt-8 rounded-lg border border-blue-100 bg-blue-50 px-5 py-4">
         <p className="text-sm text-blue-700">
-          <strong>Tip:</strong> Content changes are saved to JSON files and applied immediately.
-          Images and structural layout changes require a developer.
+          <strong>Tip:</strong> Text, images, and videos on these pages are all editable here and
+          apply immediately. Structural layout changes (adding new sections, rearranging the page)
+          still require a developer.
         </p>
       </div>
 

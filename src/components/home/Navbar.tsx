@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSiteSettings } from "@/lib/useSiteSettings";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -33,6 +34,7 @@ const navLinks = [
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const settings = useSiteSettings();
 
   return (
     <header 
@@ -56,20 +58,20 @@ export default function Navbar() {
                <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z" />
                <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span className="truncate max-w-[280px] xl:max-w-none">214-808 Britannia Rd W, Mississauga, Ontario L5V 0A7, Canada</span>
+            <span className="truncate max-w-[280px] xl:max-w-none">{settings.contact.address}</span>
           </div>
           <div className="flex items-center text-white font-semibold gap-7 shrink-0" style={{ fontSize: 'clamp(15px, 1vw, 20px)' }}>
             <div className="flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4}>
                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              <span>info@zfcanada.com</span>
+              <span>{settings.contact.email}</span>
             </div>
             <div className="flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4}>
                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              <span>+1 (905) 858-5589</span>
+              <span>{settings.contact.phone}</span>
             </div>
           </div>
         </div>
@@ -78,9 +80,9 @@ export default function Navbar() {
         <div className="flex items-center justify-between w-full max-w-full gap-4">
           {/* LOGO */}
           <Link href="/" className="relative z-10 shrink-0 translate-y-6" style={{ width: 'clamp(188px, 13vw, 252px)' }}>
-            <Image 
-              src="/assets/zfc-logo-final-01-1-1_1.webp" 
-              alt="ZFC Logo" 
+            <Image
+              src={settings.logo.nav}
+              alt="ZFC Logo"
               width={180} 
               height={100} 
               className="object-contain drop-shadow-md w-full h-auto"
@@ -163,11 +165,11 @@ export default function Navbar() {
 
             {/* CTA BUTTON */}
             <Link
-              href="/book-consultation"
+              href={settings.cta.href}
               className="bg-[#cc1f1f] hover:bg-[#a81515] text-white font-semibold rounded-full flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
               style={{ padding: 'clamp(12px, 1vw, 16px) clamp(20px, 1.75vw, 32px)', fontSize: 'clamp(17px, 1.18vw, 23px)' }}
             >
-              Get Consultation <span className="leading-none ml-1" style={{ fontSize: '1.1em' }}>›</span>
+              {settings.cta.text} <span className="leading-none ml-1" style={{ fontSize: '1.1em' }}>›</span>
             </Link>
           </div>
 
@@ -230,8 +232,8 @@ export default function Navbar() {
                 <div className="relative w-[150px] h-[45px] mx-auto">
                   <Image src="/assets/rcic-badge.webp" alt="RCIC-IRB" fill className="object-contain" />
                 </div>
-                <Link href="/book-consultation" className="bg-[#cc1f1f] text-white text-[20px] font-semibold px-8 py-4 rounded-xl flex items-center justify-center gap-2 text-center w-full">
-                  Get Consultation <span>›</span>
+                <Link href={settings.cta.href} className="bg-[#cc1f1f] text-white text-[20px] font-semibold px-8 py-4 rounded-xl flex items-center justify-center gap-2 text-center w-full">
+                  {settings.cta.text} <span>›</span>
                 </Link>
               </div>
             </div>

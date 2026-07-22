@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "ZF Canada serves all types of prospective immigrants to Canada including skilled workers, students, refugees, entrepreneurs and businesses.",
   alternates: { canonical: "/our-client" },
+  robots: { index: true, follow: true },
 };
 
 export default function OurClientLayout({ children }: { children: React.ReactNode }) {

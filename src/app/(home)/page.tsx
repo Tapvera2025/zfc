@@ -20,9 +20,9 @@ import { HOME_ABOUT_BODY, HOME_ABOUT_HEADING } from "@/lib/home-about-content";
 import { getPageContent } from "@/lib/page-content-store";
 
 type HomeContent = {
-  hero?: { title?: string; subtitle?: string; description?: string; ctaText?: string; ctaHref?: string };
+  hero?: { title?: string; subtitle?: string; description?: string; ctaText?: string; ctaHref?: string; videoUrl?: string };
   about?: { heading?: string; body?: string };
-  whyUs?: { heading?: string; points?: string[] };
+  whyWeAre?: { heading?: string; introParagraphs?: string[]; services?: string[]; closingParagraph?: string; ctaText?: string; ctaHref?: string; image?: string };
   stats?: { label: string; value: string }[];
   servicesSection?: { heading?: string; intro?: string; cards?: { title: string; description: string; href: string; image?: string }[] };
   countries?: { heading?: string; body?: string; otherCount?: string };
@@ -31,7 +31,7 @@ type HomeContent = {
   whyChooseSection?: { heading?: string; cards?: { title: string; body: string }[] };
   visaStepsSection?: { heading?: string; ctaText?: string; steps?: { title: string; body: string }[] };
   videoTestimonialsSection?: { reviews?: { text: string; name: string; role: string; rating: number }[] };
-  faqSection?: { heading?: string; questions?: string[] };
+  faqSection?: { heading?: string; questions?: string[]; answers?: string[] };
   mapSection?: { embedUrl?: string };
 };
 
@@ -41,6 +41,7 @@ const REQUESTED_HOME_HERO = {
   description: "Book a consultation with trusted immigration consultants in Canada to explore your visa, PR, and permit options.",
   ctaText: "Explore More",
   ctaHref: "/about",
+  videoUrl: "/assets/home-hero-banner-video.webm",
 };
 
 const STALE_HOME_HERO = {
@@ -92,6 +93,7 @@ function resolveHomeHero(hero: HomeContent["hero"]) {
     description: hero?.description || REQUESTED_HOME_HERO.description,
     ctaText: hero?.ctaText && hero.ctaText !== STALE_HOME_HERO.ctaText ? hero.ctaText : REQUESTED_HOME_HERO.ctaText,
     ctaHref: hero?.ctaHref && hero.ctaHref !== STALE_HOME_HERO.ctaHref ? hero.ctaHref : REQUESTED_HOME_HERO.ctaHref,
+    videoUrl: hero?.videoUrl || REQUESTED_HOME_HERO.videoUrl,
   };
 }
 
@@ -139,6 +141,8 @@ export default async function HomePage() {
 
   return (
     <main className="zfc-home-page bg-white min-h-screen overflow-x-hidden">
+      <ServicesPageHeader activePage="Home" />
+
       {/* ── Hero card: constrained + rounded on all sides ── */}
       <div
         className="flex justify-center items-start box-border"
@@ -148,13 +152,13 @@ export default async function HomePage() {
           className="zfc-home-hero-frame relative w-full rounded-[28px] overflow-hidden flex flex-col mx-auto"
           style={{ minHeight: "calc(100svh - clamp(28px, 4.6vw, 60px))" }}
         >
-          <ServicesPageHeader activePage="Home" />
           <HeroSection
             title={hero.title}
             subtitle={hero.subtitle}
             description={hero.description}
             ctaText={hero.ctaText}
             ctaHref={hero.ctaHref}
+            videoUrl={hero.videoUrl}
           />
         </div>
       </div>
@@ -164,7 +168,15 @@ export default async function HomePage() {
         heading={about.heading}
         body={about.body}
       />
-      <HomeWhoWeAreSection />
+      <HomeWhoWeAreSection
+        heading={cms?.whyWeAre?.heading}
+        introParagraphs={cms?.whyWeAre?.introParagraphs}
+        services={cms?.whyWeAre?.services}
+        closingParagraph={cms?.whyWeAre?.closingParagraph}
+        ctaText={cms?.whyWeAre?.ctaText}
+        ctaHref={cms?.whyWeAre?.ctaHref}
+        image={cms?.whyWeAre?.image}
+      />
       <ServicesSection
         heading={servicesHeading}
         intro={cms?.servicesSection?.intro}
@@ -180,14 +192,18 @@ export default async function HomePage() {
         body={cms?.countries?.body}
         otherCount={cms?.countries?.otherCount}
       />
-      <VisaStepsSection />
-      <VideoTestimonialsSection />
+      <VisaStepsSection
+        heading={cms?.visaStepsSection?.heading}
+        ctaText={cms?.visaStepsSection?.ctaText}
+        steps={cms?.visaStepsSection?.steps}
+      />
+      <VideoTestimonialsSection reviews={cms?.videoTestimonialsSection?.reviews} />
       <TestimonialsSection
         heading={cms?.testimonialsSection?.heading}
         subheading={cms?.testimonialsSection?.subheading}
         testimonials={cms?.testimonials}
       />
-      <MapSection />
+      <MapSection embedUrl={cms?.mapSection?.embedUrl} />
       <BlogsSection />
       <ContactSection
         visual={{
@@ -196,7 +212,11 @@ export default async function HomePage() {
           alt: "Client completing the ZF Canada contact form on a laptop",
         }}
       />
-      <FAQSection />
+      <FAQSection
+        heading={cms?.faqSection?.heading}
+        questions={cms?.faqSection?.questions}
+        answers={cms?.faqSection?.answers}
+      />
       <Footer />
     </main>
   );

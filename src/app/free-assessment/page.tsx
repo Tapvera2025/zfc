@@ -5,9 +5,31 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 import MixedHeadingText from "@/components/common/MixedHeadingText";
 import FreeAssessmentForm from "./FreeAssessmentForm";
+import { getPageContent } from "@/lib/page-content-store";
 
-export default function FreeAssessmentPage() {
-  const heroTitle = "Free Assessment";
+export const dynamic = "force-dynamic";
+
+interface FreeAssessmentContent {
+  hero: { title: string };
+  intro: { heading: string; body: string };
+  submitButtonText: string;
+}
+
+const DEFAULTS: FreeAssessmentContent = {
+  hero: { title: "Free Assessment" },
+  intro: {
+    heading: "Start Your Free Immigration Assessment",
+    body: "Fill out the form below and one of our Regulated Canadian Immigration Consultants will review your information and contact you within 1–2 business days.",
+  },
+  submitButtonText: "Submit Assessment",
+};
+
+export default async function FreeAssessmentPage() {
+  const cms = (await getPageContent("free-assessment")) as Partial<FreeAssessmentContent>;
+  const heroTitle = cms.hero?.title ?? DEFAULTS.hero.title;
+  const introHeading = cms.intro?.heading ?? DEFAULTS.intro.heading;
+  const introBody = cms.intro?.body ?? DEFAULTS.intro.body;
+  const submitButtonText = cms.submitButtonText ?? DEFAULTS.submitButtonText;
 
   return (
     <div className="zfc-assessment-page">
@@ -43,9 +65,9 @@ export default function FreeAssessmentPage() {
 
       {/* ── Form section ── */}
       <FreeAssessmentForm
-        introHeading="Start Your Free Immigration Assessment"
-        introBody="Fill out the form below and one of our Regulated Canadian Immigration Consultants will review your information and contact you within 1–2 business days."
-        submitButtonText="Submit Assessment"
+        introHeading={introHeading}
+        introBody={introBody}
+        submitButtonText={submitButtonText}
       />
 
       <FAQSection />

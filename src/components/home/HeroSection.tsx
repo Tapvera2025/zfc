@@ -18,6 +18,7 @@ interface HeroSectionProps {
   description?: string;
   ctaText?: string;
   ctaHref?: string;
+  videoUrl?: string;
 }
 
 export default function HeroSection({
@@ -26,6 +27,7 @@ export default function HeroSection({
   description = "Book a consultation with trusted immigration consultants in Canada to explore your visa, PR, and permit options.",
   ctaText = "Explore More",
   ctaHref = "/about",
+  videoUrl = "/assets/home-hero-banner-video.webm",
 }: HeroSectionProps) {
   const titleLines = title.split(/\n|\\n/).map((line) => line.trim()).filter(Boolean);
   const startsWithArticle = /^(a|an|the)\s/i.test(titleLines[0] ?? "");
@@ -48,7 +50,7 @@ export default function HeroSection({
           preload="auto"
           aria-hidden="true"
         >
-          <source src="/assets/home-hero-banner-video.webm" type="video/webm" />
+          <source src={videoUrl} type="video/webm" />
         </video>
       </div>
 
