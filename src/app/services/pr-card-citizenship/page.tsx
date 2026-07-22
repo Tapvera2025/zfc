@@ -10,6 +10,8 @@ import Footer from "@/components/home/Footer";
 import Image from "next/image";
 import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -36,10 +38,16 @@ export default async function PrCardCitizenshipPage() {
   const { hero, intro, benefits, citizenship, checklist, help, faq } = content;
 
   return (
-    <div className="zfc-services-page zfc-pr-card-page">
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Services", url: `${siteConfig.siteUrl}/services` },
+        { name: "PR Card & Citizenship", url: `${siteConfig.siteUrl}/services/pr-card-citizenship` },
+      ]} />
+      <div className="zfc-services-page zfc-pr-card-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} />
+        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} parent={{ label: "Services", href: "/services" }} />
       </div>
 
       <main className="zfc-pr-card-intro" aria-labelledby="pr-card-intro-heading">
@@ -220,5 +228,6 @@ export default async function PrCardCitizenshipPage() {
 
       <Footer />
     </div>
+    </>
   );
 }

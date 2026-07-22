@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 import "./privacy-policy.css";
 import "../services/services.css";
 import "../(home)/home.css";
@@ -16,5 +18,13 @@ export default function PrivacyPolicyLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Privacy Policy", url: `${siteConfig.siteUrl}/privacy-policy` },
+      ]} />
+      {children}
+    </>
+  );
 }

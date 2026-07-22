@@ -10,6 +10,8 @@ import Footer from "@/components/home/Footer";
 import Image from "next/image";
 import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -37,10 +39,16 @@ export default async function TemporaryResidencePage() {
   const { hero, intro, services, applications, refusals, documents, process, faq } = content;
 
   return (
-    <div className="zfc-services-page zfc-temporary-residence-page">
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Services", url: `${siteConfig.siteUrl}/services` },
+        { name: "Temporary Residence", url: `${siteConfig.siteUrl}/services/temporary-residence` },
+      ]} />
+      <div className="zfc-services-page zfc-temporary-residence-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} />
+        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} parent={{ label: "Services", href: "/services" }} />
       </div>
 
       <main className="zfc-temporary-intro" aria-labelledby="temporary-intro-heading">
@@ -234,5 +242,6 @@ export default async function TemporaryResidencePage() {
 
       <Footer />
     </div>
+    </>
   );
 }

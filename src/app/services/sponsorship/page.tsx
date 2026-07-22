@@ -10,6 +10,8 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -35,10 +37,16 @@ export default async function SponsorshipPage() {
   const { hero, intro, qualifies, programs, trust, faq } = content;
 
   return (
-    <div className="zfc-services-page zfc-sponsorship-page">
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Services", url: `${siteConfig.siteUrl}/services` },
+        { name: "Family Sponsorship", url: `${siteConfig.siteUrl}/services/sponsorship` },
+      ]} />
+      <div className="zfc-services-page zfc-sponsorship-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} />
+        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} parent={{ label: "Services", href: "/services" }} />
       </div>
 
       <main className="zfc-sponsorship-intro" aria-labelledby="sponsorship-intro-heading">
@@ -247,5 +255,6 @@ export default async function SponsorshipPage() {
 
       <Footer />
     </div>
+    </>
   );
 }

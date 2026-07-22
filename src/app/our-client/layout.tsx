@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 import "./our-client.css";
 import "../services/services.css";
 import "../(home)/home.css";
@@ -12,5 +14,13 @@ export const metadata: Metadata = {
 };
 
 export default function OurClientLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Our Client", url: `${siteConfig.siteUrl}/our-client` },
+      ]} />
+      {children}
+    </>
+  );
 }

@@ -9,6 +9,8 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -38,10 +40,16 @@ export default async function HumanitarianCompassionatePage() {
   const { hero, intro, eligibility, common, strengthen, faq } = content;
 
   return (
-    <div className="zfc-services-page zfc-humanitarian-page">
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Services", url: `${siteConfig.siteUrl}/services` },
+        { name: "Humanitarian & Compassionate", url: `${siteConfig.siteUrl}/services/humanitarian-compassionate` },
+      ]} />
+      <div className="zfc-services-page zfc-humanitarian-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} />
+        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} parent={{ label: "Services", href: "/services" }} />
       </div>
 
       <main className="zfc-hc-intro" aria-labelledby="humanitarian-intro-heading">
@@ -250,5 +258,6 @@ export default async function HumanitarianCompassionatePage() {
 
       <Footer />
     </div>
+    </>
   );
 }

@@ -10,6 +10,8 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -34,10 +36,16 @@ export default async function RefusedApplicationsPage() {
   const { hero, main, reasons, approach, faq } = content;
 
   return (
-    <div className="zfc-services-page zfc-refused-page">
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Services", url: `${siteConfig.siteUrl}/services` },
+        { name: "Refused Applications", url: `${siteConfig.siteUrl}/services/refused-applications` },
+      ]} />
+      <div className="zfc-services-page zfc-refused-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} />
+        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} parent={{ label: "Services", href: "/services" }} />
       </div>
 
       <main className="zfc-refused-main" aria-labelledby="refused-applications-heading">
@@ -161,5 +169,6 @@ export default async function RefusedApplicationsPage() {
 
       <Footer />
     </div>
+    </>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import ServicesPageHeader from "@/components/services/ServicesPageHeader";
 import ServicesHero from "@/components/services/ServicesHero";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 import ServicesListSection from "@/components/services/ServicesListSection";
 import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
@@ -27,7 +29,12 @@ export default async function ServicesPage() {
   const introBody = cms.intro?.body;
 
   return (
-    <div className="zfc-services-page zfc-services-index-page">
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Our Services", url: `${siteConfig.siteUrl}/services` },
+      ]} />
+      <div className="zfc-services-page zfc-services-index-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
         <ServicesHero title={heroTitle} />
@@ -36,5 +43,6 @@ export default async function ServicesPage() {
       <FAQSection />
       <Footer />
     </div>
+    </>
   );
 }

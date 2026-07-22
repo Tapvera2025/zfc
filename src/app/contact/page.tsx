@@ -6,6 +6,8 @@ import Footer from "@/components/home/Footer";
 import ScrollToHash from "@/components/ScrollToHash";
 import { getPageContent } from "@/lib/page-content-store";
 import { renderLines } from "@/lib/renderLines";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -53,7 +55,12 @@ export default async function ContactPage() {
   const telHref = `tel:${office.phone.replace(/[^\d+]/g, "")}`;
 
   return (
-    <div className="zfc-contact-page">
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Contact Us", url: `${siteConfig.siteUrl}/contact` },
+      ]} />
+      <div className="zfc-contact-page">
       <ServicesPageHeader activePage="Contact" />
 
       <div className="zfc-about-hero-wrap">
@@ -161,5 +168,6 @@ export default async function ContactPage() {
 
       <Footer />
     </div>
+    </>
   );
 }

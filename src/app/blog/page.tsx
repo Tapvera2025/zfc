@@ -7,6 +7,7 @@ import ServicesPageHeader from "@/components/services/ServicesPageHeader";
 import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 import MixedHeadingText from "@/components/common/MixedHeadingText";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
 
 type Post = {
   id: string;
@@ -185,7 +186,12 @@ export default function BlogPage() {
   }
 
   return (
-    <div className="zfc-services-page">
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: "https://www.zfcanada.com" },
+        { name: "Blog", url: "https://www.zfcanada.com/blog" },
+      ]} />
+      <div className="zfc-services-page">
       <ServicesPageHeader activePage="Blog" />
 
       {/* Hero banner */}
@@ -421,5 +427,6 @@ export default function BlogPage() {
       <FAQSection />
       <Footer />
     </div>
+    </>
   );
 }

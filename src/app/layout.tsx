@@ -41,6 +41,32 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.zfcanada.com/#organization",
+  name: "ZF Canada",
+  url: "https://www.zfcanada.com/",
+  logo: "https://www.zfcanada.com/assets/zfc-logo-final-01-1-1_1.webp",
+  image: "https://www.zfcanada.com/assets/zfc-logo-final-01-1-1_1.webp",
+  description:
+    "ZF Canada provides professional Canadian immigration consulting services, including Express Entry, Permanent Residency, Study Permits, Work Permits, Family Sponsorship, Temporary Residence, Citizenship applications, and immigration assistance.",
+  telephone: "+1 (905) 858-5589",
+  email: "info@zfcanada.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "214-808 Britannia Rd W",
+    addressLocality: "Mississauga",
+    addressRegion: "Ontario",
+    postalCode: "L5V 0A7",
+    addressCountry: "CA",
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "Canada",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -52,6 +78,10 @@ export default function RootLayout({
       className={`${adventPro.variable} ${poppins.variable}`}
     >
       <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         {children}
 
         {/* Google tag (gtag.js) */}

@@ -11,6 +11,8 @@ import Footer from "@/components/home/Footer";
 import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
 import { renderParagraphs } from "@/lib/renderLines";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -36,10 +38,16 @@ export default async function MisrepresentationPage() {
   const { hero, intro, accused, challenge, trust, faq } = content;
 
   return (
-    <div className="zfc-services-page zfc-misrepresentation-page">
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Services", url: `${siteConfig.siteUrl}/services` },
+        { name: "Misrepresentation", url: `${siteConfig.siteUrl}/services/misrepresentation` },
+      ]} />
+      <div className="zfc-services-page zfc-misrepresentation-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} />
+        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} parent={{ label: "Services", href: "/services" }} />
       </div>
 
       <main className="zfc-misrepresentation-intro" aria-labelledby="misrepresentation-intro-heading">
@@ -198,5 +206,6 @@ export default async function MisrepresentationPage() {
 
       <Footer />
     </div>
+    </>
   );
 }

@@ -9,6 +9,8 @@ import Footer from "@/components/home/Footer";
 import Image from "next/image";
 import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
+import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -36,10 +38,16 @@ export default async function IrbHearingsPage() {
   const { hero, intro, board, services, divisions, hearing, closing, faq } = content;
 
   return (
-    <div className="zfc-services-page zfc-irb-page">
+    <>
+      <BreadcrumbJsonLd items={[
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Services", url: `${siteConfig.siteUrl}/services` },
+        { name: "IRB Hearings & Appeals", url: `${siteConfig.siteUrl}/services/irb-hearings` },
+      ]} />
+      <div className="zfc-services-page zfc-irb-page">
       <ServicesPageHeader />
       <div className="zfc-about-hero-wrap">
-        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} />
+        <ServiceDetailHero title={hero.title} image="/assets/zfc-passport-flight-banner.webp" breadcrumb={hero.title} parent={{ label: "Services", href: "/services" }} />
       </div>
 
       <main className="zfc-irb-intro" aria-labelledby="irb-intro-heading">
@@ -247,5 +255,6 @@ export default async function IrbHearingsPage() {
 
       <Footer />
     </div>
+    </>
   );
 }
