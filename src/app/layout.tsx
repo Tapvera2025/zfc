@@ -77,11 +77,13 @@ export default function RootLayout({
       lang="en"
       className={`${adventPro.variable} ${poppins.variable}`}
     >
-      <body suppressHydrationWarning>
+      <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+      </head>
+      <body suppressHydrationWarning>
         {children}
 
         {/* Google tag (gtag.js) */}
