@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { updatePaymentStatus, type PaymentStatus } from "@/lib/form-submission-store";
 import { sendPaymentDecisionEmail } from "@/lib/mailer";
+import { requireAdmin } from "@/lib/auth";
 
 export async function PATCH(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const { id, decision } = await req.json();
 

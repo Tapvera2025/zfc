@@ -1,9 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { listLocations, createLocation } from "@/lib/location-store";
+import { requireAdmin } from "@/lib/auth";
 import type { LocationStatus } from "@/types/admin";
 
+// Unlike /api/blog, the public /locations page renders server-side via
+// listLocations() directly (see src/app/locations/page.tsx) — nothing
+// public-facing calls this route. It's only used by the admin locations
+// list, so the whole endpoint (not just status-filtering) is admin-only.
 export async function GET(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { searchParams } = req.nextUrl;
 
   const status = (searchParams.get("status") ?? "all") as LocationStatus | "all";
@@ -17,6 +25,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const body = await req.json();
 

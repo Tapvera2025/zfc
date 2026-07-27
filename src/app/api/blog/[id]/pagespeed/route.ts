@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getPostById, updateCoreWebVitals } from "@/lib/blog-store";
 import { fetchPageSpeed } from "@/lib/pagespeed";
 import { siteConfig } from "@/config/site";
+import { requireAdmin } from "@/lib/auth";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -10,6 +11,9 @@ type Params = { params: Promise<{ id: string }> };
 // publicly reachable URL. Not run automatically on save: a run takes
 // several seconds and the API is rate-limited.
 export async function POST(_req: NextRequest, { params }: Params) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { id } = await params;
   const post = await getPostById(id);
   if (!post) {

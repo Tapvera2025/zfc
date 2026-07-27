@@ -8,6 +8,7 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 import MixedHeadingText from "@/components/common/MixedHeadingText";
 import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
+import { siteConfig } from "@/config/site";
 
 type Post = {
   id: string;
@@ -188,8 +189,8 @@ export default function BlogPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[
-        { name: "Home", url: "https://www.zfcanada.com" },
-        { name: "Blog", url: "https://www.zfcanada.com/blog" },
+        { name: "Home", url: siteConfig.siteUrl },
+        { name: "Blog", url: `${siteConfig.siteUrl}/blog` },
       ]} />
       <div className="zfc-services-page">
       <ServicesPageHeader activePage="Blog" />

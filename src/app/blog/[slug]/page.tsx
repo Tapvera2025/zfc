@@ -66,12 +66,23 @@ export async function generateMetadata(
   };
 }
 
+// This runs both on the server (generating the initial HTML — see
+// `dynamic = "force-dynamic"` above) and again in the browser during
+// hydration. toLocaleDateString() without an explicit timeZone uses
+// whatever local timezone the *runtime* is in, which differs between the
+// server (container, usually UTC) and each visitor's browser — so a post
+// published close to midnight UTC could render as one calendar day during
+// SSR and the next (or previous) day on the client, a text mismatch React
+// flags as a hydration error. Pinning timeZone: "UTC" makes the output
+// identical everywhere, since publishedAt/createdAt are stored as UTC ISO
+// strings.
 function formatDate(iso: string | null) {
   if (!iso) return "";
   return new Date(iso).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
 

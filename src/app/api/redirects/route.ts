@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { listRedirects, createRedirect, getStats } from "@/lib/redirect-store";
+import { requireAdmin } from "@/lib/auth";
 import type { RedirectStatus } from "@/types/admin";
 
+// Internal SEO tooling, admin dashboard only — the actual redirect lookup
+// on live requests goes through getActiveRedirectMap() directly in
+// src/proxy.ts, not this API, so gating the whole route is safe.
 export async function GET(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { searchParams } = req.nextUrl;
 
   const search = searchParams.get("search") ?? "";
@@ -19,6 +26,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const { fromPath, toPath, type, status, notes } = body;

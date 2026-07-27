@@ -6,7 +6,9 @@ import {
   deleteInquiry,
   type FaqInquiry,
 } from "@/lib/faq-inquiry-store";
+import { requireAdmin } from "@/lib/auth";
 
+// Public — visitors submit questions from the FAQ section with no login.
 export async function POST(req: NextRequest) {
   try {
     const { question } = await req.json();
@@ -20,12 +22,19 @@ export async function POST(req: NextRequest) {
   }
 }
 
+// Admin inbox for the questions collected above.
 export async function GET() {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const data = await listInquiries();
   return NextResponse.json({ success: true, data });
 }
 
 export async function PATCH(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const { id, status } = await req.json();
     if (!id || !["new", "read", "archived"].includes(status)) {
@@ -40,6 +49,9 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const { id } = await req.json();
     const ok     = await deleteInquiry(id);

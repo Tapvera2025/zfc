@@ -4,6 +4,7 @@ import {
   listSubscribers,
   deleteSubscriber,
 } from "@/lib/newsletter-store";
+import { requireAdmin } from "@/lib/auth";
 
 function newsletterJson(body: unknown, init?: ResponseInit) {
   const headers = new Headers(init?.headers);
@@ -35,7 +36,13 @@ export async function POST(req: NextRequest) {
   }
 }
 
+// Admin-only — the subscriber list is personal data (email addresses);
+// signup (POST, above) stays public, but reading/deleting the list requires
+// an admin session.
 export async function GET() {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const subscribers = await listSubscribers();
     return newsletterJson({ success: true, data: subscribers });
@@ -47,6 +54,9 @@ export async function GET() {
 }
 
 export async function DELETE(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const { id } = await req.json();
     const ok = await deleteSubscriber(id);

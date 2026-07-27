@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { bulkCreateRedirects } from "@/lib/redirect-store";
+import { requireAdmin } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const text: string = body?.text ?? "";

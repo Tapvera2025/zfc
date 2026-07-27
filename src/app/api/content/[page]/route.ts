@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getPageContent, setPageContent, listPages } from "@/lib/page-content-store";
+import { requireAdmin } from "@/lib/auth";
 
 type Params = { params: Promise<{ page: string }> };
 
@@ -34,6 +35,9 @@ export async function GET(_req: NextRequest, { params }: Params) {
 }
 
 export async function PUT(req: NextRequest, { params }: Params) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { page } = await params;
 
   if (!VALID_SLUGS.has(page)) {

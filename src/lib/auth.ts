@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 
 const SECRET = process.env.ADMIN_SESSION_SECRET || "zfc-cms-secret-change-in-production";
 const COOKIE_NAME = "zfc_admin_session";
@@ -62,6 +63,22 @@ export async function getAdminSession(): Promise<boolean> {
   const token = cookieStore.get(COOKIE_NAME)?.value;
   if (!token) return false;
   return verifySessionToken(token);
+}
+
+/** Standard 401 for admin-only API routes — see requireAdmin() below. */
+export function unauthorized() {
+  return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+}
+
+/** Guard for the top of admin-only route handlers:
+ *    const denied = await requireAdmin();
+ *    if (denied) return denied;
+ *  Returns a 401 NextResponse if there's no valid admin session, or null
+ *  if the caller may proceed. Centralized here so every admin API route
+ *  checks auth the same way instead of each reimplementing the cookie
+ *  check inline. */
+export async function requireAdmin(): Promise<NextResponse | null> {
+  return (await getAdminSession()) ? null : unauthorized();
 }
 
 export { COOKIE_NAME, MAX_AGE };

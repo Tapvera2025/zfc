@@ -9,7 +9,10 @@ import {
   type SubmissionStatus,
 } from "@/lib/form-submission-store";
 import { sendFormEmail } from "@/lib/mailer";
+import { requireAdmin } from "@/lib/auth";
 
+// Public — this is how every visitor-facing form on the site (contact,
+// free assessment, booking) actually submits. Must stay unauthenticated.
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -34,7 +37,13 @@ export async function POST(req: NextRequest) {
   }
 }
 
+// Everything below is the admin submissions inbox — lists/mutates
+// visitor-submitted personal data (name, email, phone, etc.), so it's
+// admin-only.
 export async function GET(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const formType    = req.nextUrl.searchParams.get("formType") ?? undefined;
   const submissions = await listSubmissions(formType);
   const types       = await getFormTypes();
@@ -43,6 +52,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const { id, status } = await req.json();
     if (!id || !["new", "read", "archived"].includes(status)) {
@@ -57,6 +69,9 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const { id } = await req.json();
     const ok     = await deleteSubmission(id);

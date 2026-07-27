@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
+import { requireAdmin } from "@/lib/auth";
 
 const ALLOWED_TYPES: Record<"image" | "video", string[]> = {
   image: [
@@ -33,7 +34,13 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
+// Admin-only — used by the blog/location editors' image & video upload
+// widgets. (The separate public upload path for booking-flow payment
+// receipts is /api/upload-receipt, not this route.)
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   if (
     !process.env.CLOUDINARY_CLOUD_NAME ||
     !process.env.CLOUDINARY_API_KEY ||

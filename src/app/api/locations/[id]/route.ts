@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getLocationById, updateLocation, deleteLocation } from "@/lib/location-store";
+import { requireAdmin } from "@/lib/auth";
 
 type Params = { params: Promise<{ id: string }> };
 
 export async function GET(_req: NextRequest, { params }: Params) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { id }  = await params;
   const location = await getLocationById(id);
   if (!location) return NextResponse.json({ success: false, message: "Location not found" }, { status: 404 });
@@ -12,6 +16,9 @@ export async function GET(_req: NextRequest, { params }: Params) {
 }
 
 export async function PUT(req: NextRequest, { params }: Params) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { id } = await params;
 
   const existing = await getLocationById(id);
@@ -48,6 +55,9 @@ export async function PUT(req: NextRequest, { params }: Params) {
 }
 
 export async function DELETE(_req: NextRequest, { params }: Params) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { id }  = await params;
   const existing = await getLocationById(id);
   const deleted = await deleteLocation(id);

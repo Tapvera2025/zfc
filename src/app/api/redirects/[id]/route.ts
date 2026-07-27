@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRedirectById, updateRedirect, deleteRedirect } from "@/lib/redirect-store";
+import { requireAdmin } from "@/lib/auth";
 
 type Params = { params: Promise<{ id: string }> };
 
 export async function GET(_req: NextRequest, { params }: Params) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { id } = await params;
   const redirect = await getRedirectById(id);
   if (!redirect) return NextResponse.json({ success: false, message: "Redirect not found" }, { status: 404 });
@@ -11,6 +15,9 @@ export async function GET(_req: NextRequest, { params }: Params) {
 }
 
 export async function PUT(req: NextRequest, { params }: Params) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { id } = await params;
 
   if (!(await getRedirectById(id))) {
@@ -29,6 +36,9 @@ export async function PUT(req: NextRequest, { params }: Params) {
 }
 
 export async function DELETE(_req: NextRequest, { params }: Params) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { id } = await params;
   const deleted = await deleteRedirect(id);
   if (!deleted) return NextResponse.json({ success: false, message: "Redirect not found" }, { status: 404 });

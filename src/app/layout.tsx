@@ -44,11 +44,11 @@ export const viewport: Viewport = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://www.zfcanada.com/#organization",
+  "@id": `${siteConfig.siteUrl}/#organization`,
   name: "ZF Canada",
-  url: "https://www.zfcanada.com/",
-  logo: "https://www.zfcanada.com/assets/zfc-logo-final-01-1-1_1.webp",
-  image: "https://www.zfcanada.com/assets/zfc-logo-final-01-1-1_1.webp",
+  url: `${siteConfig.siteUrl}/`,
+  logo: `${siteConfig.siteUrl}/assets/zfc-logo-final-01-1-1_1.webp`,
+  image: `${siteConfig.siteUrl}/assets/zfc-logo-final-01-1-1_1.webp`,
   description:
     "ZF Canada provides professional Canadian immigration consulting services, including Express Entry, Permanent Residency, Study Permits, Work Permits, Family Sponsorship, Temporary Residence, Citizenship applications, and immigration assistance.",
   telephone: "+1 (905) 858-5589",
