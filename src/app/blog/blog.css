@@ -720,13 +720,22 @@ ul   { list-style: none; }
   text-underline-offset: 2px;
 }
 
-.blog-single-content ul,
+.blog-single-content ul {
+  list-style: disc;
+  padding-left: 1.6em;
+  margin-bottom: 1.2em;
+}
+
 .blog-single-content ol {
+  list-style: decimal;
   padding-left: 1.6em;
   margin-bottom: 1.2em;
 }
 
 .blog-single-content li { margin-bottom: 0.4em; }
+
+.blog-single-content ul ul { list-style: circle; }
+.blog-single-content ul ul ul { list-style: square; }
 
 .blog-single-content blockquote {
   border-left: 4px solid var(--zfc-red);
