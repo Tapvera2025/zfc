@@ -12,6 +12,7 @@ import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
 import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
 import { siteConfig } from "@/config/site";
+import { HtmlContent } from "@/lib/renderLines";
 
 export const dynamic = "force-dynamic";
 
@@ -73,9 +74,7 @@ export default async function PrCardCitizenshipPage() {
               <h3 className="zfc-heading-balanced">
                 <ServiceHeadingText text={intro.subheading} boldPhrases={["PR Cards and Canadian Citizenship"]} />
               </h3>
-              <p>
-                {intro.body}
-              </p>
+              <HtmlContent html={intro.body} />
               <Link href="/book-consultation" className="zfc-pr-card-intro__cta">
                 {intro.ctaText}
                 <span aria-hidden="true">↗</span>
@@ -90,9 +89,7 @@ export default async function PrCardCitizenshipPage() {
           <h2 id="pr-card-benefits-heading" className="zfc-pr-card-benefits__heading zfc-heading-balanced">
             <ServiceHeadingText text={benefits.heading} />
           </h2>
-          <p className="zfc-pr-card-benefits__intro">
-            {benefits.intro}
-          </p>
+          <HtmlContent html={benefits.intro} className="zfc-pr-card-benefits__intro" />
 
           <div className="zfc-pr-card-benefits__image-wrap">
             <Image
@@ -116,9 +113,7 @@ export default async function PrCardCitizenshipPage() {
               </li>
             ))}
           </ul>
-          <p className="zfc-pr-card-benefits__closing">
-            {benefits.closing}
-          </p>
+          <HtmlContent html={benefits.closing} className="zfc-pr-card-benefits__closing" />
         </div>
       </section>
 
@@ -139,9 +134,7 @@ export default async function PrCardCitizenshipPage() {
             />
           </div>
 
-          <p className="zfc-pr-card-citizenship__body">
-            {citizenship.body}
-          </p>
+          <HtmlContent html={citizenship.body} className="zfc-pr-card-citizenship__body" />
 
           <div className="zfc-pr-card-citizenship__cta-wrap">
             <Link href="/book-consultation" className="zfc-pr-card-citizenship__cta">
@@ -160,9 +153,7 @@ export default async function PrCardCitizenshipPage() {
           <ul className="zfc-pr-card-citizenship-checklist__list">
             {checklist.list.map((item) => <li key={item}>{item}</li>)}
           </ul>
-          <p className="zfc-pr-card-citizenship-checklist__closing">
-            {checklist.closing}
-          </p>
+          <HtmlContent html={checklist.closing} className="zfc-pr-card-citizenship-checklist__closing" />
         </div>
       </section>
 
@@ -198,9 +189,7 @@ export default async function PrCardCitizenshipPage() {
           <h2 className="zfc-pr-card-help__cta-heading zfc-heading-balanced">
             <ServiceHeadingText text={help.ctaHeading} />
           </h2>
-          <p className="zfc-pr-card-help__cta-text">
-            {help.ctaText}
-          </p>
+          <HtmlContent html={help.ctaText} className="zfc-pr-card-help__cta-text" />
           <p className="zfc-pr-card-help__call">
             Call +1 (905) 858-5589
           </p>

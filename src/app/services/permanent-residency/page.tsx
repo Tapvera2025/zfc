@@ -9,6 +9,7 @@ import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
 import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
 import { siteConfig } from "@/config/site";
+import { HtmlContent } from "@/lib/renderLines";
 
 export const dynamic = "force-dynamic";
 
@@ -61,9 +62,7 @@ export default async function PermanentResidencyPage() {
               </h3>
 
               <div className="zfc-permanent-residency-intro__copy">
-                {intro.body.split("\n\n").map((para) => (
-                  <p key={para}>{para}</p>
-                ))}
+                <HtmlContent html={intro.body} />
               </div>
 
               <Link href="/book-consultation" className="zfc-permanent-residency-intro__cta">
@@ -96,9 +95,7 @@ export default async function PermanentResidencyPage() {
             <ServiceHeadingText text={benefits.heading} />
           </h2>
 
-          <p className="zfc-permanent-residency-benefits__intro">
-            {benefits.intro}
-          </p>
+          <HtmlContent html={benefits.intro} className="zfc-permanent-residency-benefits__intro" />
 
           <div className="zfc-permanent-residency-benefits__media">
             <Image
@@ -149,9 +146,7 @@ export default async function PermanentResidencyPage() {
           </div>
 
           <div className="zfc-permanent-residency-eligibility__copy">
-            {eligibility.body.split("\n\n").map((para) => (
-              <p key={para}>{para}</p>
-            ))}
+            <HtmlContent html={eligibility.body} />
           </div>
 
           <Link href="/book-consultation" className="zfc-permanent-residency-eligibility__cta">
@@ -182,9 +177,7 @@ export default async function PermanentResidencyPage() {
           </div>
 
           <div className="zfc-permanent-residency-basic__content">
-            <p className="zfc-permanent-residency-basic__intro">
-              {basic.intro}
-            </p>
+            <HtmlContent html={basic.intro} className="zfc-permanent-residency-basic__intro" />
 
             <ul className="zfc-permanent-residency-basic__list">
               {basic.items.map((requirement) => (
@@ -196,9 +189,7 @@ export default async function PermanentResidencyPage() {
               ))}
             </ul>
 
-            <p className="zfc-permanent-residency-basic__closing">
-              {basic.closing}
-            </p>
+            <HtmlContent html={basic.closing} className="zfc-permanent-residency-basic__closing" />
           </div>
         </div>
       </section>
@@ -233,9 +224,7 @@ export default async function PermanentResidencyPage() {
               ))}
             </ul>
 
-            <p className="zfc-permanent-residency-refusals__closing">
-              {refusals.closing}
-            </p>
+            <HtmlContent html={refusals.closing} className="zfc-permanent-residency-refusals__closing" />
           </div>
         </div>
       </section>
@@ -269,9 +258,7 @@ export default async function PermanentResidencyPage() {
             <ServiceHeadingText text={process.heading} />
           </h3>
 
-          <p className="zfc-permanent-residency-process__body">
-            {process.body}
-          </p>
+          <HtmlContent html={process.body} className="zfc-permanent-residency-process__body" />
 
           <p className="zfc-permanent-residency-process__contact">
             <a href="tel:+19058585589">contact us at +1 (905) 858-5589</a>

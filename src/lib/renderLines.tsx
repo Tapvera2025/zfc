@@ -24,3 +24,45 @@ export function renderParagraphs(text: string, className?: string) {
       <p key={i} className={className}>{para}</p>
     ));
 }
+
+/**
+ * Renders a CMS body field that may contain either HTML (from the rich-text
+ * editor) or legacy plain text (from the old textarea).
+ *
+ * - HTML content → rendered with dangerouslySetInnerHTML inside a <div>.
+ *   The className is applied to the wrapper so CSS descendant selectors work.
+ * - Plain text → split on double-newlines, each chunk becomes a <p>.
+ *
+ * This keeps backward compatibility: pages edited before the rich-text
+ * upgrade continue to render correctly without any data migration.
+ */
+export function HtmlContent({
+  html,
+  className,
+}: {
+  html: string;
+  className?: string;
+}) {
+  if (!html) return null;
+  if (/<[a-zA-Z]/.test(html.trim())) {
+    return (
+      <div
+        className={className}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    );
+  }
+  return (
+    <>
+      {html
+        .split(/\n{2,}/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((para, i) => (
+          <p key={i} className={className}>
+            {para}
+          </p>
+        ))}
+    </>
+  );
+}

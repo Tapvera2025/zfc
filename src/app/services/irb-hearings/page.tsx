@@ -11,6 +11,7 @@ import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
 import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
 import { siteConfig } from "@/config/site";
+import { HtmlContent } from "@/lib/renderLines";
 
 export const dynamic = "force-dynamic";
 
@@ -62,9 +63,7 @@ export default async function IrbHearingsPage() {
                 <ServiceHeadingText text={intro.subheading} boldPhrases={["IRB Hearing and Appeal Support"]} />
               </h3>
 
-              {intro.body.split("\n\n").map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+              <HtmlContent html={intro.body} />
             </div>
 
             <div className="zfc-irb-intro__image-wrap">
@@ -100,9 +99,7 @@ export default async function IrbHearingsPage() {
               />
             </div>
 
-            <p className="zfc-irb-board__body">
-              {board.body}
-            </p>
+            <HtmlContent html={board.body} className="zfc-irb-board__body" />
           </div>
         </div>
       </section>
@@ -131,9 +128,7 @@ export default async function IrbHearingsPage() {
           {divisions.items.map((division) => (
             <article key={division.title} className="zfc-irb-divisions__item">
               <h3 className="zfc-irb-divisions__heading">{division.title}</h3>
-              {division.body.split("\n\n").map((paragraph) => (
-                <p key={paragraph} className="zfc-irb-divisions__body">{paragraph}</p>
-              ))}
+              <HtmlContent html={division.body} className="zfc-irb-divisions__body" />
             </article>
           ))}
         </div>
@@ -157,9 +152,7 @@ export default async function IrbHearingsPage() {
 
           <div className="zfc-irb-hearing__layout">
             <div className="zfc-irb-hearing__copy">
-              <p className="zfc-irb-hearing__body">
-                {hearing.intro}
-              </p>
+              <HtmlContent html={hearing.intro} className="zfc-irb-hearing__body" />
 
               <ul className="zfc-irb-hearing__points">
                 {hearing.list.map((point) => (
@@ -212,9 +205,7 @@ export default async function IrbHearingsPage() {
               <h2 className="zfc-irb-closing__consultation-heading zfc-heading-balanced">
                 <ServiceHeadingText text={closing.consultationHeading} />
               </h2>
-              <p className="zfc-irb-closing__consultation-body">
-                {closing.consultationBody}
-              </p>
+              <HtmlContent html={closing.consultationBody} className="zfc-irb-closing__consultation-body" />
               <a href="tel:+19058585589" className="zfc-irb-closing__call">
                 Call +1 (905) 858-5589
               </a>

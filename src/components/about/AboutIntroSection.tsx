@@ -32,7 +32,8 @@ export default function AboutIntroSection({
       <MixedHeadingText text={heading} boldPhrases={["ZF Canada", "Canada Visa Consultants"]} />
     );
 
-  const paragraphs = body
+  const isHtml = /<[a-zA-Z]/.test(body.trim());
+  const paragraphs = isHtml ? [] : body
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
@@ -79,11 +80,15 @@ export default function AboutIntroSection({
           </div>
 
           <div className="zfc-about-intro__content-col">
-            {paragraphs.map((paragraph) => (
-              <p className="zfc-about-intro__body" key={paragraph}>
-                {paragraph}
-              </p>
-            ))}
+            {isHtml ? (
+              <div className="zfc-about-intro__body" dangerouslySetInnerHTML={{ __html: body }} />
+            ) : (
+              paragraphs.map((paragraph) => (
+                <p className="zfc-about-intro__body" key={paragraph}>
+                  {paragraph}
+                </p>
+              ))
+            )}
           </div>
         </div>
       </div>

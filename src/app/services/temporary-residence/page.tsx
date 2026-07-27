@@ -12,6 +12,7 @@ import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
 import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
 import { siteConfig } from "@/config/site";
+import { HtmlContent } from "@/lib/renderLines";
 
 export const dynamic = "force-dynamic";
 
@@ -62,9 +63,7 @@ export default async function TemporaryResidencePage() {
               <h3 className="zfc-temporary-intro__subheading zfc-heading-balanced">
                 <ServiceHeadingText text={intro.subheading} />
               </h3>
-              <p className="zfc-temporary-intro__body">
-                {intro.body}
-              </p>
+              <HtmlContent html={intro.body} className="zfc-temporary-intro__body" />
               <Link href="/book-consultation" className="zfc-temporary-intro__cta">
                 {intro.ctaText}
                 <span aria-hidden="true">↗</span>
@@ -91,9 +90,7 @@ export default async function TemporaryResidencePage() {
           <h2 id="temporary-services-heading" className="zfc-temporary-services__heading zfc-heading-balanced">
             <ServiceHeadingText text={services.heading} />
           </h2>
-          <p className="zfc-temporary-services__body">
-            {services.body}
-          </p>
+          <HtmlContent html={services.body} className="zfc-temporary-services__body" />
 
           <div className="zfc-temporary-services__image-wrap">
             <Image
@@ -137,7 +134,7 @@ export default async function TemporaryResidencePage() {
           </div>
 
           <div className="zfc-temporary-refusals__copy">
-            <p>{refusals.body}</p>
+            <HtmlContent html={refusals.body} />
 
             <p className="zfc-temporary-refusals__lead">
               {refusals.listLabel}
@@ -149,7 +146,7 @@ export default async function TemporaryResidencePage() {
               ))}
             </ul>
 
-            <p>{refusals.closing}</p>
+            <HtmlContent html={refusals.closing} />
           </div>
 
           <div className="zfc-temporary-refusals__cta-wrap">
@@ -217,9 +214,7 @@ export default async function TemporaryResidencePage() {
 
         <div className="zfc-temporary-process__help">
           <h2 className="zfc-heading-balanced"><ServiceHeadingText text={process.helpHeading} /></h2>
-          <p>
-            {process.helpBody}
-          </p>
+          <HtmlContent html={process.helpBody} />
           <a href="tel:+19058585589">Call +1 (905) 858-5589</a>
         </div>
       </section>

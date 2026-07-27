@@ -10,7 +10,7 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
-import { renderParagraphs } from "@/lib/renderLines";
+import { HtmlContent } from "@/lib/renderLines";
 import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
 import { siteConfig } from "@/config/site";
 
@@ -62,9 +62,7 @@ export default async function MisrepresentationPage() {
 
           <div className="zfc-misrepresentation-intro__grid">
             <div className="zfc-misrepresentation-intro__content">
-              <p className="zfc-misrepresentation-intro__text">
-                {intro.body}
-              </p>
+              <HtmlContent html={intro.body} className="zfc-misrepresentation-intro__text" />
 
               <p className="zfc-misrepresentation-intro__text zfc-misrepresentation-intro__text--label">
                 {intro.listLabel}
@@ -89,9 +87,7 @@ export default async function MisrepresentationPage() {
             </div>
           </div>
 
-          <p className="zfc-misrepresentation-intro__closing">
-            {intro.closing}
-          </p>
+          <HtmlContent html={intro.closing} className="zfc-misrepresentation-intro__closing" />
 
           <Link href="/book-consultation" className="zfc-misrepresentation-intro__cta">
             <span>{intro.ctaText}</span>
@@ -121,7 +117,7 @@ export default async function MisrepresentationPage() {
             </div>
 
             <div className="zfc-misrepresentation-accused__content">
-              {renderParagraphs(accused.body, "zfc-misrepresentation-accused__text")}
+              <HtmlContent html={accused.body} className="zfc-misrepresentation-accused__text" />
             </div>
           </div>
         </div>
@@ -133,9 +129,7 @@ export default async function MisrepresentationPage() {
             <ServiceHeadingText text={challenge.heading} />
           </h2>
 
-          <p className="zfc-misrepresentation-challenge__intro">
-            {challenge.intro}
-          </p>
+          <HtmlContent html={challenge.intro} className="zfc-misrepresentation-challenge__intro" />
 
           <div className="zfc-misrepresentation-challenge__items">
             {challenge.items.map((option) => (
@@ -172,18 +166,14 @@ export default async function MisrepresentationPage() {
             <h2 id="misrepresentation-trust-heading" className="zfc-misrepresentation-trust__heading zfc-heading-balanced">
               <ServiceHeadingText text={trust.heading} />
             </h2>
-            <p className="zfc-misrepresentation-trust__text">
-              {trust.text}
-            </p>
+            <HtmlContent html={trust.text} className="zfc-misrepresentation-trust__text" />
           </div>
 
           <div className="zfc-misrepresentation-trust__block zfc-misrepresentation-trust__block--cta">
             <h2 className="zfc-misrepresentation-trust__heading zfc-heading-balanced">
               <ServiceHeadingText text={trust.ctaHeading} />
             </h2>
-            <p className="zfc-misrepresentation-trust__text">
-              {trust.ctaText}
-            </p>
+            <HtmlContent html={trust.ctaText} className="zfc-misrepresentation-trust__text" />
           </div>
         </div>
       </section>

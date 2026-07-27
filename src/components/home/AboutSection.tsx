@@ -12,21 +12,23 @@ export default function AboutSection({
   heading = HOME_ABOUT_HEADING,
   body = HOME_ABOUT_BODY,
 }: AboutSectionProps) {
-  const lines = body.split("\n").filter((l) => l.trim() !== "");
+  const isHtml = /<[a-zA-Z]/.test(body.trim());
 
   type Block = { type: "p"; text: string } | { type: "ul"; items: string[] };
-  const blocks: Block[] = [];
-
-  for (const line of lines) {
-    if (line.startsWith("• ")) {
-      const last = blocks[blocks.length - 1];
-      if (last?.type === "ul") {
-        last.items.push(line.slice(2));
+  let blocks: Block[] = [];
+  if (!isHtml) {
+    const lines = body.split("\n").filter((l) => l.trim() !== "");
+    for (const line of lines) {
+      if (line.startsWith("• ")) {
+        const last = blocks[blocks.length - 1];
+        if (last?.type === "ul") {
+          last.items.push(line.slice(2));
+        } else {
+          blocks.push({ type: "ul", items: [line.slice(2)] });
+        }
       } else {
-        blocks.push({ type: "ul", items: [line.slice(2)] });
+        blocks.push({ type: "p", text: line });
       }
-    } else {
-      blocks.push({ type: "p", text: line });
     }
   }
 
@@ -53,8 +55,11 @@ export default function AboutSection({
             />
           </h2>
 
-          <div className="zfc-about__body">
-            {blocks.map((block, i) =>
+          <div
+            className="zfc-about__body"
+            {...(isHtml ? { dangerouslySetInnerHTML: { __html: body } } : {})}
+          >
+            {!isHtml && blocks.map((block, i) =>
               block.type === "ul" ? (
                 <ul key={i}>
                   {block.items.map((item, j) => <li key={j}>{item}</li>)}

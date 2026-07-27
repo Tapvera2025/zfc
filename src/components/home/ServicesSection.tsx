@@ -109,7 +109,13 @@ export default function ServicesSection({
           OUR SERVICES
         </div>
         <h2 className="zfc-svc-list__heading zfc-heading-balanced">{renderServicesHeading(heading)}</h2>
-        {intro && <p className="zfc-svc-list__intro">{intro}</p>}
+        {intro && (
+          /<[a-zA-Z]/.test(intro.trim()) ? (
+            <div className="zfc-svc-list__intro" dangerouslySetInnerHTML={{ __html: intro }} />
+          ) : (
+            <p className="zfc-svc-list__intro">{intro}</p>
+          )
+        )}
       </div>
 
       <div className="zfc-svc-list__grid">

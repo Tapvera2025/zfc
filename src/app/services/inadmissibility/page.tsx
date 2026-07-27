@@ -12,6 +12,7 @@ import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
 import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
 import { siteConfig } from "@/config/site";
+import { HtmlContent } from "@/lib/renderLines";
 
 export const dynamic = "force-dynamic";
 
@@ -55,11 +56,7 @@ export default async function InadmissibilityPage() {
           </h2>
 
           <div className="zfc-inadmissibility-intro__copy">
-            {intro.body.split("\n\n").map((paragraph) => (
-              <p key={paragraph} className="zfc-inadmissibility-intro__body">
-                {paragraph}
-              </p>
-            ))}
+            <HtmlContent html={intro.body} className="zfc-inadmissibility-intro__body" />
           </div>
 
           <div className="zfc-inadmissibility-intro__image-wrap">
@@ -84,9 +81,7 @@ export default async function InadmissibilityPage() {
 
           <div className="zfc-inadmissibility-admissibility__grid">
             <div className="zfc-inadmissibility-admissibility__content">
-              <p className="zfc-inadmissibility-admissibility__text">
-                {admissibility.body}
-              </p>
+              <HtmlContent html={admissibility.body} className="zfc-inadmissibility-admissibility__text" />
 
               <p className="zfc-inadmissibility-admissibility__text zfc-inadmissibility-admissibility__text--label">
                 {admissibility.listLabel}
@@ -100,9 +95,7 @@ export default async function InadmissibilityPage() {
                 ))}
               </ul>
 
-              <p className="zfc-inadmissibility-admissibility__closing">
-                {admissibility.closing}
-              </p>
+              <HtmlContent html={admissibility.closing} className="zfc-inadmissibility-admissibility__closing" />
 
               <Link href="/free-assessment" className="zfc-inadmissibility-admissibility__cta">
                 <span>{admissibility.ctaText}</span>
@@ -145,9 +138,7 @@ export default async function InadmissibilityPage() {
 
           <div className="zfc-inadmissibility-reasons__grid">
             <div className="zfc-inadmissibility-reasons__content">
-              <p className="zfc-inadmissibility-reasons__text">
-                {reasons.intro}
-              </p>
+              <HtmlContent html={reasons.intro} className="zfc-inadmissibility-reasons__text" />
 
               <ul className="zfc-inadmissibility-reasons__list">
                 {reasons.items.map((reason) => (
@@ -158,9 +149,7 @@ export default async function InadmissibilityPage() {
                 ))}
               </ul>
 
-              <p className="zfc-inadmissibility-reasons__text zfc-inadmissibility-reasons__text--closing">
-                {reasons.closing}
-              </p>
+              <HtmlContent html={reasons.closing} className="zfc-inadmissibility-reasons__text zfc-inadmissibility-reasons__text--closing" />
             </div>
 
             <div className="zfc-inadmissibility-reasons__media">
@@ -180,9 +169,7 @@ export default async function InadmissibilityPage() {
               <ServiceHeadingText text={reasons.ctaHeading} />
             </h2>
 
-            <p className="zfc-inadmissibility-reasons__cta-text">
-              {reasons.ctaText}
-            </p>
+            <HtmlContent html={reasons.ctaText} className="zfc-inadmissibility-reasons__cta-text" />
 
             <Link href="/free-assessment" className="zfc-inadmissibility-reasons__cta">
               <span>Get Expert Immigration Advice</span>

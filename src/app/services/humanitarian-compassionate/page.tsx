@@ -11,6 +11,7 @@ import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
 import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
 import { siteConfig } from "@/config/site";
+import { HtmlContent } from "@/lib/renderLines";
 
 export const dynamic = "force-dynamic";
 
@@ -62,9 +63,7 @@ export default async function HumanitarianCompassionatePage() {
             <ServiceHeadingText text={intro.subheading} />
           </h3>
 
-          <p className="zfc-hc-intro__body">
-            {intro.body}
-          </p>
+          <HtmlContent html={intro.body} className="zfc-hc-intro__body" />
 
           <p className="zfc-hc-intro__body">
             {intro.listLabel}
@@ -79,9 +78,7 @@ export default async function HumanitarianCompassionatePage() {
             ))}
           </ul>
 
-          <p className="zfc-hc-intro__body zfc-hc-intro__body--closing">
-            {intro.closing}
-          </p>
+          <HtmlContent html={intro.closing} className="zfc-hc-intro__body zfc-hc-intro__body--closing" />
         </div>
       </main>
 
@@ -104,9 +101,7 @@ export default async function HumanitarianCompassionatePage() {
             <ServiceHeadingText text={eligibility.heading} />
           </h2>
 
-          <p className="zfc-hc-eligibility__text">
-            {eligibility.body}
-          </p>
+          <HtmlContent html={eligibility.body} className="zfc-hc-eligibility__text" />
 
           <p className="zfc-hc-eligibility__text">{eligibility.eligibleLabel}</p>
 
@@ -126,9 +121,7 @@ export default async function HumanitarianCompassionatePage() {
             ))}
           </ul>
 
-          <p className="zfc-hc-eligibility__text zfc-hc-eligibility__text--closing">
-            {eligibility.closing}
-          </p>
+          <HtmlContent html={eligibility.closing} className="zfc-hc-eligibility__text zfc-hc-eligibility__text--closing" />
         </div>
       </section>
 
@@ -150,9 +143,7 @@ export default async function HumanitarianCompassionatePage() {
             </div>
 
             <div className="zfc-hc-common__content">
-              <p className="zfc-hc-common__text">
-                {common.intro}
-              </p>
+              <HtmlContent html={common.intro} className="zfc-hc-common__text" />
 
               <ul className="zfc-hc-common__list">
                 {common.items.map((item) => (
@@ -162,9 +153,7 @@ export default async function HumanitarianCompassionatePage() {
                 ))}
               </ul>
 
-              <p className="zfc-hc-common__text">
-                {common.closing}
-              </p>
+              <HtmlContent html={common.closing} className="zfc-hc-common__text" />
             </div>
           </div>
         </div>
@@ -188,9 +177,7 @@ export default async function HumanitarianCompassionatePage() {
 
           <div className="zfc-hc-strengthen__top">
             <div className="zfc-hc-strengthen__intro">
-              <p className="zfc-hc-strengthen__text">
-                {strengthen.intro}
-              </p>
+              <HtmlContent html={strengthen.intro} className="zfc-hc-strengthen__text" />
 
               <ul className="zfc-hc-strengthen__list">
                 {strengthen.circumstances.map((item) => (
@@ -222,20 +209,14 @@ export default async function HumanitarianCompassionatePage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="zfc-hc-strengthen__text">
-              {strengthen.evidenceClosing}
-            </p>
+            <HtmlContent html={strengthen.evidenceClosing} className="zfc-hc-strengthen__text" />
           </div>
 
           <div className="zfc-hc-strengthen__block">
             <h3 className="zfc-hc-strengthen__subheading zfc-heading-balanced">
               <ServiceHeadingText text={strengthen.processingHeading} boldPhrases={["Legal Support"]} />
             </h3>
-            {strengthen.processingBody.split("\n\n").map((paragraph) => (
-              <p key={paragraph} className="zfc-hc-strengthen__text">
-                {paragraph}
-              </p>
-            ))}
+            <HtmlContent html={strengthen.processingBody} className="zfc-hc-strengthen__text" />
           </div>
         </div>
       </section>

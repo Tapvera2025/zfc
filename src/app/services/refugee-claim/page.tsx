@@ -10,6 +10,7 @@ import Footer from "@/components/home/Footer";
 import Image from "next/image";
 import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
+import { HtmlContent } from "@/lib/renderLines";
 import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
 import { siteConfig } from "@/config/site";
 
@@ -62,9 +63,7 @@ export default async function RefugeeClaimPage() {
               <h3 className="zfc-refugee-claim-intro__subheading zfc-heading-balanced">
                 <ServiceHeadingText text={intro.subheading} />
               </h3>
-              <p className="zfc-refugee-claim-intro__text">
-                {intro.body}
-              </p>
+              <HtmlContent html={intro.body} className="zfc-refugee-claim-intro__text" />
             </div>
 
             <div className="zfc-refugee-claim-intro__media">
@@ -100,9 +99,7 @@ export default async function RefugeeClaimPage() {
               />
             </div>
 
-            <p className="zfc-refugee-claim-eligibility__text">
-              {eligibility.body}
-            </p>
+            <HtmlContent html={eligibility.body} className="zfc-refugee-claim-eligibility__text" />
           </div>
         </div>
       </section>
@@ -179,9 +176,7 @@ export default async function RefugeeClaimPage() {
 
           <div className="zfc-refugee-claim-strengthen__layout">
             <div className="zfc-refugee-claim-strengthen__copy">
-              {strengthen.body.split("\n\n").map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+              <HtmlContent html={strengthen.body} />
             </div>
 
             <div className="zfc-refugee-claim-strengthen__media">
@@ -204,9 +199,7 @@ export default async function RefugeeClaimPage() {
             <ServiceHeadingText text={start.heading} />
           </h2>
 
-          <p className="zfc-refugee-claim-start__text">
-            {start.body}
-          </p>
+          <HtmlContent html={start.body} className="zfc-refugee-claim-start__text" />
 
           <a href="tel:+19058585589" className="zfc-refugee-claim-start__call">
             Call +1 (905) 858-5589

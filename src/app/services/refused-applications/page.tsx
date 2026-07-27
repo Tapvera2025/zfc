@@ -12,6 +12,7 @@ import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
 import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
 import { siteConfig } from "@/config/site";
+import { HtmlContent } from "@/lib/renderLines";
 
 export const dynamic = "force-dynamic";
 
@@ -59,11 +60,7 @@ export default async function RefusedApplicationsPage() {
           </h3>
 
           <div className="zfc-refused-main__copy">
-            {main.body.split("\n\n").map((paragraph) => (
-              <p key={paragraph} className="zfc-refused-main__body">
-                {paragraph}
-              </p>
-            ))}
+            <HtmlContent html={main.body} className="zfc-refused-main__body" />
           </div>
 
           <Link href="/free-assessment" className="zfc-refused-main__cta">
@@ -89,11 +86,7 @@ export default async function RefusedApplicationsPage() {
               <ServiceHeadingText text={reasons.heading} />
             </h2>
 
-            {reasons.intro.split("\n\n").map((paragraph) => (
-              <p key={paragraph} className="zfc-refused-reasons__body">
-                {paragraph}
-              </p>
-            ))}
+            <HtmlContent html={reasons.intro} className="zfc-refused-reasons__body" />
 
             <ul className="zfc-refused-reasons__list">
               {reasons.items.map((reason) => (
@@ -104,9 +97,7 @@ export default async function RefusedApplicationsPage() {
               ))}
             </ul>
 
-            <p className="zfc-refused-reasons__body zfc-refused-reasons__body--closing">
-              {reasons.closing}
-            </p>
+            <HtmlContent html={reasons.closing} className="zfc-refused-reasons__body zfc-refused-reasons__body--closing" />
           </section>
         </div>
       </main>
@@ -140,11 +131,7 @@ export default async function RefusedApplicationsPage() {
             </div>
 
             <div className="zfc-refused-approach__copy">
-              {approach.body.split("\n\n").map((paragraph) => (
-                <p key={paragraph} className="zfc-refused-approach__body">
-                  {paragraph}
-                </p>
-              ))}
+              <HtmlContent html={approach.body} className="zfc-refused-approach__body" />
             </div>
           </div>
         </div>

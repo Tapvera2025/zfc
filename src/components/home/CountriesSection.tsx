@@ -65,7 +65,11 @@ export default function CountriesSection({
             />
           </h2>
 
-          <p className="zfc-countries__body">{body}</p>
+          {/<[a-zA-Z]/.test(body.trim()) ? (
+            <div className="zfc-countries__body" dangerouslySetInnerHTML={{ __html: body }} />
+          ) : (
+            <p className="zfc-countries__body">{body}</p>
+          )}
         </div>
 
         {/* Right: country grid + CTA */}

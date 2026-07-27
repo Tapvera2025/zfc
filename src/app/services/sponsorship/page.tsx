@@ -10,6 +10,7 @@ import FAQSection from "@/components/home/FAQSection";
 import Footer from "@/components/home/Footer";
 import ServiceHeadingText from "@/components/common/ServiceHeadingText";
 import { getPageContent } from "@/lib/page-content-store";
+import { HtmlContent } from "@/lib/renderLines";
 import BreadcrumbJsonLd from "@/components/common/BreadcrumbJsonLd";
 import { siteConfig } from "@/config/site";
 
@@ -62,9 +63,7 @@ export default async function SponsorshipPage() {
               </h3>
 
               <div className="zfc-sponsorship-intro__copy">
-                <p className="zfc-sponsorship-intro__text">
-                  {intro.body}
-                </p>
+                <HtmlContent html={intro.body} className="zfc-sponsorship-intro__text" />
 
                 <ul className="zfc-sponsorship-intro__list">
                   {intro.items.map((item) => (
@@ -118,11 +117,7 @@ export default async function SponsorshipPage() {
             </div>
 
             <div className="zfc-sponsorship-qualifies__content">
-              {qualifies.body.split("\n\n").map((paragraph) => (
-                <p key={paragraph} className="zfc-sponsorship-qualifies__text">
-                  {paragraph}
-                </p>
-              ))}
+              <HtmlContent html={qualifies.body} className="zfc-sponsorship-qualifies__text" />
 
               <ul className="zfc-sponsorship-qualifies__list">
                 {qualifies.items.map((item) => (
@@ -138,9 +133,7 @@ export default async function SponsorshipPage() {
                 ))}
               </ul>
 
-              <p className="zfc-sponsorship-qualifies__text">
-                {qualifies.closing}
-              </p>
+              <HtmlContent html={qualifies.closing} className="zfc-sponsorship-qualifies__text" />
 
               <Link href="/book-consultation" className="zfc-sponsorship-qualifies__cta">
                 <span>{qualifies.ctaText}</span>
@@ -202,9 +195,7 @@ export default async function SponsorshipPage() {
               <ServiceHeadingText text={trust.heading} />
             </h2>
 
-            <p className="zfc-sponsorship-trust__text">
-              {trust.intro}
-            </p>
+            <HtmlContent html={trust.intro} className="zfc-sponsorship-trust__text" />
 
             <ul className="zfc-sponsorship-trust__list">
               {trust.list.map((item) => (
@@ -212,9 +203,7 @@ export default async function SponsorshipPage() {
               ))}
             </ul>
 
-            <p className="zfc-sponsorship-trust__text">
-              {trust.closing}
-            </p>
+            <HtmlContent html={trust.closing} className="zfc-sponsorship-trust__text" />
           </div>
 
           <div className="zfc-sponsorship-trust__block">
@@ -222,9 +211,7 @@ export default async function SponsorshipPage() {
               <ServiceHeadingText text={trust.ctaHeading} />
             </h2>
 
-            <p className="zfc-sponsorship-trust__text">
-              {trust.ctaText}
-            </p>
+            <HtmlContent html={trust.ctaText} className="zfc-sponsorship-trust__text" />
 
             <p className="zfc-sponsorship-trust__call">
               Call +1(905)858-5589
