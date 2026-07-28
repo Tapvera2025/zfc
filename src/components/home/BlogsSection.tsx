@@ -1,27 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import MixedHeadingText from "@/components/common/MixedHeadingText";
+import { listPosts } from "@/lib/blog-store";
 
-const smallPosts = [
-  {
-    id: 2,
-    thumb: "/assets/blog-thumb-1.webp",
-    title: "Your Complete Guide To Temporary Residence Canada",
-    date: "27 AUGUST, 2026",
-  },
-  {
-    id: 3,
-    thumb: "/assets/blog-thumb-2.webp",
-    title: "8 Common Mistakes That Lead To Misrepresentation In Canada",
-    date: "27 AUGUST, 2026",
-  },
-  {
-    id: 4,
-    thumb: "/assets/blog-thumb-3.webp",
-    title: "8 Mistakes That Lead To Application Refusals In Canada",
-    date: "27 AUGUST, 2026",
-  },
-];
+const FALLBACK_IMG = "/assets/blog-featured.webp";
+
+// Matches the section's original "27 AUGUST, 2026" style exactly (day,
+// full month name upper-cased, comma, year) but built from the real post
+// date. Pinned to UTC so it renders the same regardless of which
+// timezone the server happens to be running in — see the same fix on
+// src/app/blog/[slug]/page.tsx.
+function formatDate(iso: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const day = d.getUTCDate();
+  const month = d.toLocaleDateString("en-US", { month: "long", timeZone: "UTC" }).toUpperCase();
+  return `${day} ${month}, ${d.getUTCFullYear()}`;
+}
 
 const PersonIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -37,7 +33,21 @@ const CalendarIcon = () => (
   </svg>
 );
 
-export default function BlogsSection() {
+// Async Server Component — fetches real published posts directly from
+// the store (same pattern as locations/page.tsx and blog/[slug]/page.tsx),
+// no client fetch needed. Used on the homepage and the /locations page.
+// 1 featured + up to 3 small = 4 total; previously this whole section was
+// hardcoded dummy content that never reflected what was actually
+// published.
+export default async function BlogsSection() {
+  const { posts } = await listPosts({ status: "published", sort: "newest", limit: 4 });
+
+  // Nothing published yet — hide the section rather than show an empty
+  // "featured post" with nothing behind it.
+  if (posts.length === 0) return null;
+
+  const [featured, ...rest] = posts;
+
   return (
     <section className="zfc-blogs" aria-label="Weekly best blogs">
       {/* Header row */}
@@ -62,12 +72,12 @@ export default function BlogsSection() {
       {/* Two-column layout */}
       <div className="zfc-blogs__body">
 
-        {/* Left — large featured post */}
-        <article className="zfc-blogs__featured">
+        {/* Left — large featured post (most recently published) */}
+        <Link href={`/blog/${featured.slug}`} className="zfc-blogs__featured">
           <div className="zfc-blogs__featured-img">
             <Image
-              src="/assets/blog-featured.webp"
-              alt="Latest Canada Immigration Rules 2026: What Has Changed?"
+              src={featured.featuredImage ?? FALLBACK_IMG}
+              alt={featured.featuredImageAlt || featured.title}
               fill
               sizes="(max-width: 900px) 100vw, 50vw"
               className="object-cover object-center"
@@ -78,28 +88,28 @@ export default function BlogsSection() {
             <div className="zfc-blogs__featured-content">
               <span className="zfc-blogs__badge">NEW</span>
               <h3 className="zfc-blogs__featured-title">
-                Latest Canada Immigration Rules 2026: What Has Changed?
+                {featured.title}
               </h3>
               <div className="zfc-blogs__meta zfc-blogs__meta--light">
                 <span className="zfc-blogs__meta-item">
-                  <PersonIcon /> BY ADMIN
+                  <PersonIcon /> BY {featured.author.toUpperCase()}
                 </span>
                 <span className="zfc-blogs__meta-item">
-                  <CalendarIcon /> 27 AUGUST, 2026
+                  <CalendarIcon /> {formatDate(featured.publishedAt ?? featured.createdAt)}
                 </span>
               </div>
             </div>
           </div>
-        </article>
+        </Link>
 
-        {/* Right — 3 small posts */}
+        {/* Right — remaining recent posts (up to 3) */}
         <div className="zfc-blogs__list">
-          {smallPosts.map((post) => (
-            <article key={post.id} className="zfc-blogs__post">
+          {rest.map((post) => (
+            <Link key={post.id} href={`/blog/${post.slug}`} className="zfc-blogs__post">
               <div className="zfc-blogs__post-thumb">
                 <Image
-                  src={post.thumb}
-                  alt={post.title}
+                  src={post.featuredImage ?? FALLBACK_IMG}
+                  alt={post.featuredImageAlt || post.title}
                   fill
                   sizes="180px"
                   className="object-cover object-center"
@@ -110,14 +120,14 @@ export default function BlogsSection() {
                 <h3 className="zfc-blogs__post-title">{post.title}</h3>
                 <div className="zfc-blogs__meta">
                   <span className="zfc-blogs__meta-item">
-                    <PersonIcon /> BY ADMIN
+                    <PersonIcon /> BY {post.author.toUpperCase()}
                   </span>
                   <span className="zfc-blogs__meta-item">
-                    <CalendarIcon /> {post.date}
+                    <CalendarIcon /> {formatDate(post.publishedAt ?? post.createdAt)}
                   </span>
                 </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
 
