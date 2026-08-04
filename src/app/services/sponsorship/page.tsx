@@ -214,7 +214,7 @@ export default async function SponsorshipPage() {
             <HtmlContent html={trust.ctaText} className="zfc-sponsorship-trust__text" />
 
             <p className="zfc-sponsorship-trust__call">
-              Call +1(905)858-5589
+              <a href="tel:+19058585589">Call +1(905)858-5589</a>
             </p>
 
             <p className="zfc-sponsorship-trust__text zfc-sponsorship-trust__text--closing">

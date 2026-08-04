@@ -64,7 +64,7 @@ export default function ContactSection({
               </div>
               <div className="zfc-contact__info-text">
                 <span className="zfc-contact__info-label">Phone</span>
-                <span className="zfc-contact__info-value">+1 (905) 858-5589</span>
+                <a href="tel:+19058585589" className="zfc-contact__info-value">+1 (905) 858-5589</a>
               </div>
             </div>
 
@@ -76,7 +76,7 @@ export default function ContactSection({
               </div>
               <div className="zfc-contact__info-text">
                 <span className="zfc-contact__info-label">E-MAIL</span>
-                <span className="zfc-contact__info-value">info@zfcanada.com</span>
+                <a href="mailto:info@zfcanada.com" className="zfc-contact__info-value">info@zfcanada.com</a>
               </div>
             </div>
           </div>

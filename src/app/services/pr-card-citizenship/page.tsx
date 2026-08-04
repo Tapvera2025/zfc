@@ -191,7 +191,7 @@ export default async function PrCardCitizenshipPage() {
           </h2>
           <HtmlContent html={help.ctaText} className="zfc-pr-card-help__cta-text" />
           <p className="zfc-pr-card-help__call">
-            Call +1 (905) 858-5589
+            <a href="tel:+19058585589">Call +1 (905) 858-5589</a>
           </p>
           <p className="zfc-pr-card-help__cta-text zfc-pr-card-help__cta-text--closing">
             to get started with trusted immigration support.
