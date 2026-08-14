@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import FormToast from "@/components/common/FormToast";
 
 const TITLES = ["Mr.", "Mrs.", "Ms.", "Dr.", "Prof."];
 const MARITAL_STATUS = ["Single", "Married", "Common-Law", "Divorced", "Widowed", "Separated"];
@@ -88,17 +89,19 @@ export default function FreeAssessmentForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ formType: "free-assessment", data: { ...form, areasOfInterest: areas } }),
       });
-      if (res.ok) {
+      const json = await res.json().catch(() => ({}));
+      if (json.success) {
         setStatus("success");
         setMessage("Thank you! We've received your assessment request and will be in touch shortly.");
         setForm({ ...EMPTY_FORM });
         setAreas([]);
       } else {
-        throw new Error();
+        setStatus("error");
+        setMessage(json.message || "Something went wrong. Please try again or call us at +1 (905) 858-5589.");
       }
     } catch {
       setStatus("error");
-      setMessage("Something went wrong. Please try again or call us at +1 (905) 858-5589.");
+      setMessage("Could not reach the server. Please check your connection and try again.");
     }
   }
 
@@ -478,13 +481,16 @@ export default function FreeAssessmentForm({
               placeholder="Any other information you would like to provide"
               value={form.furtherInfo} onChange={handleChange} />
 
-            {status === "error" && (
-              <div className="zfc-af-message zfc-af-message--error">{message}</div>
-            )}
-
             <button type="submit" className="zfc-af-submit" disabled={status === "loading"}>
               {status === "loading" ? "Submitting…" : submitButtonText}
             </button>
+
+            {status === "error" && (
+              <FormToast
+                message={message || "Something went wrong. Please try again."}
+                onDismiss={() => setStatus("idle")}
+              />
+            )}
 
           </form>
         </div>

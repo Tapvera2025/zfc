@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from "react";
+import FormToast from "@/components/common/FormToast";
 
 const SERVICES = [
   { name: "Humanitarian & Compassionate", price: 150 },
@@ -195,7 +196,6 @@ export default function BookingWizard() {
       if (!upJson.success) {
         setSubmitError(upJson.message || "Receipt upload failed. Please try again.");
         setSubmitState("error");
-        setTimeout(() => setSubmitState("idle"), 4000);
         return;
       }
 
@@ -220,18 +220,16 @@ export default function BookingWizard() {
           },
         }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (json.success) {
         setStep(5);
       } else {
-        setSubmitError("Something went wrong. Please try again.");
+        setSubmitError(json.message || "Booking could not be saved. Please try again.");
         setSubmitState("error");
-        setTimeout(() => setSubmitState("idle"), 4000);
       }
     } catch {
-      setSubmitError("Something went wrong. Please try again.");
+      setSubmitError("Could not reach the server. Please check your connection and try again.");
       setSubmitState("error");
-      setTimeout(() => setSubmitState("idle"), 4000);
     }
   }
 
@@ -699,7 +697,10 @@ export default function BookingWizard() {
                 )}
 
                 {submitState === "error" && (
-                  <p className="zfc-booking__error">{submitError || "Something went wrong. Please try again."}</p>
+                  <FormToast
+                    message={submitError || "Something went wrong. Please try again."}
+                    onDismiss={() => { setSubmitState("idle"); setSubmitError(""); }}
+                  />
                 )}
 
                 <div className="zfc-booking__nav">

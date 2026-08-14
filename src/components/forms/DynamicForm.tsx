@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { FormDefinition, FormField } from "@/lib/form-store";
+import FormToast from "@/components/common/FormToast";
 
 type SubmitState = "idle" | "loading" | "success" | "error";
 type Values = Record<string, string | boolean>;
@@ -46,6 +47,7 @@ export default function DynamicForm({ slug, classPrefix, extraData, defaults, ex
   const [def, setDef] = useState<FormDefinition | null>(null);
   const [values, setValues] = useState<Values>({});
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -74,12 +76,18 @@ export default function DynamicForm({ slug, classPrefix, extraData, defaults, ex
     e.preventDefault();
     if (!def) return;
 
-    const missingRequired = def.fields.some((f) => {
-      if (!f.required || excludeFieldIds?.includes(f.id)) return false;
-      const v = values[f.id];
-      return typeof v === "boolean" ? !v : !String(v ?? "").trim();
-    });
-    if (missingRequired) return;
+    const missingFields = def.fields
+      .filter((f) => {
+        if (!f.required || excludeFieldIds?.includes(f.id)) return false;
+        const v = values[f.id];
+        return typeof v === "boolean" ? !v : !String(v ?? "").trim();
+      })
+      .map((f) => f.label);
+
+    if (missingFields.length > 0) {
+      setErrorMsg(`Please fill in the following required fields: ${missingFields.join(", ")}.`);
+      return;
+    }
 
     setSubmitState("loading");
     try {
@@ -91,7 +99,7 @@ export default function DynamicForm({ slug, classPrefix, extraData, defaults, ex
           data: extraData ? { ...values, ...extraData } : values,
         }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (json.success) {
         setSubmitState("success");
         const reset: Values = {};
@@ -100,11 +108,11 @@ export default function DynamicForm({ slug, classPrefix, extraData, defaults, ex
         setTimeout(() => setSubmitState("idle"), 4000);
       } else {
         setSubmitState("error");
-        setTimeout(() => setSubmitState("idle"), 4000);
+        setErrorMsg(json.message || "Something went wrong. Please try again.");
       }
     } catch {
       setSubmitState("error");
-      setTimeout(() => setSubmitState("idle"), 4000);
+      setErrorMsg("Could not reach the server. Please check your connection and try again.");
     }
   }
 
@@ -224,10 +232,12 @@ export default function DynamicForm({ slug, classPrefix, extraData, defaults, ex
           {def.successMessage}
         </p>
       )}
-      {submitState === "error" && (
-        <p style={{ color: "#cc1f1f", fontSize: "13px", marginTop: "8px" }}>
-          Something went wrong. Please try again.
-        </p>
+
+      {errorMsg && (
+        <FormToast
+          message={errorMsg}
+          onDismiss={() => { setErrorMsg(null); if (submitState === "error") setSubmitState("idle"); }}
+        />
       )}
     </form>
   );

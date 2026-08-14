@@ -527,3 +527,52 @@ body::-webkit-scrollbar-corner {
     white-space: nowrap;
   }
 }
+
+/* ── Form Toast ── */
+.zfc-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 380px;
+  min-width: 260px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  font-size: 14px;
+  line-height: 1.5;
+  animation: zfc-toast-in 0.25s ease;
+}
+.zfc-toast--error   { background: #cc1f1f; color: #fff; }
+.zfc-toast--success { background: #16a34a; color: #fff; }
+.zfc-toast__icon    { flex-shrink: 0; margin-top: 2px; opacity: 0.9; }
+.zfc-toast__message { flex: 1; }
+.zfc-toast__close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  margin-top: -2px;
+}
+.zfc-toast__close:hover { color: #fff; }
+
+@keyframes zfc-toast-in {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .zfc-toast {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+    bottom: 16px;
+  }
+}
