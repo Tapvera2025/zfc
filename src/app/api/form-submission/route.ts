@@ -32,7 +32,8 @@ export async function POST(req: NextRequest) {
     );
 
     return NextResponse.json({ success: true, data: submission }, { status: 201 });
-  } catch {
+  } catch (err) {
+    console.error("[form-submission] POST failed:", err);
     return NextResponse.json({ success: false, message: "Invalid request" }, { status: 400 });
   }
 }
