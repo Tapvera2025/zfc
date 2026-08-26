@@ -20,7 +20,12 @@ function excerptFromHtml(html: string, maxLen = 168): string {
 }
 
 export default async function LocationsPage() {
-  const { locations } = await listLocations({ status: "published", limit: 500, sort: "city" });
+  let locations: Awaited<ReturnType<typeof listLocations>>["locations"] = [];
+  try {
+    ({ locations } = await listLocations({ status: "published", limit: 500, sort: "city" }));
+  } catch {
+    // DB unavailable — render the page shell without location cards
+  }
 
   const summaries = locations.map((loc) => ({
     id: loc.id,

@@ -20,15 +20,24 @@ export const revalidate = 3600;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const slugs = await listPublishedSlugs();
-  return slugs.map((city) => ({ city }));
+  try {
+    const slugs = await listPublishedSlugs();
+    return slugs.map((city) => ({ city }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata(
   { params }: { params: Promise<CityRouteParams> }
 ): Promise<Metadata> {
   const { city } = await params;
-  const location = await getLocationBySlug(city);
+  let location;
+  try {
+    location = await getLocationBySlug(city);
+  } catch {
+    return {};
+  }
   if (!location || location.status !== "published") return {};
 
   const title = location.seo.metaTitle || location.heroHeading;
@@ -62,7 +71,12 @@ export async function generateMetadata(
 
 export default async function CityLocationPage({ params }: { params: Promise<CityRouteParams> }) {
   const { city } = await params;
-  const location = await getLocationBySlug(city);
+  let location;
+  try {
+    location = await getLocationBySlug(city);
+  } catch {
+    notFound();
+  }
 
   if (!location || location.status !== "published") {
     notFound();

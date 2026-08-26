@@ -40,7 +40,12 @@ const CalendarIcon = () => (
 // hardcoded dummy content that never reflected what was actually
 // published.
 export default async function BlogsSection() {
-  const { posts } = await listPosts({ status: "published", sort: "newest", limit: 4 });
+  let posts: Awaited<ReturnType<typeof listPosts>>["posts"] = [];
+  try {
+    ({ posts } = await listPosts({ status: "published", sort: "newest", limit: 4 }));
+  } catch {
+    return null;
+  }
 
   // Nothing published yet — hide the section rather than show an empty
   // "featured post" with nothing behind it.

@@ -27,9 +27,13 @@ export const dynamic = "force-dynamic";
 type Params = { slug: string };
 
 async function loadPost(slug: string): Promise<BlogPost | null> {
-  const post = await getPostBySlug(slug);
-  if (!post || post.status !== "published") return null;
-  return post;
+  try {
+    const post = await getPostBySlug(slug);
+    if (!post || post.status !== "published") return null;
+    return post;
+  } catch {
+    return null;
+  }
 }
 
 export async function generateMetadata(
@@ -155,11 +159,16 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   const { slug } = await params;
   const post = await loadPost(slug);
 
-  const recentPosts = post
-    ? (await listPosts({ status: "published", limit: 5, sort: "newest" })).posts
+  let recentPosts: Awaited<ReturnType<typeof listPosts>>["posts"] = [];
+  if (post) {
+    try {
+      recentPosts = (await listPosts({ status: "published", limit: 5, sort: "newest" })).posts
         .filter((p) => p.slug !== slug)
-        .slice(0, 4)
-    : [];
+        .slice(0, 4);
+    } catch {
+      // non-critical — page still renders without sidebar posts
+    }
+  }
 
   return (
     <div className="zfc-services-page">
