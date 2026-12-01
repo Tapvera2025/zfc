@@ -76,10 +76,10 @@ export default function AboutServicesSection() {
             immigration goals successfully.
           </p>
           <p className="zfc-about-services__body">
-            Our team of Regulated Canadian Immigration Consultants (RCIC-IRB)
-            offers expert guidance across all major immigration streams — from
-            Express Entry and family sponsorship to study permits, work permits,
-            and provincial nominee programs.
+            Our team of licensed Canadian immigration consultants offers
+            expert guidance across all major immigration streams — from Express
+            Entry and family sponsorship to study permits, work permits, and
+            provincial nominee programs.
           </p>
 
           {/* CTA button */}

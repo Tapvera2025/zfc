@@ -36,7 +36,7 @@ interface VisaStepsSectionProps {
 
 export default function VisaStepsSection({ heading, ctaText, steps }: VisaStepsSectionProps) {
   const resolvedHeading = heading ?? "Steps to Apply for Your Visa With ZF Canada";
-  const resolvedCtaText = ctaText ?? "A REGULATED CANADIAN IMMIGRATION CONSULTANT (RCIC)";
+  const resolvedCtaText = ctaText ?? "A LICENSED CANADIAN IMMIGRATION CONSULTANT";
   const resolvedSteps = (steps ?? DEFAULT_STEPS).map((s, i) => ({
     ...s,
     number: String(i + 1).padStart(2, "0"),

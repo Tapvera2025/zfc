@@ -717,7 +717,7 @@ export function LocationEditor({ locationId }: { locationId?: string }) {
                     type="text"
                     value={form.seo.keywords}
                     onChange={(e) => setSeoField("keywords", e.target.value)}
-                    placeholder="toronto immigration consultant, toronto rcic"
+                    placeholder="toronto immigration consultant"
                     className={inputClass}
                   />
                 </Field>

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Best Licensed Immigration Consultant Canada | ZFCanada",
   description:
     "Looking for an Express Entry Consultant Canada? ZF Canada offers licensed immigration consultants for work permits, study permits, and Canada visas.",
-  keywords: "immigration consultant Canada, RCIC, ZF Canada, Canadian immigration, visa consultant Mississauga",
+  keywords: "immigration consultant Canada, ZF Canada, Canadian immigration, visa consultant Mississauga",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
 };

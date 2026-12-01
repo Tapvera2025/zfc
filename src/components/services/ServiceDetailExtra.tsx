@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: "Can ZF Canada help with visa refusals?",
-    a: "Yes. Our RCIC-IRB consultants specialize in reviewing refused applications, identifying the reasons for refusal, and preparing stronger reapplications or appeals to improve your chances of approval.",
+    a: "Yes. Our licensed consultants specialize in reviewing refused applications, identifying the reasons for refusal, and preparing stronger reapplications or appeals to improve your chances of approval.",
   },
   {
     q: "Do I need a job offer for immigration?",

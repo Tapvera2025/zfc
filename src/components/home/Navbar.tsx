@@ -151,18 +151,6 @@ export default function Navbar() {
               )}
             </nav>
 
-            <div className="w-[1px] bg-gray-200 shrink-0" style={{ height: '34px', margin: '0 2px' }}></div>
-
-            {/* RCIC LOGO */}
-            <div className="relative shrink-0" style={{ width: 'clamp(118px, 8vw, 158px)', height: 'clamp(40px, 3vw, 54px)' }}>
-              <Image
-                src="/assets/rcic-badge.webp"
-                alt="RCIC-IRB"
-                fill
-                className="object-contain"
-              />
-            </div>
-
             {/* CTA BUTTON */}
             <Link
               href={settings.cta.href}
@@ -229,9 +217,6 @@ export default function Navbar() {
               )}
               
               <div className="mt-6 flex flex-col gap-5">
-                <div className="relative w-[150px] h-[45px] mx-auto">
-                  <Image src="/assets/rcic-badge.webp" alt="RCIC-IRB" fill className="object-contain" />
-                </div>
                 <Link href={settings.cta.href} className="bg-[#cc1f1f] text-white text-[20px] font-semibold px-8 py-4 rounded-xl flex items-center justify-center gap-2 text-center w-full">
                   {settings.cta.text} <span>›</span>
                 </Link>

@@ -71,7 +71,7 @@ export default function LocationCityPage({ location }: { location: Location }) {
           <div className="zfc-contact-page__form-header">
             <h2 className="zfc-contact-page__form-heading">GET IN TOUCH</h2>
             <p className="zfc-contact-page__form-sub">
-              Speak with an RCIC about your immigration options in {location.city}
+              Speak with a licensed immigration consultant about your options in {location.city}
             </p>
           </div>
           <ContactFormCard sourcePage={`/${location.slug}`} prefillCity={location.city} />

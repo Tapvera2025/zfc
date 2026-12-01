@@ -113,16 +113,8 @@ export default function PageHeader({ activePage = "" }: { activePage?: string })
             ))}
           </ul>
 
-          {/* Right: RCIC + CTA */}
+          {/* Right: CTA */}
           <div className="zfc-page-nav__right">
-            <Image
-              src="/assets/rcic-badge.webp"
-              alt="RCIC-IRB Regulated Canadian Immigration Consultant"
-              width={120}
-              height={46}
-              className="object-contain"
-              style={{ height: "40px", width: "auto" }}
-            />
             <Link href="/book-consultation" className="zfc-page-nav__cta">
               Get Consultation
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

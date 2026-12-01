@@ -34,7 +34,7 @@ export const PAGE_DEFAULTS: Record<string, unknown> = {
       heading: "Leading Immigration\nConsulting Firm Canada",
       introParagraphs: [
         "ZF Canada is a leading immigration consultancy firm in Canada, dedicated to providing professional and reliable pathways to Canada. Established in 1992, we bring over 25 years of experience as a Licensed Immigration Consultant Canada, helping clients achieve their immigration goals successfully.",
-        "Under the leadership of Sufian Ahmed (RCIC-IRB) - a trusted Immigration Consultant in Canada in good standing with the College of Immigration and Citizenship Consultants (CICC) - our team has grown into one of the Best Immigration Agency Canada.",
+        "Under the leadership of Sufian Ahmed - a trusted Immigration Consultant in Canada in good standing with the College of Immigration and Citizenship Consultants (CICC) - our team has grown into one of the Best Immigration Agency Canada.",
         "We are widely recognized as a reliable Canada Visa Consultant Canada, offering expert advice, personalized representation, and a high success rate. Our clients trust us for honest and ethical services across multiple immigration pathways, including:",
       ],
       services: [
@@ -94,7 +94,7 @@ export const PAGE_DEFAULTS: Record<string, unknown> = {
     },
     visaStepsSection: {
       heading: "Steps to Apply for Your Visa With ZF Canada",
-      ctaText: "A REGULATED CANADIAN IMMIGRATION CONSULTANT (RCIC)",
+      ctaText: "A LICENSED CANADIAN IMMIGRATION CONSULTANT",
       steps: [
         { title: "Choose Your Immigration Program", body: "Select the right visa, PR, study permit, work permit, or immigration pathway based on your goals and eligibility." },
         { title: "Contact Our Immigration Team", body: "Get in touch with ZF Canada to discuss your immigration options and receive professional guidance from our experienced team." },
@@ -136,7 +136,7 @@ export const PAGE_DEFAULTS: Record<string, unknown> = {
       heading: "ZF Canada - Trusted Canada Visa Consultants Since 1992",
       body: [
         "ZF Canada is a trusted Canada Visa Consultant guiding individuals, families, and businesses through the Canadian immigration process. Since 1992, we have provided expert advice and personal assistance to clients around the world.",
-        "The company is led by Sufian Ahmed (RCIC-IRB) alongside a team of professionals who provide reliable advice and tailored immigration strategies. Sufian is an active member of the College of Immigration and Citizenship Consultants (CICC), the main regulator for immigration consultants in Canada.",
+        "ZF Canada is represented by lawyers licensed by the Law Society of Ontario, alongside a team of professionals who provide reliable advice and tailored immigration strategies.",
         "With decades of experience, the ZF Canada team is known for honest guidance, careful preparation, and responsive service. We stay up to date on Canadian immigration laws to help clients move forward accurately and efficiently.",
         "Integrity, transparency, and client-first service are central to our work. For refused or complicated applications, our team can evaluate your situation, explain your options, and guide you toward the best path for reaching your immigration goals in Canada.",
       ].join("\n\n"),

@@ -137,21 +137,6 @@ export default function AboutPageHeader() {
               )}
             </nav>
 
-            {/* Divider */}
-            <div className="zfc-about-nav__sep" aria-hidden="true" />
-
-            {/* RCIC badge */}
-            <div className="zfc-about-nav__rcic">
-              <Image
-                src="/assets/rcic-badge.webp"
-                alt="RCIC-IRB Regulated Canadian Immigration Consultant"
-                width={110}
-                height={42}
-                className="object-contain"
-                style={{ height: "38px", width: "auto" }}
-              />
-            </div>
-
             {/* CTA */}
             <Link href="/book-consultation" className="zfc-about-nav__cta">
               Get Consultation
