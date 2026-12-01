@@ -3,6 +3,8 @@ import { siteConfig } from "@/config/site";
 import { listLocations } from "@/lib/location-store";
 import { listPosts } from "@/lib/blog-store";
 
+export const dynamic = "force-dynamic";
+
 const STATIC_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "",                                     priority: 1.0, changeFrequency: "weekly"  },
   { path: "/about",                                priority: 0.8, changeFrequency: "monthly" },
@@ -36,28 +38,35 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: r.priority,
   }));
 
-  const [{ locations }, { posts }] = await Promise.all([
-    listLocations({ status: "published", limit: 500 }),
-    listPosts({ status: "published", limit: 1000 }),
-  ]);
+  let locationEntries: MetadataRoute.Sitemap = [];
+  let blogEntries: MetadataRoute.Sitemap = [];
 
-  const locationEntries: MetadataRoute.Sitemap = locations
-    .filter((loc) => !loc.seo.noindex)
-    .map((loc) => ({
-      url: `${base}/${loc.slug}`,
-      lastModified: new Date(loc.updatedAt),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    }));
+  try {
+    const [{ locations }, { posts }] = await Promise.all([
+      listLocations({ status: "published", limit: 500 }),
+      listPosts({ status: "published", limit: 1000 }),
+    ]);
 
-  const blogEntries: MetadataRoute.Sitemap = posts
-    .filter((post) => !post.seo.noindex)
-    .map((post) => ({
-      url: `${base}/blog/${post.slug}`,
-      lastModified: new Date(post.updatedAt),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    }));
+    locationEntries = locations
+      .filter((loc) => !loc.seo.noindex)
+      .map((loc) => ({
+        url: `${base}/${loc.slug}`,
+        lastModified: new Date(loc.updatedAt),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      }));
+
+    blogEntries = posts
+      .filter((post) => !post.seo.noindex)
+      .map((post) => ({
+        url: `${base}/blog/${post.slug}`,
+        lastModified: new Date(post.updatedAt),
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      }));
+  } catch (err) {
+    console.error("Sitemap: failed to fetch dynamic entries from DB", err);
+  }
 
   return [...staticEntries, ...locationEntries, ...blogEntries];
 }
